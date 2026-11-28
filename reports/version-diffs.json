@@ -30829,6 +30829,79 @@
     "to_sha256": "7067162d6d27b963c78511a1759a6d82fb4abd7eb27a5f4927d545e40b940852",
     "computed_at": "2026-11-27T16:11:57Z"
   },
+  "huggingface/smollm3::provider-live-c6d71781::captures/huggingface__smollm3/provider-live-c6d71781/20261127T155145Z>captures/huggingface__smollm3/provider-live-c6d71781/20261128T144841Z": {
+    "verdict": "changed",
+    "similarity": 0.9973,
+    "word_delta": 16,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v4",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "20 6.63M 1.36k Qwen/Qwen3-32B",
+        "new": "20 6.39M 1.37k Qwen/Qwen3-32B"
+      },
+      {
+        "op": "replace",
+        "old": "2025 3.74M 800 meta-llama/Llama-3.2-1B",
+        "new": "2025 3.78M 801 meta-llama/Llama-3.2-1B"
+      },
+      {
+        "op": "replace",
+        "old": "2024 736k 2.82k",
+        "new": "2024 777k 2.82k"
+      },
+      {
+        "op": "replace",
+        "old": "2025 133k 1.09k Linked",
+        "new": "2025 134k 1.1k Linked"
+      },
+      {
+        "op": "replace",
+        "old": "3.5B 494k 1.54k mlfoundations/dclm-baseline-1.0",
+        "new": "3.5B 498k 1.56k mlfoundations/dclm-baseline-1.0"
+      },
+      {
+        "op": "replace",
+        "old": "3.02B 226k 337",
+        "new": "3.02B 209k 337"
+      },
+      {
+        "op": "replace",
+        "old": "48.3M 76k 402",
+        "new": "48.3M 77.7k 402"
+      },
+      {
+        "op": "replace",
+        "old": "8.61M 73.7k 189 epfml/FineWeb2-HQ Viewer",
+        "new": "8.61M 75.3k 190 epfml/FineWeb2-HQ"
+      },
+      {
+        "op": "replace",
+        "old": "380M 51.6k 102",
+        "new": "380M 52.6k 102"
+      },
+      {
+        "op": "replace",
+        "old": "2024 20.3k 236",
+        "new": "2024 20.5k 236"
+      },
+      {
+        "op": "replace",
+        "old": "5.14B 16.5k 736",
+        "new": "5.14B 16.9k 736"
+      }
+    ],
+    "source": "huggingface/smollm3",
+    "target": "provider-live-c6d71781",
+    "from_dir": "captures/huggingface__smollm3/provider-live-c6d71781/20261127T155145Z",
+    "to_dir": "captures/huggingface__smollm3/provider-live-c6d71781/20261128T144841Z",
+    "from_sha256": "7067162d6d27b963c78511a1759a6d82fb4abd7eb27a5f4927d545e40b940852",
+    "to_sha256": "131c27b9dafe043f63a209a51c95364be7217ce77be8ac85d96114ac09c2610c",
+    "computed_at": "2026-11-28T15:11:31Z"
+  },
   "ibm/granite-4-0-h::aial-eval-history-31396dc4::captures/ibm__granite-4-0-h/aial-eval-history-31396dc4/20260829T184757Z>captures/ibm__granite-4-0-h/aial-eval-history-31396dc4/20260829T190847Z": {
     "verdict": "changed",
     "similarity": 0.9969,
@@ -42139,6 +42212,34 @@
     "from_sha256": "538b33c6319f81abe894fa08ebf465d96d5585db7a3ebec76084d1cef4a6a059",
     "to_sha256": "94f169126d29c4e065116fdd8055c8d76afb38f43d5de7ef068ab42cf7b29095",
     "computed_at": "2026-10-30T12:10:09Z"
+  },
+  "mistral-ai/model-catalog::watch-page-de362d33::captures/mistral-ai__model-catalog/watch-page-de362d33/20261030T120424Z>captures/mistral-ai__model-catalog/watch-page-de362d33/20261128T150427Z": {
+    "verdict": "changed",
+    "similarity": 0.9884,
+    "word_delta": 14,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v4",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "documentation. 45 models",
+        "new": "documentation. 46 models"
+      },
+      {
+        "op": "insert",
+        "old": "2024 Mistral Nemo",
+        "new": "2024 Mistral Multimodal Embed Includes Mistral Multimodal Embed and subsequent versions. November 30, 2026 Mistral"
+      }
+    ],
+    "source": "mistral-ai/model-catalog",
+    "target": "watch-page-de362d33",
+    "from_dir": "captures/mistral-ai__model-catalog/watch-page-de362d33/20261030T120424Z",
+    "to_dir": "captures/mistral-ai__model-catalog/watch-page-de362d33/20261128T150427Z",
+    "from_sha256": "94f169126d29c4e065116fdd8055c8d76afb38f43d5de7ef068ab42cf7b29095",
+    "to_sha256": "13acb278e17fafd7799ec4f3ed5c2515fc5ea5cd6401ed1204b9c74d78aacbe9",
+    "computed_at": "2026-11-28T15:11:32Z"
   },
   "nvidia/nemotron-nano::aial-eval-a337bf3b::captures/nvidia__nemotron-nano/aial-eval-a337bf3b/20260913T123014Z>captures/nvidia__nemotron-nano/aial-eval-a337bf3b/20260930T114400Z": {
     "verdict": "changed",
