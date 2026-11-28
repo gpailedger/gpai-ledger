@@ -342,9 +342,10 @@ def _ots_matches(ots_p: Path, raw: bytes) -> bool:
 
 
 # a capture leaves the corpus as byte churn whose content is identical to the
-# previous version (pruned-noise), or as bytes a retained capture still holds
-# (pruned-duplicate, named in the event); both carry full provenance
-PRUNE_OUTCOMES = ("pruned-noise", "pruned-duplicate")
+# previous version (pruned-noise), as bytes a retained capture still holds
+# (pruned-duplicate, named in the event), or as a page served at a document's
+# address in place of it (pruned-substitute); all carry full provenance
+PRUNE_OUTCOMES = ("pruned-noise", "pruned-duplicate", "pruned-substitute")
 
 
 def main() -> int:

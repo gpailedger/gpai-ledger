@@ -544,3 +544,57 @@ def test_a_meta_reupload_read_differently_by_a_newer_extractor_is_not_a_version(
     assert len(list((tmp_path / "data" / "captures").rglob("manifest.json"))) == 1
     e = _events(tmp_path / "data")[-1]
     assert e["outcome"] == "unchanged-content" and "re-extracted" in e["matched_via"]
+
+
+# --- a page served in place of the document -------------------------------------
+
+def _ec_corpus(corpus, later_pdf=True, rendered=False):
+    url = "https://ec.example/redirection/document/1"
+    corpus.add_capture(ts="20260811T110100Z", raw=b"%PDF-1.4 template", text="template " * 40,
+                       url=url, kind="regulatory")
+    extra = {"http": {"url": url, "final_url": "https://sorry.ec.example/", "status_code": 200,
+                      "content_type": "text/html", "etag": None, "last_modified": None,
+                      "content_length": None, "fetched_at": "2026-09-16T08:04:39Z",
+                      "rendered": rendered}}
+    corpus.add_capture(ts="20260916T080439Z", raw=b"<html>We are sorry</html>", ext=".html",
+                       text="We are sorry", url=url, kind="regulatory", extra_manifest=extra)
+    if later_pdf:
+        corpus.add_capture(ts="20260916T093654Z", raw=b"%PDF-1.4 template",
+                           text="template " * 40, url=url, kind="regulatory")
+    return corpus.finish()
+
+
+def test_an_outage_page_between_two_captures_of_the_document_is_pruned_as_not_it(
+        corpus, monkeypatch):
+    root = _ec_corpus(corpus)
+    assert _prune(monkeypatch, root, "20260916T080439Z") == 0
+    e = [json.loads(x) for x in (root / "events.jsonl").read_text(
+        encoding="utf-8").splitlines()][-1]
+    assert e["outcome"] == "pruned-substitute"
+    assert (e["served_at"], e["final_url"]) == ("https://ec.example/redirection/document/1",
+                                                "https://sorry.ec.example/")
+    assert [d.rsplit("/", 1)[-1] for d in e["between"]] == ["20260811T110100Z",
+                                                           "20260916T093654Z"]
+    # and the re-capture that followed is then plain noise against the original
+    assert _prune(monkeypatch, root, "20260916T093654Z") == 0
+
+
+def test_a_page_that_replaced_the_document_for_good_is_not_a_substitute(corpus, monkeypatch):
+    # no later capture of the document: the page may be what the address now is
+    root = _ec_corpus(corpus, later_pdf=False)
+    assert _prune(monkeypatch, root, "20260916T080439Z") == 1
+
+
+def test_a_rendered_capture_is_never_a_substitute(corpus, monkeypatch):
+    root = _ec_corpus(corpus, rendered=True)
+    assert _prune(monkeypatch, root, "20260916T080439Z") == 1
+
+
+def test_the_verifier_accepts_a_substitute_prune(corpus, monkeypatch):
+    vc = load_module(str(ROOT / "crawler" / "verify_corpus.py"), "verify_corpus_recovery")
+    root = _ec_corpus(corpus)
+    assert _prune(monkeypatch, root, "20260916T080439Z") == 0
+    vc.FAILS.clear()
+    vc.verify(root)
+    # its 'new' event points at a directory that is gone: covered by the prune
+    assert not [m for c, _d, m in vc.FAILS if c == "C4"], vc.FAILS

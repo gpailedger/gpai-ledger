@@ -6,9 +6,17 @@ removed or altered** — every operation leaves an event in `data/events.jsonl` 
 the prune rule (content-identity with a retained capture) means no content
 is ever lost.
 
-## Pruning a capture (noise, or a duplicate of one kept elsewhere)
+## Pruning a capture (noise, a duplicate of one kept elsewhere, or a stand-in page)
 
-A capture qualifies in two cases and no other. **Noise**: its canonical text is
+A capture qualifies in three cases and no other. **Substitute**: an HTML page
+served at a document's address in place of the document — an outage or login
+page — on a target that is not rendered, with the version before it and a later
+version stored as the document itself (the later one is what proves it a
+stand-in, not the document's successor). The event keeps its hash, `served_at`,
+`final_url`, `content_type` and the two document versions it sat `between`. On
+28 Nov 2026 this removed the Commission template's two 16 Sep outage pages
+(sorry.ec.europa.eu); since then the sweep records such a page as an error and
+never stores it. **Noise**: its canonical text is
 identical to the version before it on the same target (byte churn without content
 change: banners, re-serialization) — by the stored extracts, or, when those
 differ, with both captures re-extracted from their stored bytes by the current

@@ -451,7 +451,7 @@ def last_checked_map():
         d = str(e.get("dir") or "").replace("\\", "/")
         if e.get("outcome") == "new" and d and e.get("sha256"):
             new_sha[d] = e["sha256"]
-        if e.get("outcome") in ("pruned-noise", "pruned-duplicate"):
+        if e.get("outcome") in ("pruned-noise", "pruned-duplicate", "pruned-substitute"):
             sha = e.get("sha256") or new_sha.get(d)
             if sha:
                 PRUNED_EVENTS[sha] = e
@@ -626,6 +626,11 @@ def prior_cell(prior_sha, corpus_shas, prior_ref=None, repacked_shas=frozenset()
                 f"scope are recorded by name and hash but never served — the "
                 f"replacement is a scope-repack event in the log)</span>")
     ev = (pruned if pruned is not None else PRUNED_EVENTS).get(prior_sha)
+    if ev and ev.get("via") == "prune_capture" and ev.get("outcome") == "pruned-substitute":
+        return (f"<code>{esc(prior_sha)}</code> <span class='muted'>(that capture was "
+                f"a page served at this address in place of the document, such as an "
+                f"outage or login page, and was pruned as not the document; its hash "
+                f"and the address it came from are in the event log)</span>")
     if ev and ev.get("via") == "prune_capture":
         twin = (ev.get("survives_in") or {}).get("dir")
         if twin:
@@ -1592,7 +1597,7 @@ the whole archive can be re-verified from source.</p>
 <h2>Permalink stability</h2>
 <p>Version URLs (<code>/ledger/&lt;provider&gt;/&lt;model&gt;/v/&lt;capture&gt;/</code>)
 are stable and safe to cite; content-bearing versions are never removed. Model
-slugs are never renamed. Two narrow exceptions exist, and every prune is logged in
+slugs are never renamed. Three narrow exceptions exist, and every prune is logged in
 the append-only event log (tool-made prunes carry the pruned file's hash and
 reason; the curation-time prunes of August 2026 carry the capture directory, whose
 hash is in the matching capture event). A re-capture whose bytes changed but whose
@@ -1603,7 +1608,10 @@ and footer, a Hugging Face Space as its app. A capture whose bytes are identical
 archive keeps — which upstream renaming produces, the same file arriving under a
 new name — may be pruned as a duplicate, and its event names the capture the
 content survives in. In both cases the prune tool's rule guarantees the removed
-capture's content survives in a retained version.
+capture's content survives in a retained version. Third, a page served at a
+document's address in place of the document — an outage or login page, stored
+between two captures of the document itself — may be pruned as not the
+document; its hash and the address it came from stay in the event log.
 Capture ids are minting timestamps and can trail the fetch
 time by seconds; the manifest's <code>fetched_at</code> is authoritative.</p>
 <h2>Work this project does not republish</h2>
