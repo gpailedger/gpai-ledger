@@ -1,0 +1,48 @@
+{
+  "source_id": "black-forest-labs/flux-3",
+  "provider": "Black Forest Labs",
+  "model": "FLUX.3",
+  "target_kind": "provider-live",
+  "sha256": "efa3c74bb4229b3b2f9ae4c72aff8fc92a127d7699cf4cb8b1e5aa7563fc05cb",
+  "size_bytes": 206918,
+  "stored_as": "raw.html",
+  "text_sha256": "cf692f0473ed58c7130838e1455297e56bb6d0e5743f49e908dc554a84f91852",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://bfl.ai/transparency?tab=training-data-summaries",
+    "final_url": "https://bfl.ai/transparency?tab=training-data-summaries",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "206918",
+    "fetched_at": "2026-11-28T19:54:21Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 5,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "23b738a0c99393d53f42af16625479a6706a6db7049fc8259ad725955eeb6442",
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save/status/spn2-96cf87e2e51ebbb7a6e33454e511da03ff0690ed (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "job_id": "spn2-96cf87e2e51ebbb7a6e33454e511da03ff0690ed",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:54:21Z",
+    "at": "2026-11-28T19:56:05Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:56:10Z"
+  }
+}

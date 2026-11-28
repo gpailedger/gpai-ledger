@@ -24709,6 +24709,34 @@
       }
     ]
   },
+  "black-forest-labs/flux-3::provider-live-83752ad3::captures/black-forest-labs__flux-3/provider-live-83752ad3/20261120T143424Z>captures/black-forest-labs__flux-3/provider-live-83752ad3/20261128T195421Z": {
+    "verdict": "changed",
+    "similarity": 0.9175,
+    "word_delta": 61,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "delete",
+        "old": "Resources Resources Resources Blog News, launches and deep dives Creator program Make things with us Dashboard Keys, usage and billing Help desk Support and answers Company About us Who we are Careers Join our team Trust and security Our security practices Contact us Get in touch Program Creators Cr",
+        "new": "Resources Resources Contact Sales"
+      },
+      {
+        "op": "replace",
+        "old": "2026 View PDF",
+        "new": "2026 Hide PDF FLUX"
+      }
+    ],
+    "source": "black-forest-labs/flux-3",
+    "target": "provider-live-83752ad3",
+    "from_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261120T143424Z",
+    "to_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261128T195421Z",
+    "from_sha256": "23b738a0c99393d53f42af16625479a6706a6db7049fc8259ad725955eeb6442",
+    "to_sha256": "efa3c74bb4229b3b2f9ae4c72aff8fc92a127d7699cf4cb8b1e5aa7563fc05cb",
+    "computed_at": "2026-11-28T20:18:09Z"
+  },
   "bria-ai/bria::aial-eval-61fc240e::captures/bria-ai__bria/aial-eval-61fc240e/20260916T073106Z>captures/bria-ai__bria/aial-eval-61fc240e/20260930T113209Z": {
     "verdict": "changed",
     "similarity": 0.9986,
