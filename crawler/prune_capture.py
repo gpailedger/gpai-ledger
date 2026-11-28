@@ -8,7 +8,12 @@ A capture qualifies in exactly two cases, and in no other:
 
 1. NOISE (`pruned-noise`) — its canonical text is identical to the PREVIOUS
    version of the same target: the bytes changed, the content did not (banner
-   churn, re-serialization).
+   churn, re-serialization). Judged first on the stored extracts and, when those
+   differ, on both captures re-extracted from their stored bytes by the current
+   extractor - the comparison the change ledger makes - so a stored extract that
+   carried the page around a document (Hugging Face's sidebar counters around
+   SmolLM3's summary, Bria's site menu around its in-page summary) does not make
+   identical content look different. The event records which basis decided.
 2. DUPLICATE (`pruned-duplicate`) — another capture the ledger still stands behind
    holds the same bytes, sha256 for sha256. Upstream renames mint these: AIAL
    renamed 100 evaluation files on 14 Sep 2026, and the harvest stored 57 states it
@@ -45,6 +50,37 @@ def _manifest(root: Path, rel_dir: str) -> dict:
         return json.loads((root / rel_dir / "manifest.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+
+
+def canonical_now(root: Path, rel_dir: str, manifest: dict):
+    """Canonical text hash of a capture re-extracted from its stored bytes by the
+    current extractor, read as the change ledger reads it (a summary published as
+    a web page without the site's header, navigation and footer). None when the
+    bytes or a text are not there."""
+    stored = str(manifest.get("stored_as") or "")
+    p = root / rel_dir / stored
+    if "." not in stored or not p.exists():
+        return None
+    ext = "." + stored.split(".", 1)[1]
+    from build_registry import INPAGE_DOC_URLS
+    inpage = ext == ".html" and (manifest.get("http") or {}).get("url") in INPAGE_DOC_URLS
+    text, _notes = cap.extract_text(p.read_bytes(), ext,
+                                    **({"inpage": True} if inpage else {}))
+    return cap.canonical_text_sha(text) if text else None
+
+
+def noise_basis(root: Path, earlier_dir: str, victim_dir: str, victim: dict):
+    """How the victim is known to repeat the previous version's content, or None."""
+    victim_text = victim.get("text_sha256")
+    if not victim_text:
+        return None
+    earlier = _manifest(root, earlier_dir)
+    if earlier.get("text_sha256") == victim_text:
+        return "stored extracts"
+    a = canonical_now(root, earlier_dir, earlier)
+    if a and a == canonical_now(root, victim_dir, victim):
+        return "re-extracted from the stored bytes with the current extractor"
+    return None
 
 
 def survivors(state: dict, victims: set) -> dict:
@@ -93,8 +129,9 @@ def prune_one(root: Path, state: dict, source_id: str, target_slug: str,
     # dated sighting of that content (its OTS proof and fetch time are evidence of
     # when it was first observed), never noise.
     earlier = versions[idx - 1] if idx > 0 else None
-    noise = bool(victim_text and earlier is not None
-                 and _manifest(root, earlier["dir"]).get("text_sha256") == victim_text)
+    basis = (noise_basis(root, earlier["dir"], victim["dir"], manifest)
+             if earlier is not None else None)
+    noise = basis is not None
 
     # duplicate: the same bytes, retained elsewhere. A twin under the same source
     # is preferred, so the survivor named is the one a reader of this model's page
@@ -126,7 +163,11 @@ def prune_one(root: Path, state: dict, source_id: str, target_slug: str,
              "outcome": NOISE if noise else DUPLICATE, "dir": victim["dir"],
              "sha256": manifest["sha256"], "text_sha256": victim_text,
              "reason": reason, "via": "prune_capture"}
-    if not noise:
+    if noise:
+        # the content survives in the version before it, on this basis
+        event["noise_basis"] = basis
+        event["same_content_as"] = earlier["dir"]
+    else:
         twin_source, twin_target = twin[0].split("::", 1)
         event["survives_in"] = {"source": twin_source, "target": twin_target,
                                 "dir": twin[1]}

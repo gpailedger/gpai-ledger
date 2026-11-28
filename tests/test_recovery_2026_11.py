@@ -441,3 +441,79 @@ def test_a_recapture_with_identical_text_is_not_a_new_document_version():
             row("20260813T000000Z", "c", "identical-text"), row("20260814T000000Z", "d", "changed"),
             row("20260815T000000Z", "e", "identical-text")]
     assert build.distinct_documents(rows, {"https://hf.example/space"}) == 2
+
+
+# --- deleting the junk: noise judged as the change ledger judges it -------------
+
+PC = load_module(str(ROOT / "crawler" / "prune_capture.py"), "prune_capture_recovery")
+HF_URL = "https://huggingface.co/spaces/hfmlsoc/smollm3-eu-data-transparency"
+
+
+def _prune(monkeypatch, root, ts):
+    monkeypatch.setattr(PC, "DATA", root)
+    monkeypatch.setattr(sys, "argv", ["prune_capture.py", "prov/model",
+                                      "provider-live-aaaa1111", ts, "--reason", "r"])
+    return PC.main()
+
+
+def test_a_recapture_differing_only_in_the_page_around_the_document_is_noise(
+        corpus, monkeypatch):
+    # stored extracts carried Hugging Face's counters, so they differ; the
+    # document - the Space's app - is identical
+    for ts, counters in (("20261127T155145Z", (b"6.63M", b"1.36k")),
+                         ("20261128T144841Z", (b"6.39M", b"1.37k"))):
+        raw = HF_WRAPPER % counters
+        corpus.add_capture(ts=ts, raw=raw, ext=".html", url=HF_URL,
+                           text="stored with counters " + counters[0].decode())
+    root = corpus.finish()
+    assert _prune(monkeypatch, root, "20261128T144841Z") == 0
+    e = [json.loads(x) for x in (root / "events.jsonl").read_text(
+        encoding="utf-8").splitlines()][-1]
+    assert e["outcome"] == "pruned-noise"
+    assert e["noise_basis"] == "re-extracted from the stored bytes with the current extractor"
+    assert e["same_content_as"].endswith("20261127T155145Z")
+
+
+def test_a_recapture_whose_document_changed_is_never_noise(corpus, monkeypatch):
+    for ts, app in (("20261127T155145Z", b"1. General information"),
+                    ("20261128T144841Z", b"1. General information, revised")):
+        raw = (HF_WRAPPER % (b"1", b"2")).replace(b"<p>1. General information</p>",
+                                                  b"<p>" + app + b"</p>")
+        corpus.add_capture(ts=ts, raw=raw, ext=".html", url=HF_URL, text=app.decode())
+    root = corpus.finish()
+    assert _prune(monkeypatch, root, "20261128T144841Z") == 1
+
+
+def test_the_ledger_forgets_only_pairs_whose_capture_was_pruned(tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    (data / "captures" / "kept").mkdir(parents=True)
+    (data / "captures" / "unlisted-but-on-disk").mkdir(parents=True)
+    monkeypatch.setattr(drift, "DATA", data)
+    state = {"s::t": {"versions": [{"dir": "captures/kept"},
+                                   {"dir": "captures/listed-not-on-disk"}]}}
+    vd = {"pruned": {"from_dir": "captures/kept", "to_dir": "captures/gone"},
+          "checkout": {"from_dir": "captures/kept", "to_dir": "captures/listed-not-on-disk"},
+          "disk": {"from_dir": "captures/kept", "to_dir": "captures/unlisted-but-on-disk"}}
+    assert drift.drop_pruned_pairs(state, vd) == 1
+    assert set(vd) == {"checkout", "disk"}
+
+
+def test_an_extractor_change_does_not_mint_a_version_of_an_unchanged_page(
+        tmp_path, monkeypatch):
+    # the last version was stored by an older extractor that read the whole page;
+    # today's reads the Space's app only. Same document: no new version.
+    from bs4 import BeautifulSoup
+    reg, data = _registry(tmp_path, HF_URL), tmp_path / "data"
+    real_extract = cap.extract_text
+    monkeypatch.setattr(cap, "extract_text", lambda raw, ext, **k: (
+        BeautifulSoup(raw, "html.parser").get_text("\n"), []))
+    monkeypatch.setattr(cap, "fetch", lambda u, **k: (HF_WRAPPER % (b"6.63M", b"1.36k"),
+                                                      _meta(u, "text/html")))
+    assert _sweep(monkeypatch, reg, data, "--no-wayback") == 0
+    monkeypatch.setattr(cap, "extract_text", real_extract)
+    monkeypatch.setattr(cap, "fetch", lambda u, **k: (HF_WRAPPER % (b"6.39M", b"1.37k"),
+                                                      _meta(u, "text/html")))
+    assert _sweep(monkeypatch, reg, data, "--no-wayback") == 0
+    assert len(list((data / "captures").rglob("manifest.json"))) == 1
+    e = _events(data)[-1]
+    assert e["outcome"] == "unchanged-content" and "re-extracted" in e["matched_via"]

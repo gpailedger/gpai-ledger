@@ -157,6 +157,21 @@ def prior_format(store: cap.Store, data_root: Path, source_id: str, tslug: str):
     return "." + stored.split(".", 1)[1] if "." in stored else None
 
 
+def reextracted_text_sha(data_root: Path, rel_dir: str, inpage: bool):
+    """Canonical text hash of a stored HTML capture read by TODAY's extractor, or
+    None when it cannot be read."""
+    try:
+        m = json.loads((data_root / rel_dir / "manifest.json").read_text(encoding="utf-8"))
+        stored = str(m.get("stored_as") or "")
+        if not stored.endswith(".html"):
+            return None
+        raw = (data_root / rel_dir / stored).read_bytes()
+    except (OSError, ValueError):
+        return None
+    text, _notes = cap.extract_text(raw, ".html", **({"inpage": True} if inpage else {}))
+    return cap.canonical_text_sha(text) if text else None
+
+
 def host_of(url: str) -> str:
     try:
         return (urlparse(url).hostname or "").lower()
@@ -648,6 +663,17 @@ def main() -> int:
             # on one run and not the next) cannot mint a version on every flip
             known = (store.known_text_shas(source["id"], tslug)
                      if ext == ".html" and text_sha else {})
+            matched_via = None
+            if ext == ".html" and text_sha and text_sha not in known:
+                # a stored extract is what the extractor of ITS day read; after an
+                # extractor change the same page reads differently, and minted a
+                # version for nothing (and the fear of that froze bs4 and
+                # Playwright). The last version, re-read today, settles it.
+                last = store.state.get(store.key(source["id"], tslug), {}).get("last_capture")
+                if last and reextracted_text_sha(data_root, last,
+                                                 bool(target.get("inpage"))) == text_sha:
+                    known = {**known, text_sha: last}
+                    matched_via = "the last version, re-extracted with the current extractor"
             if text_sha in known and links_changed(data_root, known[text_sha], raw):
                 # same words, different documents linked: a tracker page that
                 # re-points a summary at another model's file reads as unchanged
@@ -658,7 +684,8 @@ def main() -> int:
                 stats["unchanged"] += 1
                 store.event(source=source["id"], target=tslug, url=url, kind=kind,
                             outcome="unchanged-content", sha256=sha, text_sha256=text_sha,
-                            matches=known[text_sha])
+                            matches=known[text_sha],
+                            **({"matched_via": matched_via} if matched_via else {}))
                 time.sleep(args.throttle)
                 continue
 

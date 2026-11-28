@@ -10,7 +10,14 @@ is ever lost.
 
 A capture qualifies in two cases and no other. **Noise**: its canonical text is
 identical to the version before it on the same target (byte churn without content
-change: banners, re-serialization). **Duplicate**: another capture the ledger still
+change: banners, re-serialization) — by the stored extracts, or, when those
+differ, with both captures re-extracted from their stored bytes by the current
+extractor, which is how the change ledger compares them; the event's
+`noise_basis` says which, and `same_content_as` names the version the content
+survives in. The re-extraction basis exists because a stored extract can carry
+the page around a document: on 28 Nov 2026 it let 61 SmolLM3 captures (Hugging
+Face's sidebar counters, the Space's app identical in every one) and 7 Bria
+captures (its site menu) go as noise. **Duplicate**: another capture the ledger still
 stands behind holds the same bytes, sha256 for sha256 — what an upstream rename
 produces when the same file arrives under a new name. Never prune a
 content-bearing version.

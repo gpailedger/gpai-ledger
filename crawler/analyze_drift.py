@@ -549,6 +549,21 @@ def _like_for_like_record(rec: dict, alt, cur: dict, role: str, how: str) -> Non
             rec["alignment"] = rec2["alignment"]
 
 
+def drop_pruned_pairs(state: dict, vdiffs: dict) -> int:
+    """Remove the records of pairs a prune took a capture out of. A capture counts
+    as pruned only when no state entry lists it AND its directory is gone, so a
+    partial checkout can never erase the ledger's history; the content of a
+    pruned capture survives in a retained one (prune_capture.py), whose own pairs
+    are then compared afresh. Returns the number of records removed."""
+    in_corpus = {v["dir"] for e in state.values() for v in e.get("versions", [])}
+    gone = [k for k, r in vdiffs.items()
+            if any(d and d not in in_corpus and not (DATA / d).exists()
+                   for d in (r.get("from_dir"), r.get("to_dir")))]
+    for k in gone:
+        del vdiffs[k]
+    return len(gone)
+
+
 def update_version_diffs(state: dict, vdiffs: dict) -> int:
     """Give every consecutive version pair of every target a ledger record under
     the current rule. Returns the number of records computed."""
@@ -646,6 +661,7 @@ def main() -> None:
 
     # the self-history ledger first: every target, every consecutive pair
     vdiffs = load_vdiffs()
+    dropped = drop_pruned_pairs(state, vdiffs)
     added = update_version_diffs(state, vdiffs)
 
     results = []
@@ -817,7 +833,8 @@ def main() -> None:
     for r in results:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     print(json.dumps(counts, indent=2))
-    print(f"version-diffs ledger: {added} record(s) computed, {len(vdiffs)} total")
+    print(f"version-diffs ledger: {added} record(s) computed, {len(vdiffs)} total"
+          + (f", {dropped} of pruned captures removed" if dropped else ""))
     for r in results:
         if r["verdict"] in ("DRIFT-CANDIDATE", "near-identical"):
             print(f"  {r['verdict']}: {r['id']} similarity={r['similarity']} "

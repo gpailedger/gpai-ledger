@@ -1597,7 +1597,9 @@ the append-only event log (tool-made prunes carry the pruned file's hash and
 reason; the curation-time prunes of August 2026 carry the capture directory, whose
 hash is in the matching capture event). A re-capture whose bytes changed but whose
 content is identical to the version before it (banner churn, re-rendering) may be
-pruned as noise. A capture whose bytes are identical to another capture this
+pruned as noise — content judged as the change ledger judges it, on the document
+itself: a summary published as a web page without the site's header, navigation
+and footer, a Hugging Face Space as its app. A capture whose bytes are identical to another capture this
 archive keeps — which upstream renaming produces, the same file arriving under a
 new name — may be pruned as a duplicate, and its event names the capture the
 content survives in. In both cases the prune tool's rule guarantees the removed
