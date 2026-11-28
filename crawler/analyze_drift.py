@@ -807,7 +807,8 @@ def main() -> None:
                             "changes": rec.get("changes", []) if allowed else [],
                             **({} if allowed else {"changes_withheld": True})})
 
-    if added:
+    # a run that only forgot pruned pairs changed the ledger too
+    if added or dropped:
         save_vdiffs(vdiffs)
     cap.atomic_write_text(ROOT / "reports" / "drift-latest.json",
                           json.dumps(results, indent=2, ensure_ascii=False))

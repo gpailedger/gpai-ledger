@@ -593,3 +593,24 @@ def test_newest_wins_even_when_stale_slug_sorts_higher(corpus, tmp_path, monkeyp
                        text=ARCH_TEXT)
     out = run_drift(monkeypatch, tmp_path, corpus.finish(), [plain_source()])
     assert out[0]["verdict"] == "DRIFT-CANDIDATE"
+
+
+def test_a_run_that_only_forgets_pruned_pairs_still_saves_the_ledger(
+        monkeypatch, tmp_path, corpus):
+    # 28 Nov 2026: 68 records of pruned captures were dropped in memory and the
+    # ledger was not written, because nothing new had been computed
+    corpus.add_capture(ts="20260801T060000Z", raw=b"%PDF a", text=LONG)
+    data_root = corpus.finish()
+    root = tmp_path / "root"
+    (root / "crawler").mkdir(parents=True)
+    (root / "reports").mkdir()
+    (root / "crawler" / "sources.json").write_text(
+        json.dumps({"sources": [plain_source()]}), encoding="utf-8")
+    ledger = root / "reports" / "version-diffs.json"
+    ledger.write_text(json.dumps({"s::t::x>y": {
+        "from_dir": "captures/gone-a", "to_dir": "captures/gone-b", "verdict": "changed",
+        "rule": analyze_drift.RULE_VERSION}}), encoding="utf-8")
+    monkeypatch.setattr(analyze_drift, "ROOT", root)
+    monkeypatch.setattr(analyze_drift, "DATA", data_root)
+    analyze_drift.main()
+    assert json.loads(ledger.read_text(encoding="utf-8")) == {}
