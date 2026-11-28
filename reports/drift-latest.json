@@ -147,21 +147,10 @@
   {
     "id": "bria-ai/bria",
     "model": "Bria 3.2",
-    "verdict": "same-content",
-    "similarity": 1.0,
-    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
-    "same_tool": true,
-    "basis": "self-history",
-    "note": "in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy)",
+    "verdict": "inpage-baseline",
+    "note": "in-page document with a single capture — drift detection starts from its next content change",
     "self_history": {
-      "verdict": "identical-text",
-      "similarity": 1.0,
-      "word_delta": 0,
-      "moved_words": 0,
-      "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
-      "same_tool": true,
-      "from_dir": "captures/bria-ai__bria/provider-live-5253ab97/20261113T133238Z",
-      "to_dir": "captures/bria-ai__bria/provider-live-5253ab97/20261116T140806Z"
+      "verdict": "single-version"
     }
   },
   {
@@ -654,21 +643,28 @@
   {
     "id": "huggingface/smollm3",
     "model": "SmolLM3-3B",
-    "verdict": "same-content",
-    "similarity": 1.0,
+    "verdict": "capture-method-change",
+    "similarity": 0.0259,
     "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
     "same_tool": true,
     "basis": "self-history",
-    "note": "in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy)",
+    "note": "compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit",
     "self_history": {
-      "verdict": "identical-text",
-      "similarity": 1.0,
-      "word_delta": 0,
+      "verdict": "method-changed",
+      "similarity": 0.0259,
+      "word_delta": 1097,
       "moved_words": 0,
+      "changes": [
+        {
+          "op": "replace",
+          "old": "Smollm3 Eu Data Transparency - a Hugging Face Space by hfmlsoc Fetching metadata from the HF Docker repository... Refreshing",
+          "new": "SmolLM3-3B EU Data Transparency SmolLM3-3B Public Summary of Training Content Summary v1.0 - Last updated: 25/07/2025 This Space contains the transparency report for the SmolLM3-3B GPAI model developed by Hugging Face following the guidelines provided by the AI Office. It may serve as an example for"
+        }
+      ],
       "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
       "same_tool": true,
-      "from_dir": "captures/huggingface__smollm3/provider-live-c6d71781/20261127T155145Z",
-      "to_dir": "captures/huggingface__smollm3/provider-live-c6d71781/20261128T144841Z"
+      "from_dir": "captures/huggingface__smollm3/provider-live-c6d71781/20260811T105844Z",
+      "to_dir": "captures/huggingface__smollm3/provider-live-c6d71781/20260817T090413Z"
     }
   },
   {

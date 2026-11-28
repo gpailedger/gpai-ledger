@@ -41,16 +41,16 @@
 | Luciole Instruct 1.1 | incomplete | live=0 archive=y | — |
 | Hy3 | incomplete | live=0 archive=y | — |
 | Nova 2 Lite | same-content | 1.0 | single version |
-| Bria 3.2 | same-content | in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy) | identical text |
-| SmolLM3-3B | same-content | in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy) | identical text |
 | Inkling | same-content | 1.0 | single version |
 | Domyn Large | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
+| SmolLM3-3B | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
 | Claude Mythos 5 / Claude Fable 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Mythos Preview | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Opus 4.7 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Opus 4.8 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Opus 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Sonnet 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
+| Bria 3.2 | inpage-baseline | in-page document with a single capture — drift detection starts from its next content change | single version |
 | FLUX.3 | identical-bytes |  | single version |
 | FIBO | identical-bytes |  | single version |
 | Seed 2.0 Pro | identical-bytes |  | single version |
