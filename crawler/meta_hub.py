@@ -41,6 +41,27 @@ def _write_json(path: Path, obj, trailing_newline: bool) -> None:
     os.replace(tmp, path)
 
 
+def last_text_now(store: cap.Store, source_id: str, tslug: str):
+    """Canonical text hash of the edition's last stored version, re-extracted from
+    its stored bytes by today's extractor; None when it cannot be read."""
+    last = store.state.get(store.key(source_id, tslug), {}).get("last_capture")
+    if not last:
+        return None
+    try:
+        m = json.loads((DATA / last / "manifest.json").read_text(encoding="utf-8"))
+        stored = str(m.get("stored_as") or "")
+        raw = (DATA / last / stored).read_bytes()
+    except (OSError, ValueError):
+        return None
+    if "." not in stored:
+        return None
+    ext = "." + stored.split(".", 1)[1]
+    text, notes = cap.extract_text(raw, ext)
+    if ext == ".zip":
+        return cap.zip_content_key(notes)
+    return cap.canonical_text_sha(text) if text else None
+
+
 def register_edition(source_id: str, model: str, period: str, registry: dict) -> dict:
     """Record a hub edition the registry lacks and add its source to sources.json
     now, in the form build_registry.py rebuilds it in (build_registry.hub_source)."""
@@ -136,11 +157,21 @@ def main() -> int:
         text_sha = (cap.zip_content_key(notes) if ext == ".zip"
                     else cap.canonical_text_sha(text) if text else None)
         # a re-issued file whose canonical text is unchanged (re-render, metadata
-        # churn) is not a new version — same rule as run_capture applies to HTML
-        if (text_sha and text_sha == store.last_text_sha(source_id, tslug)):
+        # churn) is not a new version — same rule as run_capture applies to HTML.
+        # The stored text is what the extractor of ITS day read: after an
+        # extractor bump the same document reads differently (pypdf 6.21.4 spaces
+        # some words apart), so the last version is re-read with today's before a
+        # re-upload counts as new - on 28 Nov 2026 Meta's re-upload of Muse Ember
+        # minted a version whose text was identical.
+        last_text = store.last_text_sha(source_id, tslug)
+        matched_via = None
+        if text_sha and text_sha != last_text and last_text_now(store, source_id, tslug) == text_sha:
+            matched_via = "the last version, re-extracted with the current extractor"
+        if text_sha and (text_sha == last_text or matched_via):
             store.event(source=source_id, target=tslug, url=stable,
                         kind="provider-live", outcome="unchanged-content",
-                        sha256=sha, text_sha256=text_sha, via="meta-hub")
+                        sha256=sha, text_sha256=text_sha, via="meta-hub",
+                        **({"matched_via": matched_via} if matched_via else {}))
             print(f"  unchanged-content {ed['period']}")
             continue
         rel, manifest = cap.store_new_version(

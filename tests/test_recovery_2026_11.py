@@ -517,3 +517,30 @@ def test_an_extractor_change_does_not_mint_a_version_of_an_unchanged_page(
     assert len(list((data / "captures").rglob("manifest.json"))) == 1
     e = _events(data)[-1]
     assert e["outcome"] == "unchanged-content" and "re-extracted" in e["matched_via"]
+
+
+def test_a_meta_reupload_read_differently_by_a_newer_extractor_is_not_a_version(
+        tmp_path, monkeypatch):
+    # 28 Nov 2026: Muse Ember re-uploaded with new bytes; its text, read by pypdf
+    # 6.21.4 against a stored extract from 6.16.1, looked different and minted a
+    # version whose content was identical
+    reg = tmp_path / "sources.json"
+    reg.write_text(json.dumps({"sources": [{"id": "meta/muse-wonder", "status": "published"}],
+                               "counts": {}}), encoding="utf-8")
+    monkeypatch.setattr(mh, "REGISTRY_PATH", reg)
+    monkeypatch.setattr(mh, "HUB_EDITIONS_PATH", tmp_path / "hub_editions.json")
+    monkeypatch.setattr(mh, "DATA", tmp_path / "data")
+    dom = ('{"static_report_series_title":"EU AI Act Transparency Reports","editions":['
+           + ED_WONDER + "]}").encode()
+    monkeypatch.setattr(cap, "fetch_rendered", lambda u, **k: (dom, {}))
+    monkeypatch.setattr(cap, "wayback_save", lambda u, **k: {"ok": False})
+    monkeypatch.setattr(cap, "ots_stamp", lambda d: (b"OTS", {"ok": True}))
+    monkeypatch.setattr(cap, "fetch", lambda u, **k: (b"%PDF-1.4 upload one", _meta(u)))
+    monkeypatch.setattr(cap, "extract_text", lambda raw, ext, **k: ("the websites content", []))
+    assert mh.main() == 0
+    monkeypatch.setattr(cap, "fetch", lambda u, **k: (b"%PDF-1.4 upload two", _meta(u)))
+    monkeypatch.setattr(cap, "extract_text", lambda raw, ext, **k: ("the websit es content", []))
+    assert mh.main() == 0
+    assert len(list((tmp_path / "data" / "captures").rglob("manifest.json"))) == 1
+    e = _events(tmp_path / "data")[-1]
+    assert e["outcome"] == "unchanged-content" and "re-extracted" in e["matched_via"]
