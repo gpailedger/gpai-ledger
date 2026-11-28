@@ -7,11 +7,22 @@ keyed on its hub EDITION label (Meta content-addresses every upload, so the CDN
 path rotates per re-issue), so signatures and re-uploads never mint versions but
 text changes do.
 
+An edition whose model the registry does not list is REGISTERED, not merely
+captured: the hub labelling a document "2026 - Muse Wonder" in its EU AI Act series
+is Meta attributing its own summary to that model. The edition is recorded in
+crawler/hub_editions.json (which build_registry.py merges on every refresh) and the
+source is added to sources.json at once, so the site shows it the same day. Until
+13 Oct 2026 an unregistered edition was captured under an id no registry entry
+carried; the site's lint refused to deploy a corpus with evidence that rendered
+nowhere, and the site stayed frozen for seven weeks.
+
 Run after the main sweep: python crawler/meta_hub.py
 """
 import json
+import os
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import capture as cap
@@ -19,6 +30,36 @@ import capture as cap
 HUB = "https://transparency.meta.com/reports/regulatory-transparency-reports/"
 SERIES = "EU AI Act Transparency Reports"
 DATA = Path(__file__).resolve().parent.parent / "data"
+REGISTRY_PATH = Path(__file__).parent / "sources.json"
+HUB_EDITIONS_PATH = Path(__file__).parent / "hub_editions.json"
+
+
+def _write_json(path: Path, obj, trailing_newline: bool) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False)
+                   + ("\n" if trailing_newline else ""), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def register_edition(source_id: str, model: str, period: str, registry: dict) -> dict:
+    """Record a hub edition the registry lacks and add its source to sources.json
+    now, in the form build_registry.py rebuilds it in (build_registry.hub_source)."""
+    import build_registry as br
+    editions = br.load_hub_editions(HUB_EDITIONS_PATH)
+    rec = editions.get(source_id) or {
+        "provider": "Meta", "model": model, "series": SERIES, "edition": period,
+        "first_seen": datetime.now(timezone.utc).date().isoformat()}
+    editions[source_id] = rec
+    _write_json(HUB_EDITIONS_PATH, dict(sorted(editions.items())), trailing_newline=True)
+    if not any(s["id"] == source_id for s in registry["sources"]):
+        registry["sources"].append(br.hub_source(source_id, rec))
+        counts = {}
+        for s in registry["sources"]:
+            counts[s["status"]] = counts.get(s["status"], 0) + 1
+        registry["counts"] = {**counts, "total": len(registry["sources"])}
+        # the exact form build_registry writes, so the next refresh diffs cleanly
+        _write_json(REGISTRY_PATH, registry, trailing_newline=False)
+    return rec
 
 
 def slug(s: str) -> str:
@@ -48,8 +89,8 @@ def hub_editions():
 
 def main() -> int:
     store = cap.Store(DATA)
-    registry_ids = {s["id"] for s in json.loads(
-        (Path(__file__).parent / "sources.json").read_text(encoding="utf-8"))["sources"]}
+    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    registry_ids = {s["id"] for s in registry["sources"]}
     editions = hub_editions()
     print(f"{SERIES}: {len(editions)} editions on hub")
     changed = errors = 0
@@ -65,13 +106,16 @@ def main() -> int:
         stable = f"meta-hub:{ed['period']}"
         source_id = f"meta/{slug(model)}"
         if source_id not in registry_ids:
-            # capture anyway (evidence first), but surface loudly: a source id the
-            # registry lacks renders NOWHERE on the site until a human registers it
-            store.event(source=source_id, target="registry-gap", url=stable,
-                        kind="provider-live", outcome="unregistered-source",
-                        note="captured but not in sources.json — add a registry entry "
-                             "or the site will never show it", via="meta-hub")
-            print(f"  WARNING unregistered source id {source_id} — registry entry needed")
+            # the provider's own hub names the model: register it, so the capture
+            # below has a page the day it is made (see the module docstring)
+            rec = register_edition(source_id, model, ed["period"], registry)
+            registry_ids.add(source_id)
+            store.event(source=source_id, target="registry", url=stable,
+                        kind="provider-live", outcome="registered-from-hub",
+                        edition=ed["period"], first_seen=rec.get("first_seen"),
+                        via="meta-hub")
+            print(f"  REGISTERED {source_id}: the hub lists the edition "
+                  f"'{ed['period']}'")
         tslug = cap.target_slug("provider-live", stable)
         try:
             raw, meta = cap.fetch(ed["url"])

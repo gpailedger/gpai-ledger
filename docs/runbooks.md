@@ -155,17 +155,29 @@ with a prior stored capture, `run_capture.py` therefore:
    event is a **plain error** — it reddens the run like any network failure and
    carries both observations, but it is never treated as an absence claim.
 2. **Asks an independent witness** — `capture.wayback_witness`: a fresh Save Page
-   Now capture read back through its replay. Only a replay carrying a
-   `Memento-Datetime` **not older than the request** counts (Wayback redirects to
-   the *nearest* capture and SPN can return a deduplicated one): fresh 200 ⇒
-   `live`, fresh 404/410 ⇒ `absent`, anything else ⇒ `inconclusive` (a stale
-   snapshot, an un-replayable capture, an SPN refusal or rate limit — the reason
-   is recorded). The witness is the Internet Archive's crawler: a *second
-   datacenter vantage*, not a residential one. The witness record carries SPN's
-   own answer (`spn_status`) separately from the replay it may have redirected
-   to. At most `MAX_WITNESSES_PER_RUN` witnesses are consulted per run, and an
-   SPN refusal with 429 stops further witnesses for the run; whenever no witness
-   is consulted, `witness_skipped` records why (`no-wayback`, `budget`,
+   Now capture read back through its replay. The request sends `capture_all=1`
+   and no reuse window: SPN2 archives only 200 answers otherwise ("By default,
+   only pages with HTTP status 200 OK are captured"), which is why from August to
+   November 2026 every witness of a dead document ended in a finished job with no
+   capture (87 times in November alone) and read as inconclusive. Only a replay
+   carrying a `Memento-Datetime` **not older than the request** counts (Wayback
+   redirects to the *nearest* capture and SPN can return a deduplicated one):
+   fresh 200 ⇒ `live`, fresh 404/410 ⇒ `absent`. When no capture comes back, the
+   job's own verdict decides: `error:not-found` ("Target URL not found
+   (status=404)") is the Archive's crawler, from the Archive's network, being told
+   404 just now ⇒ `absent`. Anything else ⇒ `inconclusive` (a stale snapshot, an
+   un-replayable capture, any other job verdict, an SPN refusal or rate limit —
+   the reason, including the verdict, is recorded). The witness is the Internet
+   Archive's crawler: a *second datacenter vantage*, not a residential one. The
+   witness record carries SPN's own answer (`spn_status`, `spn_verdict`,
+   `spn_job`) separately from the replay it may have redirected to. At most
+   `MAX_WITNESSES_PER_RUN` witnesses are consulted per run, and an SPN refusal
+   with 429 stops further witnesses for the run. A target whose absence is
+   already confirmed is re-witnessed one day a week (the same stable per-URL day
+   as the forced full fetch), so it does not take a daily slot from an
+   unconfirmed claim — before 28 Nov 2026 the same first five targets in registry
+   order took every slot, every day. Whenever no witness is consulted,
+   `witness_skipped` records why (`no-wayback`, `already-confirmed`, `budget`,
    `rate-limited`).
 3. **Classifies and records** the event with `vantage`, both `observations`
    (status, diagnostic headers, error — never backfilled across observations),
@@ -250,6 +262,16 @@ at least one of them non-datacenter (the operator's own check).
 Observed live on 22 Aug 2026: a replay of an archived 404 returns HTTP 404 with
 `Memento-Datetime`; a never-archived URL replays as 404 *without* it; SPN
 answered 523 with no capture for a dead origin (hence the day route).
+
+**A page served in place of a document.** A target whose last version is a
+document (PDF, DOCX, zip, text) and that now answers with an HTML page is
+recorded as a plain error — with the page's hash, final URL and content type,
+`page_for_document: true` — and never stored as a version. On 16 Sep 2026 the
+Commission's template addresses redirected to `sorry.ec.europa.eu` for an hour;
+both outage pages were stored as versions of the official template and the
+change feed announced two template changes that never happened. No document
+target in the corpus had ever legitimately turned into a web page (checked
+28 Nov 2026). If one ever does, it is red until a person decides what it is.
 
 ## OTS / Wayback self-healing
 
@@ -413,16 +435,36 @@ the site asserts anything. Bounds: `--max-per-model` (6), `GPAI_PROBE_BUDGET`
 To undo a promotion: delete the entry from `crawler/discovered.json` and rebuild
 the registry. To probe one source: `--only <source id>`.
 
-## Registry refresh red (the registry refuses to build)
+## Registry refresh red (something upstream was held back)
 
 `build_registry.py` rebuilds `crawler/sources.json` from AIAL's eval metadata
-every sweep and **fails closed** when the result would mislead: the step fails,
-the committed registry stays in force, the sweep and the deploy proceed
-normally, and the run is red until the change is handled. The failure message
-names what was refused. While it stays red the sweep runs on the old registry,
-so upstream renames surface a day later as absences on the old addresses.
+every sweep. When the result would mislead, it decides **for the one model
+concerned** and writes the rest of the registry:
 
-**A tracked source id would disappear** (an upstream rename or removal):
+- a tracked source is never dropped — its committed entry is carried forward
+  (`carried_forward`); what its gone AIAL file contributed (the evaluation and
+  its page, which 404 by construction) is no longer fetched, the model's AIAL
+  metadata is marked `left_registry`, and a source left with nothing to fetch is
+  retired with the reason, which its page states;
+- a document is never filed under two models — the source that held it in the
+  committed registry keeps it; a tracked source left with no document of its own
+  keeps its committed entry; a new model whose only document is disputed is held
+  out until the dispute is gone;
+- two files that build one id: the file that built it before keeps it; when
+  neither did, both are held out.
+
+Everything held back is listed in `reports/registry-anomalies.json` (committed
+with the corpus) and in the job summary, each with the date it was first seen.
+The step exits 2 — red — **only on the day something is first held back**; the
+next refresh holding back the same thing is green. An anomaly lapses by itself
+when upstream fixes the cause. Until 28 Nov 2026 each of these cases refused the
+whole write instead: on 29 Sep one deleted upstream file froze the registry for
+every model, and the site with it, for weeks.
+
+A red refresh is still worth reading, because what it held back may need a
+decision:
+
+**A tracked source is carried forward** (an upstream rename or removal):
 
 1. Find the cause in the AIAL repo (`evals/*.yaml`): renamed file, changed
    `organization` string, or removed model.
@@ -438,21 +480,26 @@ so upstream renames surface a day later as absences on the old addresses.
    model: pin the file stem to its old slug in `EVAL_FILE_SLUGS`. A second
    spelling of an organisation goes in `ORG_ALIASES`, a display name in
    `MODEL_NAME_OVERRIDES`.
-3. A genuine removal: add the id to `RETIRED_SOURCE_IDS` (id → dated reason).
-   The refresh then carries the source's last committed entry forward flagged
-   `retired`, the sweep stops fetching it, and the site keeps its pages and
-   permalinks with a "no longer tracked" note and drops it from the tracked
-   count — never unpublished.
+3. A genuine removal of a model with nothing else to track is retired
+   automatically. To date the retirement precisely (the refresh only knows the
+   day it noticed), add the id to `RETIRED_SOURCE_IDS` (id → dated reason). Either
+   way the source's last committed entry is carried forward flagged `retired`,
+   the sweep stops fetching it, and the site keeps its pages and permalinks with
+   a "no longer tracked" note and drops it from the tracked count — never
+   unpublished.
 4. Retire the state entries the old addresses leave behind — `verify_corpus.py`
    lists them under C8 — with a reason that says where the file went.
-5. Never let a stale "per AIAL's assessment" attribution stand: that is the
-   reason the refresh fails closed instead of carrying the source forward.
+5. A stale "per AIAL's assessment" attribution never stands: a retired missing
+   model's page says it has left AIAL's registry, and a carried-forward
+   published model's page says AIAL no longer lists it instead of linking their
+   evaluation.
 
 **Two eval files build the same id.** If both evaluate the same model, declare
 the second in `DUPLICATE_EVAL_FILES` (file → the id it duplicates, and why). It
 is skipped only while another file still builds that id; if that file goes, the
-refresh fails again, so which file carries the model is decided, not inherited.
-If they are different models, pin one of them in `EVAL_FILE_SLUGS`.
+model's committed entry stands and the refresh reports it, so which file
+carries the model is decided, not inherited. If they are different models, pin
+one of them in `EVAL_FILE_SLUGS`.
 
 **The file a duplicate was declared against is gone** (AIAL deleted
 `grok-voice-think-fast-2.yaml` on 14 Sep 2026 and kept the twin, whose header
@@ -493,8 +540,31 @@ also rewrites the content opens its own chain, as before, and the fallback
 either.
 
 An eval file that is not readable YAML is skipped with a warning rather than
-holding back every other model; if it carried a tracked model, the first check
-above still refuses the write.
+holding back every other model; if it carried a tracked model, that model is
+carried forward like any other.
+
+**A summary a provider's own hub attributes.** Meta's transparency hub lists each
+Article 53 summary as an edition of its "EU AI Act Transparency Reports" series,
+labelled with the model ("2026 - Muse Wonder"). That label is Meta attributing
+its own document, so `meta_hub.py` registers an edition the registry lacks — it
+is recorded in `crawler/hub_editions.json`, which every refresh merges, and the
+source is added to `sources.json` the same day — instead of capturing it under
+an id nothing renders. AIAL listing the model under the same id later takes
+over the entry; the captures are unchanged. Until 13 Oct 2026 such an edition
+rendered nowhere, the site lint refused to deploy, and the site stayed frozen
+for seven weeks. The lint's L11 ("state entry has no registry source") is now a
+warning that reddens the run without holding back the deploy.
+
+**Moved documents.** A relocation the hunt confirms (byte identity, or the
+similarity rules in "Relocation hunt bounds") names the address it `replaces`;
+the refresh stops tracking that address, because it is the same document,
+demonstrably elsewhere — before 28 Nov 2026 AIAL's still-unchanged link was
+fetched and recorded absent every day. For a dead address in a provider's own
+object-store bucket the hunt also reads that bucket's listing under the same
+prefix and accepts only a byte-identical object (Google renamed Gemini 3 Pro's
+summary inside its bucket on 13 Oct 2026). A GitHub `/blob/` link is normalized
+to the raw file, as a Hugging Face one is: a viewer page would mint a version
+whenever its host's page furniture changed.
 
 Two upstream faults are handled without a red run, because a new target that
 cannot be fetched would otherwise fail every sweep from its first day. An
@@ -522,7 +592,14 @@ advisory names a pinned package:
    new extractor and compare canonical text against the stored extracts (the
    22 Aug 2026 pypdf 5→6 trial: 35/85 differed slightly, none under the old 0.995
    drift threshold — since 23 Aug the ledger's identity rule is the comparison to
-   run; the AES-encrypted Adobe PDFs need `cryptography`).
+   run; the AES-encrypted Adobe PDFs need `cryptography`). The 28 Nov 2026 trial
+   (pypdf 6.16.1 → 6.21.4, 37 advisories; urllib3 2.7.0 → 2.8.0, 3): 58 of the 97
+   distinct PDFs extract differently, almost all by spaces inserted inside words
+   (960 splits such as "websit es", 29 joins), no word lost, no tick-box glyph
+   gained or lost. The identity rule ignores spacing, and the ledger always
+   re-extracts both sides of a pair with one tool, so no verdict depends on it;
+   only the displayed text of new captures reads slightly worse. pypdf 7.x was
+   tried as well and is no better (1,094 splits, 683 joins).
 3. Write the resolved set into `constraints.txt` (`pip freeze` minus the direct
    dependencies), commit both files, and watch the next sweep.
 4. Do not bump Playwright, beautifulsoup4 or pyyaml casually: a rendering or

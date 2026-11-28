@@ -493,6 +493,12 @@ def _narrow_to_every_target(out, per_target, skipped) -> None:
                   "oldest check that did happen")
 
 
+# (source, target) -> ts of the first absence observation of the current
+# unbroken streak: when the address stopped answering, which precedes the day a
+# second vantage confirmed it (Microsoft's MAI cards: 11 Nov vs 28 Nov 2026)
+_STREAK_START = {}
+
+
 def _track_absence(e, src) -> None:
     """Maintain GONE_TARGETS over the event stream: a confirmed absence stands
     until the document is fetched again, seen live by a witness, or attested live
@@ -504,10 +510,14 @@ def _track_absence(e, src) -> None:
     if (outcome in ("new", "unchanged", "unchanged-content", "recheck-recovered",
                     "live-attested") or absence == "contradicted"):
         GONE_TARGETS.pop(key, None)
-    elif outcome == "error" and absence == "confirmed" and e.get("ts"):
+        _STREAK_START.pop(key, None)
+    elif outcome == "error" and absence and e.get("ts"):
+        _STREAK_START.setdefault(key, e["ts"])
+    if outcome == "error" and absence == "confirmed" and e.get("ts"):
         rec = GONE_TARGETS.setdefault(key, {"first": e["ts"], "by": [],
                                             "url": e.get("url"),
-                                            "kind": e.get("kind")})
+                                            "kind": e.get("kind"),
+                                            "since": _STREAK_START.get(key)})
         rec["last"] = e["ts"]
         rec["url"] = rec["url"] or e.get("url")
         rec["kind"] = rec.get("kind") or e.get("kind")
@@ -564,10 +574,15 @@ def gone_notes(sid: str) -> list:
             continue
         headline = GONE_WORDING.get(r.get("kind") or "", GONE_WORDING_DEFAULT)
         day = str(r.get("first", ""))[:10].replace("-", "") + "T"
+        since = str(r.get("since") or "")[:10]
+        # no successful fetch since the streak began (a success ends a streak)
+        since_note = (f"It has not served the document since "
+                      f"{esc(human_date(since.replace('-', '') + 'T'))}. "
+                      if since and since < str(r.get("first", ""))[:10] else "")
         out.append(
             # headline and corroboration are this file's own constants, not
             # third-party text: escaping them only mangles their apostrophes
-            f"<p><strong>{headline}</strong> "
+            f"<p><strong>{headline}</strong> {since_note}"
             f"Confirmed on {esc(human_date(day))} — {gone_corroboration(r.get('by'))}. "
             f"The archived version(s) below, "
             f"with their SHA-256 hashes and OpenTimestamps proofs, are unaffected"
@@ -1090,6 +1105,11 @@ def version_row_html(r, inpage_urls, sha_first) -> str:
         notes.append("captured with a different method than the previous capture "
                      "(rendering, frame or consent handling changed): the extracted "
                      "text differs, which is not evidence of a content change")
+    elif r.get("diff_verdict") == "format-changed":
+        notes.append("stored in a different format than the previous capture of "
+                     "this address (for example a web page served where a PDF had "
+                     "been): the two texts are not states of one document, so this "
+                     "is not evidence of a content change")
     elif r.get("diff_verdict") == "no-text":
         notes.append("bytes differ from the previous capture; no extracted text on "
                      "one side to compare")
@@ -1274,7 +1294,16 @@ def render_model_page(source, vsections, checked):
 
     purpose = (f"<p>{esc(source['note'])}</p>" if source.get("note") else "")
     aial_line = ""
-    if aial:
+    if aial and aial.get("left_registry"):
+        # their evaluation file is gone: what it said is history, and the page
+        # it linked no longer exists
+        aial_line = (f"<p class='muted'>The AI Accountability Lab no longer lists this "
+                     f"model (noticed {esc(aial['left_registry'])}); its metadata had "
+                     f"read: summary dated "
+                     f"{esc(aial.get('public_summary_date') or 'none found')}, model "
+                     f"released {esc(aial.get('model_publication_date') or 'none found')}."
+                     f"</p>")
+    elif aial:
         aial_line = (f"<p class='muted'>AIAL metadata: summary dated "
                      f"{esc(aial.get('public_summary_date') or 'none found')}, model "
                      f"released {esc(aial.get('model_publication_date') or 'none found')}, "
@@ -1510,10 +1539,13 @@ anyone can verify a capture without trusting this site.</p>
 <li><strong>Fetch.</strong> Each tracked URL is fetched on a daily schedule
 (conditional GETs
 spare origins a re-download when nothing changed). JavaScript-only pages are
-rendered in a real browser and stored as the rendered page, marked as such. A 404 seen from the automated runner for a document already archived is not treated as an absence on its own: the target is re-checked after a pause and then cross-checked against an independent witness (a fresh Wayback Machine capture, accepted only if it is genuinely fresh); every check is logged with the vantage point it was made from. An absence is called confirmed only when a second vantage point saw it too — the witness, or the operator checking from another network; a 404 the runner alone keeps seeing on several dates is recorded as persistent, never as confirmed, because one datacenter address cannot tell a removed document from a refused connection.</li>
+rendered in a real browser and stored as the rendered page, marked as such. A 404 seen from the automated runner for a document already archived is not treated as an absence on its own: the target is re-checked after a pause and then cross-checked against an independent witness — the Internet Archive's own crawler, asked to capture the address at that moment: either the fresh Wayback Machine capture it makes (accepted only if it is genuinely fresh) or its capture job's own report that the address answered "not found"; every check is logged with the vantage point it was made from. A page served at a document's address in place of the document (an outage or login page) is recorded as an error, never stored as a version of it. An absence is called confirmed only when a second vantage point saw it too — the witness, or the operator checking from another network; a 404 the runner alone keeps seeing on several dates is recorded as persistent, never as confirmed, because one datacenter address cannot tell a removed document from a refused connection.</li>
 <li><strong>Dedupe.</strong> A new version is stored only when content actually
 changes: byte hash for documents, a whitespace-insensitive text hash for rendered
-pages, an inner-file hash set for provider bundles.</li>
+pages, an inner-file hash set for provider bundles. For a summary published as a
+web page the text is the summary's own: the page's header, navigation and footer
+are set aside, and a Hugging Face Space is read as its app alone, not the
+counters around it.</li>
 <li><strong>Prove.</strong> Each stored version keeps the exact fetched bytes, the
 extracted text, HTTP metadata, a SHA-256, an
 <a href="https://opentimestamps.org">OpenTimestamps</a> proof (anchored in the
@@ -1780,8 +1812,21 @@ def render_changes_page(changes) -> str:
                       else "the previous capture")
             delta = (f" ({int(c['word_delta'])} word(s) differ in the extracted text)"
                      if c.get("word_delta") is not None else "")
+            # the same claim the Atom feed makes for this entry: a summary
+            # published as a web page is "the page carrying it", and an entry
+            # without a like-for-like comparison says what it rests on
+            if c.get("inpage"):
+                what = "the page carrying this summary changed"
+            elif c.get("kind") == "cop-doc":
+                what = ("its Code of Practice document changed (related to, but not, "
+                        "the training-data summary)")
+            elif c.get("unverified"):
+                what = ("the stored text hashes differ (the like-for-like comparison "
+                        "that would confirm a content change is not available)")
+            else:
+                what = "content changed"
             return (f"<li><strong><time datetime='{esc(c['iso'])}'>{esc(c['date'])}</time></strong> — "
-                    f"{esc(c['model'])} ({esc(c['provider'])}): content changed{delta} "
+                    f"{esc(c['model'])} ({esc(c['provider'])}): {esc(what)}{delta} "
                     f"between {before} and the "
                     f"<a href='{esc(c['link'])}'>capture of {esc(c['date'])}</a>. "
                     f"<span class='muted'>Dates are capture dates; the provider's "
@@ -1796,6 +1841,9 @@ def render_changes_page(changes) -> str:
             f"<p>Every detected content change to a tracked summary — same "
             f"location, new content — newest first, each linking the before and "
             f"after captures so the difference can be verified byte-for-byte. "
+            f"A change to a related document this ledger archives, such as a "
+            f"provider's Code of Practice document, is listed too and named as "
+            f"such. "
             f"Newly discovered summaries appear on the "
             f"<a href='{PREFIX}status/'>status page</a>; differences between a "
             f"provider's live copy and third-party archived copies are noted on "
@@ -2151,18 +2199,23 @@ def main(generated: str = None) -> int:
                         "iso": iso_date(cap_slug), "ts": cap_slug,
                         "date": human_date(cap_slug),
                         "model": source["model"], "provider": source["provider"],
-                        # For an in-page publication the summary IS a page, and
-                        # the extracted text carries that page's own furniture —
-                        # navigation, footers, calls to action. A rename in a
-                        # header is a real difference between captures, but it is
-                        # not "summary content changed", and a subscriber acting
-                        # on it as a filing change is being misled. Say which one
-                        # the ledger can actually see.
+                        # For an in-page publication the summary IS a page. Since
+                        # identity-v5 the comparison sets aside the page's header,
+                        # navigation and footer, but what remains can still hold
+                        # page furniture the layout keeps elsewhere — so the claim
+                        # stays "the page carrying it", never a filing change the
+                        # ledger cannot see.
                         "what": (("the page carrying this summary changed vs the "
-                                  "previous capture (the extracted text includes "
-                                  "the page's own navigation and footer, so the "
-                                  "difference need not be in the summary)"
+                                  "previous capture (its header, navigation and "
+                                  "footer are set aside, but the difference may "
+                                  "still lie outside the summary itself)"
                                   if row["url"] in inpage_urls else
+                                  # a provider's Code of Practice document is
+                                  # related to, but is not, the summary
+                                  "the provider's Code of Practice document (not "
+                                  "the training-data summary) changed vs the "
+                                  "previous capture"
+                                  if row["kind"] == "cop-doc" else
                                   "summary content changed vs the previous capture")
                                  + (" made with the same capture method"
                                     if pair and pair.get("compared_with") else "")
@@ -2173,6 +2226,8 @@ def main(generated: str = None) -> int:
                                     "a content change is not available for this "
                                     "pair" if unverified else "")),
                         "unverified": unverified,
+                        "inpage": row["url"] in inpage_urls,
+                        "kind": row["kind"],
                         "word_delta": pair.get("word_delta") if pair else None,
                         "link": f"{PREFIX}ledger/{sid}/v/{cap_slug}/",
                         # When the ledger compared like for like with an earlier

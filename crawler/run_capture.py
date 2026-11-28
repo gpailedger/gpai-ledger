@@ -54,6 +54,15 @@ RECHECK_DELAY = _delay_from_env()
 MAX_WITNESSES_PER_RUN = 5
 
 
+def witness_due(url: str, now=None) -> bool:
+    """Whether a target whose absence is already confirmed is re-witnessed today:
+    one day a week per URL, on the same stable schedule as the forced full fetch,
+    so a document that reappears where only the Archive can see it is still
+    noticed within a week."""
+    now = now or datetime.now(timezone.utc)
+    return int(hashlib.sha256(url.encode()).hexdigest(), 16) % 7 == now.weekday()
+
+
 def _budget_from_env() -> float:
     raw = os.environ.get("GPAI_SWEEP_BUDGET", "6000")
     try:
@@ -121,6 +130,31 @@ def links_changed(data_root: Path, prior_dir: str, raw: bytes) -> bool:
     if now is None or prior is None:
         return False          # nothing to compare
     return now != prior
+
+
+# Formats a document target is stored in. A target whose last version is one of
+# these and that now answers with an HTML page is NOT showing a new version of the
+# document: it is an outage, login, consent or interstitial page served at the
+# document's address. On 16 Sep 2026 the Commission's template URLs redirected to
+# sorry.ec.europa.eu for an hour; both outage pages were stored as versions of the
+# official template, and the change feed announced two template changes that never
+# happened. Across the corpus no document target has ever legitimately turned into
+# a web page (checked 28 Nov 2026).
+DOCUMENT_FORMATS = {".pdf", ".docx", ".doc", ".zip", ".md", ".txt", ".yaml", ".yml",
+                    ".json"}
+
+
+def prior_format(store: cap.Store, data_root: Path, source_id: str, tslug: str):
+    """The stored format (".pdf", ...) of the target's last version, or None."""
+    last_dir = store.state.get(store.key(source_id, tslug), {}).get("last_capture")
+    if not last_dir:
+        return None
+    try:
+        m = json.loads((data_root / last_dir / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    stored = str(m.get("stored_as") or "")
+    return "." + stored.split(".", 1)[1] if "." in stored else None
 
 
 def host_of(url: str) -> str:
@@ -384,12 +418,18 @@ def main() -> int:
                     else:
                         second = _obs(exc2)
                         witness, skipped = None, None
+                        standing = (streaks.get((source["id"], tslug)) or {}).get("confirmed_on")
                         if second["status_code"] in ABSENCE_STATUSES:
                             # 2. ask an independent witness before calling it absent
                             if args.no_wayback:
                                 skipped = "no-wayback"
                             elif witness_halt:
                                 skipped = witness_halt
+                            elif standing and not witness_due(url):
+                                # a confirmation stands until the document is seen
+                                # again; it is re-witnessed weekly, so it does not
+                                # take a daily slot from an unconfirmed claim
+                                skipped = "already-confirmed"
                             elif witnesses_used >= MAX_WITNESSES_PER_RUN:
                                 skipped = "budget"
                             else:
@@ -574,7 +614,25 @@ def main() -> int:
                 continue
 
             ext = ".html" if rendered else cap.guess_ext(meta["content_type"], meta["final_url"], raw)
-            text, notes = cap.extract_text(raw, ext)
+            was = None if rendered else prior_format(store, data_root, source["id"], tslug)
+            if ext == ".html" and was in DOCUMENT_FORMATS:
+                # a page served at a document's address (see DOCUMENT_FORMATS):
+                # recorded with its hash, never stored as a version of the document
+                stats["errors"] += 1
+                err = (f"served an HTML page ({len(raw):,} bytes, final URL "
+                       f"{meta.get('final_url')}) where this target has always served "
+                       f"a {was} document; not stored as a version")
+                failures.append((source["id"], url, err))
+                store.event(source=source["id"], target=tslug, url=url, kind=kind,
+                            outcome="error", error=err, sha256=sha,
+                            final_url=meta.get("final_url"),
+                            content_type=meta.get("content_type"),
+                            page_for_document=True)
+                print(f"  ERROR  {source['id']} [{kind}] {err}", flush=True)
+                time.sleep(args.throttle)
+                continue
+            text, notes = cap.extract_text(raw, ext,
+                                           **({"inpage": True} if target.get("inpage") else {}))
             # canonical change key: inner-member hash set for zips (outer bytes of
             # regenerated archives rotate; verify_corpus C5 recomputes this exact
             # key for raw.zip), whitespace-collapsed text hash for everything else

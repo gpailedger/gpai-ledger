@@ -23,7 +23,11 @@ followed one hop at a time and only while it stays on-site (probe_redirect,
 _resolve_on_site); the crawl, the sitemap read and the candidate fetch never leave
 the domain. Third-party document hosts (Drive, Hugging Face, CDNs) and the AIAL
 archive are never crawled: a source whose only locations are there gets
-"no provider site to hunt".
+"no provider site to hunt". One exception, which is not a crawl: a dead address in
+a provider's own object-store bucket (storage.googleapis.com/<bucket>/...) reads
+that bucket's anonymous listing under the same directory prefix, fetches only the
+objects whose size equals an archived version's, and records a relocation only on
+byte identity. It never leaves the bucket.
 
 Bounds: at most MAX_CANDIDATES candidates are scored per source (PDF links first),
 streams are capped at STREAM_CAP identity characters per side (alignment is
@@ -161,6 +165,64 @@ def stored_text(source_id: str, target_slug: str = None):
                     exact = p
     best = exact or fallback
     return best.read_text(encoding="utf-8") if best else None
+
+
+def stored_sizes(source_id: str, target_slug: str) -> set:
+    """Byte sizes of the target's archived versions (from their manifests)."""
+    out = set()
+    for key, entry in _state().items():
+        if entry.get("retired") or key != f"{source_id}::{target_slug}":
+            continue
+        for v in entry.get("versions", []):
+            try:
+                m = json.loads((DATA / v["dir"] / "manifest.json").read_text(encoding="utf-8"))
+                out.add(int(m["size_bytes"]))
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+    return out
+
+
+# Object stores providers publish from, with an anonymous listing. A file renamed
+# inside the provider's own bucket can only be in that bucket, and a byte-identical
+# object there IS the document: Google renamed Gemini 3 Pro's summary inside its
+# transparency-report bucket on 13 Oct 2026, and this hunt, which crawls only a
+# provider's website, reported "no provider site to hunt" for six weeks.
+BUCKET_URL = re.compile(r"^https://storage\.googleapis\.com/([a-z0-9][a-z0-9._-]{1,220})/(.+)$")
+BUCKET_MAX_PAGES = 5            # listing pages of 1,000 keys read per dead address
+
+
+def bucket_candidates(dead_url: str, sizes: set) -> list:
+    """Objects under the dead address's own directory prefix, in its own bucket,
+    whose size equals an archived version's - the only ones that could be it,
+    which keeps the fetches to a handful. Never leaves the bucket."""
+    from html import unescape
+    from urllib.parse import quote
+    m = BUCKET_URL.match(dead_url.split("?")[0].split("#")[0])
+    if not m or not sizes:
+        return []
+    bucket, key = m.group(1), m.group(2)
+    prefix = key.rsplit("/", 1)[0] + "/" if "/" in key else ""
+    out, marker = [], None
+    for _ in range(BUCKET_MAX_PAGES):
+        url = (f"https://storage.googleapis.com/{bucket}?prefix={quote(prefix)}"
+               + (f"&marker={quote(marker)}" if marker else ""))
+        try:
+            r = cap.guarded_request("GET", url, timeout=30)
+        except Exception:  # noqa: BLE001
+            break
+        if r.status_code != 200:
+            break
+        xml = r.text
+        for k, size in re.findall(r"<Contents>.*?<Key>([^<]+)</Key>.*?<Size>(\d+)</Size>",
+                                  xml, re.S):
+            k = unescape(k)
+            if int(size) in sizes and k != key:
+                out.append(f"https://storage.googleapis.com/{bucket}/{quote(k)}")
+        keys = re.findall(r"<Key>([^<]+)</Key>", xml)
+        if "<IsTruncated>true</IsTruncated>" not in xml or not keys:
+            break
+        marker = unescape(keys[-1])
+    return out
 
 
 def stored_shas(source_id: str, target_slug: str = None) -> set:
@@ -446,6 +508,36 @@ def main() -> int:
                          + "; no relocation recorded\n")
             continue
 
+        # rung 0.5: an object-store address - list its own bucket for the same
+        # bytes under another name (bucket_candidates); byte identity or nothing
+        own_shas = stored_shas(source_id, target)
+        skip_urls = tracked_elsewhere(source_id)
+        moved = None
+        for cand in bucket_candidates(dead_url, stored_sizes(source_id, target)):
+            if cand.rstrip("/") in skip_urls:
+                continue
+            try:
+                rawb, _metab = cap.fetch(cand, retries=0, timeout=60)
+            except Exception:  # noqa: BLE001
+                continue
+            if rawb is not None and cap.sha256_hex(rawb) in own_shas:
+                moved = cand
+                break
+        if moved:
+            relocations.setdefault(source_id, [])
+            if not any(r["url"] == moved for r in relocations[source_id]):
+                relocations[source_id].append({
+                    "kind": info.get("kind") or "provider-live", "url": moved,
+                    "replaces": dead_url,
+                    "note": f"auto-relocation, fingerprint-confirmed {now} "
+                            f"(byte-identical to an archived version of this target, "
+                            f"renamed within the same storage bucket; replaces {dead_url})",
+                })
+            lines.append(f"**relocated (fingerprint-confirmed):** `{moved}` — "
+                         f"byte-identical, renamed within the same storage bucket; "
+                         f"added to relocations.json\n")
+            continue
+
         baseline = stored_text(source_id, target_slug=target)
         if not baseline:
             lines.append("No stored text to fingerprint against — manual review needed.\n")
@@ -510,6 +602,9 @@ def main() -> int:
             if not any(r["url"] == best_url for r in relocations[source_id]):
                 relocations[source_id].append({
                     "kind": "provider-live", "url": best_url,
+                    # build_registry stops tracking the address a relocation
+                    # replaces: it is the same document, demonstrably elsewhere
+                    "replaces": dead_url,
                     "note": f"auto-relocation, fingerprint-confirmed {now} "
                             f"({why}; replaces {dead_url})",
                 })

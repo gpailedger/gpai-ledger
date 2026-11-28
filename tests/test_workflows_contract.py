@@ -154,10 +154,43 @@ def test_ledger_commit_step_strips_the_token_on_every_exit_path():
         assert "git remote set-url origin" in ln and "x-access-token" not in ln, ln
 
 
+CORPUS_ADD = ("git add -A data crawler/sources.json crawler/relocations.json "
+              "crawler/hub_editions.json reports")
+
+
 def test_ledger_commit_stages_only_corpus_paths():
+    # hub_editions.json: meta_hub.py registers a provider-attributed edition there
     s = step_by_id(doc("ledger.yml"), "commit")
     adds = [ln.strip() for ln in s["run"].splitlines() if ln.strip().startswith("git add")]
-    assert adds == ["git add -A data crawler/sources.json crawler/relocations.json reports"]
+    assert adds == [CORPUS_ADD]
+
+
+def test_ledger_parachute_stages_what_the_commit_stages():
+    bundles = [s for s in all_steps(doc("ledger.yml")) if "git bundle create" in s.get("run", "")]
+    assert CORPUS_ADD in bundles[0]["run"]
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_every_job_pins_its_runner_image(name):
+    # ubuntu-latest moved to 26.04 in November 2026, where this Playwright cannot
+    # install Chromium's system packages: an unpinned image changes under the job
+    for job in doc(name)["jobs"].values():
+        assert "latest" not in str(job["runs-on"]), f"{name}: {job['runs-on']}"
+
+
+def test_the_registry_step_keeps_its_status_through_the_churn_check():
+    # build_registry exits 2 the day it first holds something back; under bash -e
+    # that used to skip the timestamp-churn revert below it
+    run = step_by_id(doc("ledger.yml"), "registry")["run"]
+    assert "|| rc=$?" in run and run.rstrip().endswith('exit "$rc"')
+
+
+def test_the_red_flag_gate_reads_lint_warnings_through_env():
+    wf = doc("ledger.yml")
+    gate = [s for s in all_steps(wf)
+            if "exit 1" in s.get("run", "") and "steps.capture.outcome" in s.get("run", "")][0]
+    assert gate["env"]["LINT_WARNINGS"] == "${{ steps.sitelint.outputs.warnings }}"
+    assert "outputs.warnings" not in gate["run"]           # no expansion inside the script
 
 
 def test_ledger_job_permissions_are_least_privilege():

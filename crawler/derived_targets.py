@@ -6,8 +6,9 @@ document URL, fetches the document, and stores it keyed on a STABLE identifier s
 rotating signatures never mint versions but content changes do.
 
 Covered:
-- Cohere Command A+: docs page embeds a pre-signed S3 URL (expires weekly);
-  stable key = the unsigned S3 path.
+- Cohere Command A+: docs page links the summary either as a pre-signed S3 URL
+  (expires weekly; the form until October 2026) or through the docs site's own
+  file route; stable key = the unsigned bucket address of the object either way.
 - Anthropic trust-center bundle: portal page carries /doc/trust-zip?r=<token>
   (token rotates); stable key = the unsigned bundle path.
 
@@ -114,6 +115,20 @@ COHERE_SUMMARY_RE = re.compile(
     r'[^"\s?]*eu-ai-public-summary[^"\s]*')
 
 
+# Since October 2026 the docs page links the same bucket object through the docs
+# site's own file route instead of a pre-signed S3 URL. The object key is
+# content-addressed (its second segment is the file's SHA-256), the route serves the
+# file directly, and the key is what the version chain was always keyed on - so the
+# stable key stays the bucket address of that key and the chain continues. The host
+# is fixed; only the key is taken from the page, and only in this exact shape.
+COHERE_FILE_ROUTE_RE = re.compile(
+    r'(?:https://docs\.cohere\.com)?/_fern-files/'
+    r'(cohere\.docs\.buildwithfern\.com/[0-9a-f]{64}/[^"\'\s?#<>]*'
+    r'eu-ai-public-summary[^"\'\s?#<>]*\.pdf)')
+COHERE_BUCKET = "https://fdr-prod-docs-files-public.s3.us-east-1.amazonaws.com/"
+COHERE_FILE_ROUTE = "https://docs.cohere.com/_fern-files/"
+
+
 def cohere(store: cap.Store) -> bool:
     html = render_watch_page("https://docs.cohere.com/docs/command-a-plus")
     if not html:
@@ -121,13 +136,22 @@ def cohere(store: cap.Store) -> bool:
     # host anchored to the bucket's amazonaws.com origin: a link injected into the
     # docs page must not redirect the miner to a look-alike host
     m = COHERE_SUMMARY_RE.search(html)
-    if not m:
-        print("  cohere: no signed summary URL on docs page — layout changed?")
-        return False
-    signed = m.group(0).replace("&amp;", "&")
+    if m:
+        signed = m.group(0).replace("&amp;", "&")
+        fetch_url, stable = signed, signed.split("?")[0]
+        how = "the link embeds an expiring signature"
+    else:
+        f = COHERE_FILE_ROUTE_RE.search(html)
+        if not f:
+            print("  cohere: no summary link on docs page (neither a signed bucket URL "
+                  "nor the docs site's file route) — layout changed?")
+            return False
+        fetch_url, stable = COHERE_FILE_ROUTE + f.group(1), COHERE_BUCKET + f.group(1)
+        how = "served through the docs site's file route; keyed on the bucket object"
     status = store_document(store, "cohere/command-a-plus", "Cohere", "Command A Plus",
-                            signed, signed.split("?")[0],
-                            "downloaded via the document link publicly offered on the provider's docs page (the link embeds an expiring signature)")
+                            fetch_url, stable,
+                            f"downloaded via the document link publicly offered on the "
+                            f"provider's docs page ({how})")
     return status != "error"
 
 

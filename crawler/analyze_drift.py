@@ -55,7 +55,16 @@ consecutive version pair of every target, and one per live-vs-archive pair:
   not evidence of a content change; when an earlier capture made with the SAME
   method as the newest one exists, the newest is also compared with it like for
   like, and a real edit found that way makes the record `changed` with
-  `compared_with` naming that capture) | no-text
+  `compared_with` naming that capture) | format-changed (the two captures are
+  stored in different formats - a PDF, then an HTML page at the same address - so
+  their texts are not two states of one document; compared like for like with the
+  newest earlier capture in the newest one's format, exactly as method-changed) |
+  no-text
+identity-v5 (28 Nov 2026) adds format-changed, and re-extracts a summary published
+as a web page without the page's header, navigation and footer, and a Hugging Face
+Space as its app frames alone (capture.extract_html_text); under identity-v4 a
+Commission outage page, a site menu and other models' download counters had each
+been recorded as content changes.
 A record is computed once under the rule version it names; if the rule changes, the
 record is recomputed and the earlier verdict kept under prior_verdicts. The site
 takes its "content changed" notes and /changes/ entries from that ledger.
@@ -75,7 +84,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DOC_EXTS = (".pdf", ".zip", ".md", ".txt", ".docx")
 SIMILAR = 0.995
-RULE_VERSION = "identity-v4"
+RULE_VERSION = "identity-v5"
 MIN_MOVE_WORDS = 2      # shortest block that can be a move (when it is a whole run)
 LONG_MOVE_WORDS = 4     # a block this long is a move wherever it sits
 CHAR_ALIGN_CAP = 25_000_000   # len(old chars) * len(new chars) aligned per region
@@ -135,17 +144,27 @@ def extractor_for(stored_as: str) -> str:
     return f"no extractor for {ext or 'this format'}"
 
 
+def is_inpage(m: dict) -> bool:
+    """Whether a capture is of a summary published as a web page (the registry's
+    in-page targets), whose header, navigation and footer are not the document."""
+    from build_registry import INPAGE_DOC_URLS
+    return ((m or {}).get("http") or {}).get("url") in INPAGE_DOC_URLS
+
+
 def reextract(cap_dir: str):
     """(words, extractor label) of the capture's text extracted NOW from its
     stored bytes; words is None when the bytes are missing or no text results."""
     m = load_manifest(cap_dir)
     if not m or "." not in str(m.get("stored_as", "")):
         return None, None
-    label = extractor_for(m["stored_as"])
+    inpage = is_inpage(m) and m["stored_as"].endswith(".html")
+    label = extractor_for(m["stored_as"]) + (
+        ", page header/navigation/footer set aside" if inpage else "")
     p = DATA / cap_dir / m["stored_as"]
     if not p.exists():
         return None, label
-    text, _notes = cap.extract_text(p.read_bytes(), "." + m["stored_as"].split(".", 1)[1])
+    text, _notes = cap.extract_text(p.read_bytes(), "." + m["stored_as"].split(".", 1)[1],
+                                    **({"inpage": True} if inpage else {}))
     return (words_of(text) if text else None), label
 
 
@@ -389,6 +408,35 @@ def method_changed(a_dir: str, b_dir: str) -> bool:
     return capture_method(ma) != capture_method(mb)
 
 
+# Formats whose texts are comparable with each other: plain-text files are one
+# family whatever their suffix (AIAL's evaluations were stored as .txt in August
+# 2026 and as .yaml since), as are Word's two.
+FORMAT_FAMILIES = {"txt": "text", "md": "text", "yaml": "text", "yml": "text",
+                   "json": "text", "doc": "word", "docx": "word"}
+
+
+def stored_format(cap_dir: str) -> str:
+    stored = str((load_manifest(cap_dir) or {}).get("stored_as") or "")
+    ext = stored.split(".", 1)[1] if "." in stored else ""
+    return FORMAT_FAMILIES.get(ext, ext)
+
+
+def format_changed(a_dir: str, b_dir: str) -> bool:
+    """Two captures stored in different kinds of format (a PDF, then an HTML
+    page): not two states of one document's text, whatever the words say."""
+    fa, fb = stored_format(a_dir), stored_format(b_dir)
+    return bool(fa and fb and fa != fb)
+
+
+def _same_format_before(vs, i, cur: dict):
+    """The newest version before vs[i] stored in cur's format, or None."""
+    want = stored_format(cur["dir"])
+    for v in reversed(vs[:i]):
+        if stored_format(v["dir"]) == want:
+            return v
+    return None
+
+
 def load_vdiffs() -> dict:
     p = vdiffs_path()
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -475,6 +523,32 @@ def _like_for_like(vs, i, cur: dict):
     return None
 
 
+def _like_for_like_record(rec: dict, alt, cur: dict, role: str, how: str) -> None:
+    """Compare cur with alt (an earlier capture made the same way) and, if that
+    finds a real edit, turn the not-comparable record into `changed` naming it.
+    The same-method pair is recorded either way."""
+    if not alt:
+        return
+    rec2 = compare_captures(alt["dir"], cur["dir"], roles=(role, "newest"))
+    rec["same_method_pair"] = {
+        "from_dir": alt["dir"], "verdict": rec2["verdict"],
+        "similarity": rec2.get("similarity"), "word_delta": rec2.get("word_delta"),
+        "moved_words": rec2.get("moved_words"),
+        "compared_via": rec2.get("compared_via")}
+    if rec2["verdict"] == "changed" and rec2.get("word_delta"):
+        rec.update({"verdict": "changed", "similarity": rec2["similarity"],
+                    "word_delta": rec2["word_delta"],
+                    "moved_words": rec2.get("moved_words", 0),
+                    "changes": rec2.get("changes", []),
+                    "same_tool": rec2.get("same_tool", False),
+                    "compared_via": rec2["compared_via"] + " — like for like: "
+                    f"compared with the newest earlier capture made {how}, "
+                    "not the immediately previous one",
+                    "compared_with": alt["dir"]})
+        if rec2.get("alignment"):
+            rec["alignment"] = rec2["alignment"]
+
+
 def update_version_diffs(state: dict, vdiffs: dict) -> int:
     """Give every consecutive version pair of every target a ledger record under
     the current rule. Returns the number of records computed."""
@@ -487,34 +561,22 @@ def update_version_diffs(state: dict, vdiffs: dict) -> int:
             if _current(vdiffs, k):
                 continue
             rec = compare_captures(prev["dir"], cur["dir"])
-            if rec["verdict"] in ("changed", "changed-unverified") and method_changed(prev["dir"], cur["dir"]):
+            if rec["verdict"] in ("changed", "changed-unverified") and format_changed(prev["dir"], cur["dir"]):
+                # a PDF and the HTML page later served at its address are not two
+                # states of one text (the Commission's outage page, 16 Sep 2026);
+                # like for like with the newest earlier capture in this format
+                rec["verdict"] = "format-changed"
+                _like_for_like_record(rec, _same_format_before(vs, i, cur), cur,
+                                      "same-format earlier", "in the same format")
+            elif rec["verdict"] in ("changed", "changed-unverified") and method_changed(prev["dir"], cur["dir"]):
                 # a text difference between captures made with different methods
                 # is not evidence of a content change; the measurements stay —
                 # but a page whose method flaps on every capture must not be able
                 # to hide an edit: compare like for like with the newest earlier
                 # capture made with the same method, when there is one
                 rec["verdict"] = "method-changed"
-                alt = _like_for_like(vs, i, cur)
-                if alt:
-                    rec2 = compare_captures(alt["dir"], cur["dir"],
-                                            roles=("same-method earlier", "newest"))
-                    rec["same_method_pair"] = {
-                        "from_dir": alt["dir"], "verdict": rec2["verdict"],
-                        "similarity": rec2.get("similarity"), "word_delta": rec2.get("word_delta"),
-                        "moved_words": rec2.get("moved_words"),
-                        "compared_via": rec2.get("compared_via")}
-                    if rec2["verdict"] == "changed" and rec2.get("word_delta"):
-                        rec.update({"verdict": "changed", "similarity": rec2["similarity"],
-                                    "word_delta": rec2["word_delta"],
-                                    "moved_words": rec2.get("moved_words", 0),
-                                    "changes": rec2.get("changes", []),
-                                    "same_tool": rec2.get("same_tool", False),
-                                    "compared_via": rec2["compared_via"] + " — like for like: "
-                                    "compared with the newest earlier capture made with the "
-                                    "same method, not the immediately previous one",
-                                    "compared_with": alt["dir"]})
-                        if rec2.get("alignment"):
-                            rec["alignment"] = rec2["alignment"]
+                _like_for_like_record(rec, _like_for_like(vs, i, cur), cur,
+                                      "same-method earlier", "with the same method")
             _store(vdiffs, k, rec, source=sid, target=tslug,
                    from_dir=prev["dir"], to_dir=cur["dir"],
                    from_sha256=prev["sha256"], to_sha256=cur["sha256"])
@@ -573,6 +635,7 @@ def _history_cell(sh) -> str:
         return f"differs by the stored extracts ({sh.get('word_delta')} word(s); not re-extracted)"
     return {"identical-text": "identical text", "single-version": "single version",
             "method-changed": "capture method changed (not comparable)",
+            "format-changed": "stored format changed (not comparable)",
             "no-text": "no text to compare", "no-record": "—"}.get(v, "—")
 
 

@@ -563,12 +563,53 @@ def _bounded_zip_members(zf):
         yield info, inner
 
 
-def extract_html_text(data: bytes) -> str:
+_FRAME_MARK = re.compile(rb"<!-- gpai-ledger:frame (\S+) -->")
+_HF_SPACE_TITLE = re.compile(rb"<title>[^<]{0,300}\bHugging Face Space by\b", re.I)
+_HF_SPACE_APP = re.compile(rb"https://[a-z0-9-]+\.hf\.space/")
+
+
+def hf_space_app(data: bytes):
+    """The app frame(s) of a rendered Hugging Face Space, or None.
+
+    huggingface.co/spaces/<owner>/<name> is a wrapper: Hugging Face's header, like
+    counter and "Linked models" menu - other models' download and like counts -
+    around an iframe from <name>.hf.space that holds the Space itself. The renderer
+    appends each captured frame after a "gpai-ledger:frame <url>" marker. For a
+    Space the document IS the app, so its text is the app frames' text alone. The
+    wrapper's counters change daily: from 11 Aug to 28 Nov 2026 they minted 62
+    "versions" of SmolLM3's summary, whose app text was identical in every one."""
+    if not _HF_SPACE_TITLE.search(data[:65536]):
+        return None
+    marks = list(_FRAME_MARK.finditer(data))
+    parts = [data[m.end():(marks[i + 1].start() if i + 1 < len(marks) else len(data))]
+             for i, m in enumerate(marks) if _HF_SPACE_APP.match(m.group(1))]
+    return b"\n".join(parts) if parts else None
+
+
+# Site furniture around a summary published as a web page. Bria's EU-policy page
+# recorded eight "content changes" from 17 Aug to 16 Nov 2026, every one of them
+# in its header, navigation or footer ("Explore APIs" became "Contact us"); with
+# those three elements set aside its summary had not changed at all.
+PAGE_CHROME_TAGS = ("header", "nav", "footer")
+
+
+def extract_html_text(data: bytes, page_chrome: bool = True) -> str:
+    """Text of an HTML capture. page_chrome=False sets aside the page's own
+    header, navigation and footer - for a summary published AS a web page, so
+    that the document's text is the document - unless that would leave under half
+    of the page's words, which means the layout keeps content in those elements."""
     from bs4 import BeautifulSoup
-    soup = BeautifulSoup(data, "html.parser")
+    app = hf_space_app(data)
+    soup = BeautifulSoup(app if app is not None else data, "html.parser")
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
-    return soup.get_text("\n")
+    full = soup.get_text("\n")
+    if page_chrome:
+        return full
+    for tag in soup(list(PAGE_CHROME_TAGS)):
+        tag.decompose()
+    body = soup.get_text("\n")
+    return body if len(body.split()) * 2 >= len(full.split()) else full
 
 
 LIGATURES = str.maketrans({
@@ -689,8 +730,10 @@ def _docx_para_text(para, W) -> str:
     return "".join(parts)
 
 
-def extract_text(data: bytes, ext: str):
-    """Returns (text or None, notes list). ZIPs: concatenates text of inner PDFs."""
+def extract_text(data: bytes, ext: str, inpage: bool = False):
+    """Returns (text or None, notes list). ZIPs: concatenates text of inner PDFs.
+    inpage: the HTML is a summary published as a web page (the registry's
+    "inpage" targets) - its header, navigation and footer are not the document."""
     notes = []
 
     def _finish(text: str):
@@ -706,7 +749,10 @@ def extract_text(data: bytes, ext: str):
         if ext == ".pdf":
             return _finish(normalize(_pdf_text_bounded(data)))
         if ext == ".html":
-            return normalize(extract_html_text(data)), notes
+            if inpage:
+                notes.append("in-page summary: the page's header, navigation and "
+                             "footer are not part of the extracted text")
+            return normalize(extract_html_text(data, page_chrome=not inpage)), notes
         if ext == ".docx":
             return _finish(normalize(extract_docx_text(data)))
         # .yaml/.yml are read as text but are deliberately NOT in the site's
@@ -1016,17 +1062,26 @@ def _spn2_json(resp):
         return {}
 
 
-def _wayback_save_spn2(url: str, auth: str, timeout: int) -> dict:
+def _wayback_save_spn2(url: str, auth: str, timeout: int,
+                       capture_errors: bool = False) -> dict:
     """Authenticated Save Page Now: submit a capture job and poll for the
     capture it assigns. `answered` marks a verdict about the URL itself (as
-    opposed to the Archive dropping us), so callers can tell the two apart."""
+    opposed to the Archive dropping us), so callers can tell the two apart.
+
+    capture_errors asks for what a witness needs: SPN2 archives only 200 answers
+    unless `capture_all=1` is sent ("By default, only pages with HTTP status 200
+    OK are captured", SPN2 API docs), so a 404 left no capture to read back - and
+    a recent capture must not be reused for an observation of the present."""
     requested_at = utc_now()
     headers = dict(HEADERS)
     headers.update({"Accept": "application/json", "Authorization": auth})
+    data = {"url": url, "skip_first_archive": "1"}
+    if capture_errors:
+        data["capture_all"] = "1"
+    else:
+        data["if_not_archived_within"] = SPN2_REUSE_WITHIN
     try:
-        r = requests.post(SPN2_ENDPOINT, headers=headers, timeout=timeout,
-                          data={"url": url, "skip_first_archive": "1",
-                                "if_not_archived_within": SPN2_REUSE_WITHIN})
+        r = requests.post(SPN2_ENDPOINT, headers=headers, timeout=timeout, data=data)
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": repr(exc), "via": "spn2",
                 "requested_at": requested_at, "at": utc_now()}
@@ -1066,6 +1121,10 @@ def _wayback_save_spn2(url: str, auth: str, timeout: int) -> dict:
         return {"ok": False, "status_code": 200, "spn_status": 200,
                 "error": str(status.get("status_ext") or status.get("message")
                              or "spn2 error")[:300],
+                # the job's own verdict, e.g. "error:not-found" ("Target URL not
+                # found (status=404)"): what the Archive's crawler saw at the URL
+                "status_ext": str(status.get("status_ext") or "")[:80] or None,
+                "message": str(status.get("message") or "")[:300] or None,
                 "answered": True, "job_id": job_id, "via": "spn2",
                 "requested_at": requested_at, "at": utc_now()}
     return {"ok": False, "error": f"spn2 job {job_id} unfinished after "
@@ -1073,7 +1132,7 @@ def _wayback_save_spn2(url: str, auth: str, timeout: int) -> dict:
             "via": "spn2", "requested_at": requested_at, "at": utc_now()}
 
 
-def wayback_save(url: str, timeout: int = 120):
+def wayback_save(url: str, timeout: int = 120, capture_errors: bool = False):
     """Best-effort triggered Wayback save. Returns outcome dict, never raises.
 
     A recorded snapshot URL means Save Page Now accepted the request; durable
@@ -1088,7 +1147,7 @@ def wayback_save(url: str, timeout: int = 120):
     """
     auth = ia_auth()
     if auth:
-        return _wayback_save_spn2(url, auth, timeout)
+        return _wayback_save_spn2(url, auth, timeout, capture_errors=capture_errors)
     requested_at = utc_now()
     try:
         r = requests.get("https://web.archive.org/save/" + url,
@@ -1137,6 +1196,11 @@ def wayback_save(url: str, timeout: int = 120):
 WITNESS_FRESH_SLACK_S = 120
 WITNESS_ATTEMPTS = 4
 WITNESS_POLL_S = 15
+# SPN2 job verdicts that are the origin telling the Archive's crawler the document
+# is not there (SPN2 API docs: "error:not-found - Target URL not found
+# (status=404)"). SPN2 has no code for 410; a 410 is archived under capture_all
+# and read back like any other capture.
+SPN2_ABSENT_VERDICTS = ("error:not-found",)
 
 
 def wayback_witness(url: str) -> dict:
@@ -1148,18 +1212,28 @@ def wayback_witness(url: str) -> dict:
     and it describes the present only if that Memento-Datetime is not older
     than the request (Wayback redirects exact-timestamp URLs to the NEAREST
     capture, and SPN can hand back a deduplicated capture up to ~30 min old).
-    Result: saw = "live" (fresh replay 200) | "absent" (fresh replay 404/410) |
-    "inconclusive" (everything else — never treated as absence). Every field an
-    auditor needs is recorded: SPN status, replayed URL, Memento-Datetime,
-    replay status, redirect chain, origin server header, and a reason.
+    Result: saw = "live" (fresh replay 200) | "absent" (fresh replay 404/410, or
+    the capture job's own verdict "error:not-found") | "inconclusive" (everything
+    else — never treated as absence). Every field an auditor needs is recorded:
+    SPN status and job verdict, replayed URL, Memento-Datetime, replay status,
+    redirect chain, origin server header, and a reason.
+
+    The request asks SPN2 to archive error answers too (capture_all): without it
+    SPN2 captures only 200s, so from August to November 2026 every witness of a
+    dead document ended in a finished job with no capture - 87 times in November
+    alone - and read as inconclusive. That job had in fact answered: its verdict
+    "error:not-found" is the Archive's crawler, from the Archive's network, being
+    told 404. It is kept as an observation in its own right for when no capture
+    can be read back.
     """
     from datetime import timedelta
     from email.utils import parsedate_to_datetime
     t0 = datetime.now(timezone.utc)
-    save = wayback_save(url)
+    save = wayback_save(url, capture_errors=True)
     spn_status = save.get("spn_status", save.get("status_code"))
     out = {"witness": "wayback", "saw": "inconclusive", "status": None,
            "snapshot": save.get("snapshot"), "spn_status": spn_status,
+           "spn_verdict": save.get("status_ext"), "spn_job": save.get("job_id"),
            "requested_at": t0.strftime("%Y-%m-%dT%H:%M:%SZ"), "memento_datetime": None,
            "final_url": None, "redirects": [], "origin_server": None, "reason": None,
            "at": utc_now()}
@@ -1169,9 +1243,16 @@ def wayback_witness(url: str) -> dict:
         # left to the poll loop below and does not halt witnessing for the run.
         out["reason"] = "rate-limited"
         return out
+    if not snap and save.get("answered") and save.get("status_ext") in SPN2_ABSENT_VERDICTS:
+        # the capture job ran now, from the Archive's network, and the origin
+        # answered it 404: an independent observation of absence
+        out["saw"], out["reason"] = "absent", None
+        out["status"] = 404
+        return out
     if not snap:
-        out["reason"] = "spn-no-capture" + (f" (SPN {save.get('status_code')})"
-                                            if save.get("status_code") else "")
+        out["reason"] = ("spn-no-capture" + (f" (SPN {save.get('status_code')})"
+                                             if save.get("status_code") else "")
+                         + (f": {save['status_ext']}" if save.get("status_ext") else ""))
         return out
     for attempt in range(WITNESS_ATTEMPTS):
         try:

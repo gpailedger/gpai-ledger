@@ -6,6 +6,14 @@ AIAL (aial.ie, Trinity College Dublin / ADAPT) publishes per-model eval YAMLs wi
 provider's live summary URL, dates, and their write-once archive filename. We seed the
 registry from that metadata with attribution, then add direct document URLs verified at
 Gate 1 and the Commission's own regulatory baseline documents.
+
+Upstream metadata is hand-written and changes in waves, so the refresh decides
+every anomaly for the one model it concerns and writes the rest of the registry:
+a tracked source is never dropped (its committed entry is carried forward), a
+document is never filed under two models (the source that held it keeps it), and
+a new model whose only document is disputed is held out. Everything held back is
+listed in reports/registry-anomalies.json with the date it was first seen; the
+exit status is 2 on the day something new is held back, 0 otherwise.
 """
 import hashlib
 import json
@@ -27,6 +35,10 @@ MODEL_NAME_OVERRIDES = {
     "MAI Image 2": "MAI-Image-2",
     "MAI Image 2.5": "MAI-Image-2.5",
     "MAI Thinking 1": "MAI-Thinking-1",
+    # AIAL's 26 Oct 2026 header correction dropped the version; xAI's document is
+    # titled for "Grok Voice Think Fast 2.0", and the name is also what keeps the
+    # model on the id its captures live under (read 28 Nov 2026)
+    "Grok Voice Think Fast": "Grok Voice Think Fast 2.0",
 }
 
 AIAL_SITE = "https://aial.ie/research/gpai-training-transparency/"
@@ -57,10 +69,10 @@ DROP_URL_PREFIXES = (
     # Apertus 1.5: HF repo is login-gated (HTTP 401); public copy tracked in
     # EXTRA_TARGETS from the provider's apertus-legal GitHub repo
     "https://huggingface.co/swiss-ai/Apertus-v1.5-70B",
-    # MAI Code 1.1 Flash: AIAL links the upper-case .PDF spelling; microsoft.ai
-    # serves the same bytes at the .pdf address this ledger has tracked since
-    # 17 Aug 2026, which stays the tracked target (EXTRA_TARGETS)
-    "https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.PDF",
+    # (MAI Code 1.1 Flash's upper-case .PDF spelling was dropped here while
+    # microsoft.ai served the same bytes at .pdf. Since 11 Nov 2026 only the .PDF
+    # address answers - byte-identical, relocated by the hunt on 16 Nov - so AIAL's
+    # link is the tracked target again.)
     # Mistral AI moved its five summaries from legal.cms.mistral.ai/assets/ to
     # legal.mistral.ai/documents/. The old addresses have answered 404 since
     # 11 Sep 2026; each new one serves bytes identical to the last capture of the
@@ -78,6 +90,11 @@ DROP_URL_PREFIXES = (
     "https://dl.labs.linagora.com/files/models/OpenLLM-France/AI_Act_summaries/",
     # - Tencent Hy3: the EdgeOne edge answers HTTP 567 with a challenge page
     "https://hy.tencent.ai/legal/Hy3-Training-Data-Summary-20260820.pdf",
+    # - Midjourney: its help centre has answered automated clients with a
+    #   Cloudflare challenge (HTTP 403) since 25 Oct 2026, from both networks this
+    #   project checks from (verified 28 Nov 2026); the article was captured on
+    #   13 Sep 2026, and AIAL's archived copy carries the model
+    "https://docs.midjourney.com/hc/en-us/articles/48067080311309-Public-Summary-of-Training-Content",
 )
 
 # Corrections to AIAL metadata bugs; drop each override once the upstream eval YAML
@@ -132,6 +149,12 @@ def normalize_url(url: str) -> str:
     # HF /blob/ pages are HTML viewers; /resolve/ serves the document itself
     if "huggingface.co/" in url and "/blob/" in url:
         url = url.replace("/blob/", "/resolve/")
+    # so are GitHub's: tracked as-is, a viewer page mints a version whenever
+    # GitHub's own page furniture changes (AIAL began linking Apertus 1.5's summary
+    # this way on 19 Oct 2026); raw.githubusercontent.com serves the file
+    gh = re.match(r"^https://github\.com/([^/?#]+)/([^/?#]+)/blob/([^?#]+)$", url)
+    if gh:
+        url = f"https://raw.githubusercontent.com/{gh.group(1)}/{gh.group(2)}/{gh.group(3)}"
     return url
 
 # Manually verified direct document URLs, added when AIAL's link differs
@@ -146,9 +169,8 @@ EXTRA_TARGETS = {
     "gpt-5-6-luna": [
         ("provider-live", "https://cdn.openai.com/pdf/gpt-5-6-luna-eu-ai-act-public-summary-of-training-content.pdf"),
     ],
-    "gemini-3-pro": [
-        ("provider-live", "https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_2026-7-2_2026-7-2_en_v1.pdf"),
-    ],
+    # (gemini-3-pro's hand-verified address was dropped 28 Nov 2026: Google renamed
+    # the file on 13 Oct; relocations.json carries the byte-identical successor.)
     "grok-4-5": [
         ("provider-live", "https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-4.5_8jul2026.docx-fc25014a.pdf"),
     ],
@@ -169,11 +191,8 @@ EXTRA_TARGETS = {
     "mai-cyber-1-flash": [
         ("provider-live", "https://microsoft.ai/pdf/MAI-Cyber-1-Flash-Data-Card.pdf"),
     ],
-    # found by this project's Tier-3 hunt 17 Aug 2026, before AIAL tracked the
-    # model; kept over AIAL's .PDF spelling of the same file (DROP_URL_PREFIXES)
-    "mai-code-1-1-flash": [
-        ("provider-live", "https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.pdf"),
-    ],
+    # (mai-code-1-1-flash's .pdf address, found by this project's hunt on 17 Aug
+    # 2026, has answered 404 since 11 Nov; see DROP_URL_PREFIXES.)
     # Locations verified by manual browser check, 17 Aug 2026:
     "bria": [
         ("provider-live", "https://bria.ai/eu-policy"),
@@ -200,21 +219,30 @@ EXTRA_TARGETS = {
     "fibo": [
         ("provider-live", "https://drive.google.com/uc?export=download&id=1z3JFPBQCRKdj5F-Qfgp4TaNITWcMZtOi"),
     ],
-    # Mistral AI's new document addresses (see DROP_URL_PREFIXES), 13 Sep 2026:
+    # Mistral AI's new document addresses (see DROP_URL_PREFIXES), 13 Sep 2026.
+    # Since AIAL's 17 Nov 2026 "org links" pass their metadata links each model's
+    # AI-governance page instead: a model-lifecycle overview that does not itself
+    # carry the summary (read 28 Nov 2026), so it is tracked as the page, not the
+    # document.
     "ministral-3-14b": [
         ("provider-live", "https://legal.mistral.ai/documents/Ministral%203%20-%2014B%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf"),
+        ("provider-page", "https://legal.mistral.ai/ai-governance/models/ministral-3-14b"),
     ],
     "ministral-3-8b": [
         ("provider-live", "https://legal.mistral.ai/documents/Ministral%203%20-%208B%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf"),
+        ("provider-page", "https://legal.mistral.ai/ai-governance/models/ministral-3-8b"),
     ],
     "ministral-3-3b": [
         ("provider-live", "https://legal.mistral.ai/documents/Ministral%203%20-%203B%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf"),
+        ("provider-page", "https://legal.mistral.ai/ai-governance/models/ministral-3-3b"),
     ],
     "mistral-large-3": [
         ("provider-live", "https://legal.mistral.ai/documents/Mistral%20Large%203%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf"),
+        ("provider-page", "https://legal.mistral.ai/ai-governance/models/mistral-large-3"),
     ],
     "mistral-small-4": [
         ("provider-live", "https://legal.mistral.ai/documents/Mistral%20Small%204%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf"),
+        ("provider-page", "https://legal.mistral.ai/ai-governance/models/mistral-small-4"),
     ],
 }
 
@@ -382,14 +410,14 @@ EVAL_FILE_SLUGS = {
     # model name, summary link and archived copy all say Phi-3.5 Vision Instruct
     # (AIAL's 14 Sep 2026 rename put the organisation in front of the same stem)
     "microsoft-phi-3.5-reasoning": "phi-3-5-vision-instruct",
-    # model name and summary title say Seedream 5.0 Pro, ByteDance's image model,
-    # not Seedance, its video model
-    "bytedance-seedance-5.0pro": "seedream-5-0-pro",
+    # (bytedance-seedance-5.0pro -> seedream-5-0-pro lapsed on 26 Oct 2026: AIAL
+    # renamed the file bytedance-seedream-5.0pro.yaml, which the identity rule maps.)
 }
 
 # A second AIAL evaluation file of a model already built from another file. It is
 # skipped while that source is still built from its own file; if that ever stops,
-# the refresh fails, so which file carries the model is decided, not inherited.
+# the model's committed entry stands and the run reports it, so which file carries
+# the model is decided, not inherited.
 # Empty since 16 Sep 2026: AIAL's rename pass deleted veo-3.1.yaml outright, and
 # deleted grok-voice-think-fast-2.yaml while keeping the twin whose header is
 # wrong, which now carries the model on its own (see MISLABELLED_EVAL_HEADERS).
@@ -413,15 +441,11 @@ MISATTRIBUTED_EVAL_FILES = {
 # named second: (the header as read, what the file is really about, why). The rewrite
 # stands only while the header still reads that way; once AIAL corrects it the file is
 # taken at its word again, with a note to drop the entry.
-MISLABELLED_EVAL_HEADERS = {
-    "xai-grok-voice-think-fast2.0.yaml": (
-        ("Meta AI", "Muse Glimmer"),
-        ("xAI", "Grok Voice Think Fast 2.0"),
-        "its header is meta-muse-glimmer.yaml's, while model_link, org_link, "
-        "public_summary_link and archive_file_name are all xAI's Grok Voice Think "
-        "Fast 2.0; AIAL's 14 Sep 2026 rename deleted grok-voice-think-fast-2.yaml, "
-        "the file that carried the model, leaving only this one (read 16 Sep 2026)"),
-}
+#
+# Empty since 28 Nov 2026: AIAL corrected xai-grok-voice-think-fast2.0.yaml's
+# "Muse Glimmer / Meta AI" header on 26 Oct (it now reads xAI / Grok Voice Think
+# Fast; MODEL_NAME_OVERRIDES restores the version its document carries).
+MISLABELLED_EVAL_HEADERS: dict = {}
 
 
 def eval_slug(stem: str, org: str, model: str) -> str:
@@ -485,12 +509,182 @@ def aial_archive_names(repo: Path):
 # Source ids the operator has deliberately retired (id -> dated reason). A retired
 # source is never dropped: the refresh carries its last committed entry forward
 # flagged "retired", the sweep stops fetching it, and the site keeps its pages and
-# permalinks with a "no longer tracked" note. Every other disappearance of a
-# tracked id fails the refresh.
-RETIRED_SOURCE_IDS: dict = {}
+# permalinks with a "no longer tracked" note. A tracked id that disappears without
+# an entry here is carried forward too (see carry_forward below), so a source is
+# never dropped either way; this list is where a deliberate, dated reason lives.
+RETIRED_SOURCE_IDS: dict = {
+    "black-forest-labs/flux-2": (
+        "retired 2026-09-29: the AI Accountability Lab removed its evaluation of the "
+        "FLUX.2 family entry that day (the file was reused for another model); the "
+        "four FLUX.2 variants it lists separately stay tracked, and no document of "
+        "this entry's own had been located"),
+}
+
+# Everything the refresh refused to take in, and why, is written here each run.
+# The file is committed with the corpus, so a reader can see what the registry is
+# holding back without reading the run log.
+REGISTRY_ANOMALIES_PATH = (Path(__file__).resolve().parent.parent
+                           / "reports" / "registry-anomalies.json")
+
+# Editions a provider's own transparency hub attributes to a model AIAL does not
+# list (written by meta_hub.py). The hub is the provider naming its own document,
+# so the edition becomes a source; see hub_source().
+HUB_EDITIONS_PATH = Path(__file__).parent / "hub_editions.json"
+
+# A document belongs to one model. These are the kinds that ARE the document: the
+# provider's own file, or AIAL's archived copy of it. Rendered hub pages several
+# models link (Anthropic's trust centre, Meta's transparency hub) are shared by
+# design, and overview pages (provider-page) are not the document.
+CLAIM_KINDS = ("provider-live", "aial-archive")
+# what an AIAL evaluation file contributes, and nothing else does
+AIAL_EVAL_TARGET_KINDS = ("aial-eval", "aial-eval-page")
+# a target that makes an AIAL-derived source "published"
+DOCUMENT_TARGET_KINDS = ("provider-live", "provider-page", "aial-archive")
 
 
-def main(aial_repo: str, out_path=None) -> None:
+def _today() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def doc_key(url: str) -> str:
+    """The identity of a document address for the one-document-one-model rule:
+    fragment dropped, trailing slash and case folded on the path, query kept."""
+    base, sep, query = url.split("#")[0].partition("?")
+    return base.rstrip("/").lower() + sep + query
+
+
+def derive_status(targets) -> str:
+    return ("published" if any(t["kind"] in DOCUMENT_TARGET_KINDS for t in targets)
+            else "missing")
+
+
+_REPLACES = re.compile(r"replaces (https?://[^\s)]+)")
+
+
+def replaced_url(relocation: dict):
+    """The address a fingerprint-confirmed relocation supersedes: the structured
+    field, or - for entries written before it existed - the one the note names."""
+    if relocation.get("replaces"):
+        return relocation["replaces"]
+    m = _REPLACES.search(relocation.get("note") or "")
+    return m.group(1) if m else None
+
+
+def load_hub_editions(path=None) -> dict:
+    p = Path(path) if path else HUB_EDITIONS_PATH
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        print(f"  WARNING: {p.name} is not readable JSON; no hub editions merged")
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def hub_source(sid: str, rec: dict) -> dict:
+    """A source for a document the provider's own hub attributes to a model.
+
+    Meta's transparency hub lists each Article 53 summary as an edition of its
+    "EU AI Act Transparency Reports" series, labelled with the model ("2026 - Muse
+    Wonder"). That label is the provider attributing its own document, which is the
+    attribution this ledger otherwise takes from AIAL; meta_hub.py captures the
+    edition under this id. It carries no targets because the hub serves each
+    document through a signed, expiring address that only meta_hub.py can mine."""
+    provider = rec.get("provider") or "Meta"
+    edition, series = rec.get("edition") or rec["model"], rec.get("series") or ""
+    return {
+        "id": sid, "provider": provider, "model": rec["model"],
+        "status": "published", "targets": [],
+        "hub": {"series": series, "edition": edition,
+                "registered": rec.get("first_seen") or ""},
+        "note": (f"{provider}'s transparency hub lists this document as the edition "
+                 f"'{edition}'" + (f" of its '{series}' series" if series else "")
+                 + " - the provider's own attribution of the summary to this model. "
+                 "The model was not in the AI Accountability Lab's metadata when it "
+                 f"was registered here ({rec.get('first_seen') or 'date unknown'}). "
+                 "The hub serves each document through a signed, expiring address, so "
+                 "it is captured on the edition label."),
+    }
+
+
+class Anomalies:
+    """What the refresh held back this run. Each one is decided for the model it
+    concerns - the rest of the registry is written - and none is silent: every
+    entry is printed and written to REGISTRY_ANOMALIES_PATH with the date it was
+    first seen, so it is news exactly once."""
+
+    def __init__(self):
+        self.items = {}
+
+    def add(self, key: str, kind: str, detail: str, **extra) -> None:
+        self.items[key] = {"key": key, "kind": kind, "detail": detail, **extra}
+        print(f"  HELD [{kind}] {detail}")
+
+    def write(self, path: Path, head: str) -> list:
+        """Write the report; return the keys not in the previous one (new today)."""
+        prev = {}
+        if path.exists():
+            try:
+                prev = {a["key"]: a for a in
+                        json.loads(path.read_text(encoding="utf-8")).get("anomalies", [])}
+            except (ValueError, KeyError, TypeError, AttributeError):
+                prev = {}
+        today = _today()
+        out, new = [], []
+        for key in sorted(self.items):
+            a = dict(self.items[key])
+            a["first_seen"] = prev.get(key, {}).get("first_seen") or today
+            if key not in prev:
+                new.append(key)
+            out.append(a)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps({"aial_head": head, "anomalies": out}, indent=2,
+                                  ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary and out:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write("### Registry: held back from AIAL's metadata\n\n" + "".join(
+                    f"- {'**NEW** ' if a['key'] in new else ''}{a['detail']} "
+                    f"(since {a['first_seen']})\n" for a in out) + "\n")
+        return new
+
+
+def carry_forward(prev: dict, upstream_names: set, head: str, today: str) -> dict:
+    """A tracked source no upstream file built this run, kept rather than dropped.
+
+    Dropping it would unpublish its permalinks; guessing which new file it became
+    would risk filing one model's history under another. So the last committed
+    entry stands. What AIAL's evaluation file contributed is dropped only when that
+    file is demonstrably gone from their tree - those addresses 404 by
+    construction - and a source left with nothing to fetch is retired with the
+    reason, which the site states on its page."""
+    s = json.loads(json.dumps(prev))
+    if s.get("retired"):
+        return s
+    name = Path((s.get("aial") or {}).get("eval_yaml") or "").name
+    if name and name not in upstream_names:
+        kept = [t for t in s.get("targets", []) if t["kind"] not in AIAL_EVAL_TARGET_KINDS]
+        if len(kept) != len(s.get("targets", [])):
+            s["targets"] = kept
+        # what AIAL's metadata said is kept as history, never presented as their
+        # current listing: the site says the model left their registry
+        s["aial"].setdefault("left_registry", today)
+        if not kept:
+            s["retired"] = (f"retired {today}: the AI Accountability Lab's evaluation "
+                            f"file {name} is no longer in their repository "
+                            f"(AIAL HEAD {head[:7]}), and this ledger tracked no "
+                            f"document of its own for the model")
+            return s
+    s.setdefault("carried_forward", {"since": today})
+    return s
+
+
+def main(aial_repo: str, out_path=None, anomalies_path=None, hub_path=None) -> int:
+    """Build the registry. Returns 0, or 2 when the refresh held back something
+    it had not held back before (news once: the run reddens that day only)."""
     repo = Path(aial_repo)
     evals = sorted((repo / "evals").glob("*.yaml"))
     if not evals:
@@ -500,6 +694,15 @@ def main(aial_repo: str, out_path=None) -> None:
                           capture_output=True, text=True).stdout.strip()
     archived = aial_archive_names(repo)
     out = Path(out_path) if out_path else Path(__file__).parent / "sources.json"
+    # beside a non-default output (a test, a dry run) both side files live with it
+    if anomalies_path is None:
+        anomalies_path = (REGISTRY_ANOMALIES_PATH if out_path is None
+                          else out.with_name("registry-anomalies.json"))
+    anomalies_path = Path(anomalies_path)
+    if hub_path is None:
+        hub_path = HUB_EDITIONS_PATH if out_path is None else out.with_name("hub_editions.json")
+    held = Anomalies()
+    today = _today()
     prev_sources = ({s["id"]: s for s in json.loads(out.read_text(encoding="utf-8"))
                      .get("sources", [])} if out.exists() else {})
     prev_targets = {(s["id"], t["url"]) for s in prev_sources.values()
@@ -511,14 +714,14 @@ def main(aial_repo: str, out_path=None) -> None:
             key = (_alnum(s.get("provider", "")), _alnum(s.get("model", "")))
             prev_by_identity.setdefault(key, []).append(s["id"])
 
-    sources = []
-    seen_ids = {}          # source id -> the eval filename that claimed it
+    built = {}             # source id -> [entries built for it, in file order]
+    seen_ids = {}          # source id -> the eval filename that first claimed it
     for path in evals:
         if path.name in DUPLICATE_EVAL_FILES:
             continue           # checked against what the other files built, below
         # One unreadable upstream file must not hold back every other model: it is
         # reported and left out. If it carried a model this registry already
-        # tracks, the fail-closed check at the end still refuses the write.
+        # tracks, that source is carried forward from the committed registry.
         try:
             raw = yaml.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError as exc:
@@ -541,11 +744,11 @@ def main(aial_repo: str, out_path=None) -> None:
         model = MODEL_NAME_OVERRIDES.get(model, model)
         org = ORG_ALIASES.get(org, org)
         summary_link = _text(raw.get("public_summary_link"))
-        held = MISATTRIBUTED_EVAL_FILES.get(path.name)
-        if held and summary_link == held[0]:
-            print(f"  skipped {path.name}: {held[1]}")
+        misattributed = MISATTRIBUTED_EVAL_FILES.get(path.name)
+        if misattributed and summary_link == misattributed[0]:
+            print(f"  skipped {path.name}: {misattributed[1]}")
             continue
-        if held:
+        if misattributed:
             print(f"  NOTE: {path.name} no longer links the document it was held out "
                   f"for, so it is taken in again; drop it from MISATTRIBUTED_EVAL_FILES")
         archive_file = _text(raw.get("archive_file_name"))
@@ -557,8 +760,8 @@ def main(aial_repo: str, out_path=None) -> None:
         # recognised by what it SAYS - organisation and model name, the identity the
         # history harvest places evaluations by - and keeps the id its captures live
         # under. Only an unambiguous match counts: exactly one tracked AIAL source
-        # with that identity, not already claimed this run. Anything else leaves the
-        # id dropped, and the fail-closed check at the end refuses the write.
+        # with that identity, not already claimed this run. Anything else builds a
+        # new id, and the tracked one is carried forward from the committed registry.
         if sid not in prev_sources:
             same = prev_by_identity.get((_alnum(org), _alnum(model)), [])
             if len(same) == 1 and same[0] not in seen_ids:
@@ -614,14 +817,11 @@ def main(aial_repo: str, out_path=None) -> None:
                 note = ("public_summary_link per AIAL eval metadata"
                         if normalized == summary_link.strip()
                         else "public_summary_link per AIAL eval metadata, "
-                             "normalized (tracking tokens stripped; HF viewer "
-                             "URLs rewritten to the direct-download form)")
+                             "normalized (tracking tokens stripped; HF and GitHub "
+                             "viewer URLs rewritten to the direct-download form)")
                 add("provider-live", normalized, note)
-        extra_doc = False
         for kind, url in EXTRA_TARGETS.get(slug, []):
             add(kind, url, "manually verified direct URL", authoritative=True)
-            if kind == "provider-live":
-                extra_doc = True
         if archive_file:
             add("aial-archive", AIAL_ARCHIVE_BASE + archive_file,
                 "AIAL write-once snapshot (attribution: aial.ie)")
@@ -639,17 +839,8 @@ def main(aial_repo: str, out_path=None) -> None:
             "AIAL's published evaluation page for this model, carrying the letter "
             "grade (attribution: aial.ie; AIAL's research, not a legal determination)")
 
-        # Two eval filenames differing only by "." / "_" / " ", or by the
-        # organisation prefix eval_slug() drops, collapse to one id.
-        # Silently, and the second file's whole history then lands on the first
-        # model. Fail closed: a registry that quietly loses a model is worse than
-        # a registry that does not build.
-        if sid in seen_ids:
-            sys.exit(f"two AIAL evaluations map to the same source id {sid!r}: "
-                     f"{seen_ids[sid]} and {path.name} — one of them would be "
-                     f"silently discarded")
-        seen_ids[sid] = path.name
-        sources.append({
+        seen_ids.setdefault(sid, path.name)
+        built.setdefault(sid, []).append({
             "id": sid,
             "provider": org,
             "model": model,
@@ -659,10 +850,7 @@ def main(aial_repo: str, out_path=None) -> None:
             # were serving the provider's captured, hashed, published PDF,
             # because AIAL names the document in public_summary_link before they
             # snapshot it.
-            "status": ("published"
-                       if any(t["kind"] in ("provider-live", "provider-page")
-                              for t in targets) or archive_file or extra_doc
-                       else "missing"),
+            "status": derive_status(targets),
             "targets": targets,
             "aial": {
                 "eval_yaml": f"evals/{path.name}",
@@ -674,6 +862,42 @@ def main(aial_repo: str, out_path=None) -> None:
                 "archive_file_name": archive_file,
             },
         })
+
+    # Two eval filenames differing only by "." / "_" / " ", or by the organisation
+    # prefix eval_slug() drops, collapse to one id - and the second file's history
+    # would silently land on the first model. The file that built the id before
+    # keeps it; when neither did, nothing decides by file order: both are held out
+    # and a tracked id stands as committed.
+    sources = []
+    for sid, group in built.items():
+        if len(group) == 1:
+            sources.append(group[0])
+            continue
+        files = [e["aial"]["eval_yaml"] for e in group]
+        own = ((prev_sources.get(sid) or {}).get("aial") or {}).get("eval_yaml")
+        winners = [e for e in group if e["aial"]["eval_yaml"] == own]
+        if len(winners) == 1:
+            sources.append(winners[0])
+            outcome = f"{own} built it before and keeps it; the other file is held out"
+        else:
+            outcome = ("neither built it before, so both are held out"
+                       + ("; the committed entry stands" if sid in prev_sources else ""))
+        held.add(f"same-id:{sid}", "same-id",
+                 f"{', '.join(files)} map to the one source id {sid}: {outcome}",
+                 id=sid, files=files)
+
+    # a declared duplicate is skipped while its model is still built from its own
+    # file; once it is not, that model is carried forward below rather than lost
+    for name, (dup_of, why) in DUPLICATE_EVAL_FILES.items():
+        if not (repo / "evals" / name).exists():
+            print(f"  NOTE: {name} is no longer upstream; drop it from DUPLICATE_EVAL_FILES")
+        elif dup_of not in seen_ids:
+            held.add(f"duplicate-orphaned:{name}", "duplicate-orphaned",
+                     f"{name} is declared a duplicate of {dup_of}, but no other eval "
+                     f"file builds {dup_of} any more: decide which file now carries "
+                     f"that model ({why})", file=name, id=dup_of)
+        else:
+            print(f"  skipped {name} ({dup_of} is built from {seen_ids[dup_of]}): {why}")
 
     # A hand-pin no upstream file answers to is dead config, and dead config is what
     # turned AIAL's 14 Sep 2026 rename into three red sweeps: DUPLICATE_EVAL_FILES
@@ -691,24 +915,7 @@ def main(aial_repo: str, out_path=None) -> None:
             if name not in names:
                 print(f"  NOTE: {name} is no longer upstream; drop it from {label}")
 
-    # a declared duplicate may only be skipped while its model is still built from
-    # its own file; otherwise the model would vanish with nobody having decided it
-    for name, (dup_of, why) in DUPLICATE_EVAL_FILES.items():
-        if not (repo / "evals" / name).exists():
-            print(f"  NOTE: {name} is no longer upstream; drop it from DUPLICATE_EVAL_FILES")
-        elif dup_of not in seen_ids:
-            sys.exit(f"{name} is declared a duplicate of {dup_of}, but no other eval "
-                     f"file builds {dup_of} any more: decide which file now carries "
-                     f"that model ({why})")
-        else:
-            print(f"  skipped {name} ({dup_of} is built from {seen_ids[dup_of]}): {why}")
-
-    # STANDALONE ids are hand-authored; guard against a future collision with an
-    # AIAL-derived id (which would produce two sources sharing one id)
     aial_ids = {s["id"] for s in sources}
-    for s in STANDALONE_SOURCES:
-        if s["id"] in aial_ids:
-            raise SystemExit(f"standalone source id {s['id']} collides with an AIAL-derived id")
     for cid, prov, label, url in CATALOG_SOURCES:
         sources.append({
             "id": cid, "provider": prov, "model": label, "status": "watch",
@@ -742,7 +949,39 @@ def main(aial_repo: str, out_path=None) -> None:
                      "note": "OSAI index front page (Tier-0 discovery)"}],
     })
 
-    sources.extend(STANDALONE_SOURCES)
+    # STANDALONE ids are hand-authored, usually for a model AIAL did not list yet
+    # (MAI-Voice-2, MAI-Transcribe-1.5). When AIAL lists it under the same id, its
+    # entry is the one used - the id, and so every capture under it, is unchanged -
+    # and the standalone entry is reported as dead config rather than refused.
+    by_id = {s["id"]: s for s in sources}
+    for s in STANDALONE_SOURCES:
+        s = json.loads(json.dumps(s))
+        if s["id"] in aial_ids:
+            known = {t["url"] for t in by_id[s["id"]]["targets"]}
+            by_id[s["id"]]["targets"] += [t for t in s.get("targets", [])
+                                          if t["url"] not in known]
+            print(f"  NOTE: AIAL now lists {s['id']}, also a standalone entry here; "
+                  f"the AIAL-derived entry is used - drop it from STANDALONE_SOURCES")
+            continue
+        if s["id"] in by_id:
+            raise SystemExit(f"standalone source id {s['id']} collides with a "
+                             f"catalog or feed source id")
+        sources.append(s)
+        by_id[s["id"]] = s
+
+    # documents a provider's own hub attributes to a model AIAL does not list
+    for sid, rec in sorted(load_hub_editions(hub_path).items()):
+        if not isinstance(rec, dict) or not rec.get("model"):
+            print(f"  WARNING: hub edition {sid} has no model name, skipped")
+            continue
+        if sid in by_id:
+            print(f"  NOTE: {sid} is registered from the hub, and the registry now "
+                  f"builds it from {'AIAL' if sid in aial_ids else 'another entry'}; "
+                  f"that entry is used")
+            continue
+        s = hub_source(sid, rec)
+        sources.append(s)
+        by_id[sid] = s
 
     for s in sources:
         for t in s.get("targets", []):
@@ -751,7 +990,9 @@ def main(aial_repo: str, out_path=None) -> None:
 
     # merge fingerprint-confirmed relocations found by site_hunt.py — AFTER standalone
     # sources are appended, so a relocation for a standalone id (e.g. a Microsoft or
-    # Google source) is not silently dropped
+    # Google source) is not silently dropped. A relocation proves the document moved:
+    # the address it replaces is no longer tracked, or it would be fetched - and
+    # recorded absent - every day for a document that is demonstrably elsewhere.
     reloc_path = Path(__file__).parent / "relocations.json"
     if reloc_path.exists():
         relocations = json.loads(reloc_path.read_text(encoding="utf-8"))
@@ -762,6 +1003,13 @@ def main(aial_repo: str, out_path=None) -> None:
                 print(f"  WARNING: relocation for unknown source id {sid}")
                 continue
             for r in relos:
+                old = replaced_url(r)
+                if old and old != r["url"]:
+                    before = len(s["targets"])
+                    s["targets"] = [t for t in s["targets"] if t["url"] != old]
+                    if len(s["targets"]) != before:
+                        print(f"  NOTE: {sid}: {old} is superseded by the relocation "
+                              f"to {r['url']}")
                 if r["url"] not in {t["url"] for t in s["targets"]}:
                     s["targets"].append({"kind": r["kind"], "url": r["url"],
                                          "note": r["note"]})
@@ -827,24 +1075,6 @@ def main(aial_repo: str, out_path=None) -> None:
             if t["url"] in INPAGE_DOC_URLS:
                 t["inpage"] = True
 
-    # One document, one model. Two sources claiming one document file means one of
-    # them presents another model's filing as its own: a relocation attached
-    # MAI-Image-2.6's summary to MAI-Image-2 on 7 Sep 2026, and an AIAL file headed
-    # "Muse Glimmer / Meta AI" links xAI's Grok document. Hub pages several models
-    # link are rendered (Anthropic's trust centre, Meta's transparency hub) and
-    # shared by design; overview pages (provider-page) are not the document.
-    claims = {}
-    for s in sources:
-        for t in s.get("targets", []):
-            if t["kind"] in ("provider-live", "aial-archive") and not t.get("render"):
-                base, sep, query = t["url"].split("#")[0].partition("?")
-                claims.setdefault(base.rstrip("/").lower() + sep + query, set()).add(s["id"])
-    shared = sorted((url, sorted(ids)) for url, ids in claims.items() if len(ids) > 1)
-    if shared:
-        sys.exit("refusing to write a registry in which one document is claimed by "
-                 "more than one model: " + "; ".join(
-                     f"{url} <- {', '.join(ids)}" for url, ids in shared[:5]))
-
     new_ids = {s["id"] for s in sources}
     for rid, reason in RETIRED_SOURCE_IDS.items():
         if rid in new_ids:
@@ -852,9 +1082,98 @@ def main(aial_repo: str, out_path=None) -> None:
                 if s["id"] == rid:
                     s["retired"] = reason
         elif rid in prev_sources:
-            carried = dict(prev_sources[rid])
+            carried = json.loads(json.dumps(prev_sources[rid]))
             carried["retired"] = reason
+            carried.pop("carried_forward", None)
+            gone = Path((carried.get("aial") or {}).get("eval_yaml") or "").name
+            if gone and gone not in names:
+                carried["aial"].setdefault("left_registry", today)
             sources.append(carried)
+            new_ids.add(rid)
+
+    # Never drop a tracked source: an upstream rename or removal would otherwise
+    # unpublish that model's permalinks. Its committed entry is carried forward and
+    # the run reports it; on 14 Sep and 29 Sep 2026 refusing the whole write here
+    # instead froze the registry for every model, and the site with it, for weeks.
+    for rid in sorted(set(prev_sources) - new_ids):
+        s = carry_forward(prev_sources[rid], names, head, today)
+        sources.append(s)
+        new_ids.add(rid)
+        if s.get("retired") and not prev_sources[rid].get("retired"):
+            detail = (f"{rid} is no longer built by any AIAL file and had nothing "
+                      f"else to track: retired ({s['retired']})")
+        elif s.get("retired"):
+            continue                       # retired before: nothing new to say
+        else:
+            detail = (f"{rid} is no longer built by any AIAL file: its committed "
+                      f"entry is carried forward" + (
+                          "; if a new file is this model renamed, map it with "
+                          "EVAL_FILE_SLUGS" if s.get("aial") else ""))
+        held.add(f"carried-forward:{rid}", "carried-forward", detail, id=rid)
+
+    # One document, one model. Two sources claiming one document file means one of
+    # them presents another model's filing as its own: a relocation attached
+    # MAI-Image-2.6's summary to MAI-Image-2 on 7 Sep 2026, an AIAL file headed
+    # "Muse Glimmer / Meta AI" linked xAI's Grok document, and on 26 Oct 2026 AIAL's
+    # Phi 4 Reasoning Vision 15B file named Phi-4 Reasoning's archived copy as its own.
+    # The source that held the document in the committed registry keeps it. Any
+    # other claimant loses that target; a tracked source left with no document of
+    # its own stands as committed, and a new one is held out until the conflict is
+    # gone, so nothing is ever published as another model's filing, or as missing
+    # while AIAL names a summary for it. Run last, over everything - carried-forward
+    # entries included - and repeated until nothing changes, because restoring a
+    # committed entry can bring back a document someone else now claims. Retired
+    # sources are history, never fetched, and take no part.
+    prev_claims = {}
+    for s in prev_sources.values():
+        if s.get("retired"):
+            continue
+        for t in s.get("targets", []):
+            if t["kind"] in CLAIM_KINDS and not t.get("render"):
+                prev_claims.setdefault(doc_key(t["url"]), set()).add(s["id"])
+    for _round in range(6):
+        claims = {}
+        for s in sources:
+            if s.get("retired"):
+                continue
+            for t in s.get("targets", []):
+                if t["kind"] in CLAIM_KINDS and not t.get("render"):
+                    claims.setdefault(doc_key(t["url"]), []).append((s, t))
+        conflicts = {k: h for k, h in claims.items() if len({s["id"] for s, _t in h}) > 1}
+        if not conflicts:
+            break
+        lost = {}              # source id -> the disputed targets it gives up
+        for key, holders in sorted(conflicts.items()):
+            ids = sorted({s["id"] for s, _t in holders})
+            incumbent = prev_claims.get(key, set()) & set(ids)
+            keeper = next(iter(incumbent)) if len(incumbent) == 1 else None
+            for s, t in holders:
+                if s["id"] != keeper:
+                    lost.setdefault(s["id"], []).append(t)
+            held.add(f"shared-document:{key}", "shared-document",
+                     f"{key} is claimed by {', '.join(ids)}: "
+                     + (f"{keeper} held it before and keeps it" if keeper else
+                        "no claimant held it before, so none takes it"),
+                     url=key, ids=ids, kept_by=keeper)
+        dropped = set()
+        for sid, gone in lost.items():
+            idx = next(i for i, x in enumerate(sources) if x["id"] == sid)
+            s = sources[idx]
+            s["targets"] = [t for t in s["targets"] if not any(t is g for g in gone)]
+            if s.get("aial") and any(t["kind"] == "aial-archive" for t in gone):
+                s["aial"]["archive_file_name"] = ""
+            if any(t["kind"] in DOCUMENT_TARGET_KINDS for t in s["targets"]):
+                if s.get("aial"):
+                    s["status"] = derive_status(s["targets"])
+            elif sid in prev_sources and not s.get("carried_forward"):
+                print(f"  NOTE: {sid} keeps its committed entry: without the disputed "
+                      f"document it would have none of its own")
+                sources[idx] = carry_forward(prev_sources[sid], names, head, today)
+            elif sid not in prev_sources:
+                dropped.add(sid)
+        sources = [s for s in sources if s["id"] not in dropped]
+    else:
+        sys.exit("refusing to write a registry whose document claims do not settle")
 
     # provider objections apply to every source however it entered the list
     # (AIAL-derived, catalog, standalone, watch, carried forward); an id that
@@ -868,6 +1187,14 @@ def main(aial_repo: str, out_path=None) -> None:
         if s["id"] in RESTRICTED_SOURCES:
             s["restricted"] = RESTRICTED_SOURCES[s["id"]]
 
+    # the guarantee the carry-forward exists for, checked rather than assumed
+    missing = sorted(set(prev_sources) - known)
+    if missing:
+        sys.exit(f"refusing to write a registry that drops {len(missing)} tracked "
+                 f"source id(s): {', '.join(missing[:8])}")
+    if len(known) != len(sources):
+        sys.exit("refusing to write a registry with a duplicated source id")
+
     status_counts = {}
     for s in sources:
         status_counts[s["status"]] = status_counts.get(s["status"], 0) + 1
@@ -878,25 +1205,20 @@ def main(aial_repo: str, out_path=None) -> None:
         "counts": {**status_counts, "total": len(sources)},
         "sources": sources,
     }
-
-    # Fail closed: the refresh must never drop a source the committed registry
-    # already tracks — an upstream rename or removal would otherwise unpublish
-    # that model's permalinks. The step fails, the committed registry stays in
-    # force, and the run reddens so the change is handled deliberately.
-    missing = sorted(set(prev_sources) - {s["id"] for s in sources})
-    if missing:
-        sys.exit(f"refusing to write a registry that drops {len(missing)} tracked "
-                 f"source id(s): {', '.join(missing[:8])} — retire them in "
-                 f"RETIRED_SOURCE_IDS (with a dated reason) or remap them deliberately")
     tmp = out.with_name(out.name + ".tmp")
     tmp.write_text(json.dumps(registry, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, out)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"wrote {out} — {status_counts} total={len(sources)}; sha256={digest[:16]}…")
     for s in sources:
-        if s["status"] == "missing":
+        if s["status"] == "missing" and not s.get("retired"):
             print(f"  MISSING: {s['provider']}: {s['model']}")
+    new = held.write(anomalies_path, head)
+    if held.items:
+        print(f"held back: {len(held.items)} item(s), {len(new)} new today — "
+              f"see {anomalies_path.name}")
+    return 2 if new else 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "."))

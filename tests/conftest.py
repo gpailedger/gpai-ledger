@@ -116,6 +116,15 @@ def corpus(tmp_path):
 
 
 @pytest.fixture(autouse=True)
+def _no_workflow_side_channels(monkeypatch):
+    """The suite runs inside CI, where these point at the real job's summary and
+    step outputs: a test exercising the registry or the lint must not write its
+    fixture data there."""
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+
+
+@pytest.fixture(autouse=True)
 def _offline_url_guard(monkeypatch):
     """The suite is offline: the URL guard must never resolve hostnames here
     (its resolution path has dedicated tests with a stubbed resolver)."""

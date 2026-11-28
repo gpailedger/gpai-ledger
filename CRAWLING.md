@@ -31,7 +31,12 @@ domain* looks for it at a new location. This is broader, so it is more conservat
   time with a ≥1 s delay after every fetch;
 - confined to the provider's own site (exact host or subdomain, HTTPS only) — it never
   follows a link or redirect off-domain, and never crawls third-party document hosts
-  (Drive, HuggingFace/Google/Sanity CDNs);
+  (Drive, HuggingFace/Google/Sanity CDNs). One exception, which is a listing read,
+  not a crawl: when the dead address is in an object-store bucket the provider
+  publishes from (Google's transparency-report bucket), the hunt reads that bucket's
+  public listing under the same directory prefix — at most five listing pages — and
+  fetches only objects whose size equals a version already held, accepting only a
+  byte-identical one;
 - fetches a candidate only to fingerprint it against the document we already hold; a
   match is registered, everything else is discarded.
 
@@ -59,11 +64,13 @@ abandoned for the day after three consecutive failures; a document already held 
 never re-requested.
 
 Stated plainly, because this is the paragraph a reader would use to decide whether
-to object: **aial.ie carries 111 of this project's daily targets** — 63 evaluation
-pages, 43 archived copies of providers' own documents, 3 framework pages and 2
-listing pages. Nearly all cost a 304, but each URL gets one unconditional
-hash-verified fetch a week (tier 1 above), so a given day also carries roughly a
-dozen full downloads, spread across the sweep at the same ≥1.5 s spacing. Storing a
+to object: **as of 28 November 2026, aial.ie carries 207 of this project's 432 daily
+targets** — 125 evaluation pages, 77 archived copies of providers' own documents, 3
+framework pages and 2 listing pages; the number grows with the Lab's own list, by
+an evaluation page and usually an archived copy per model. Nearly all cost a 304,
+but each URL gets one unconditional hash-verified fetch a week (tier 1 above), so a
+given day also carries roughly thirty full downloads, spread across the sweep at
+the same ≥1.5 s spacing. Storing a
 new version additionally submits its hash to the OpenTimestamps calendars, which
 are not the origin's servers. If that is more than the Lab wants from us, the
 contact address in the User-Agent reaches a human who will reduce it.

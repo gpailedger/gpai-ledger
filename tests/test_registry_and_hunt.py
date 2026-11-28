@@ -84,16 +84,54 @@ def _fake_aial(tmp_path, names):
     return repo
 
 
-def test_build_registry_refuses_to_drop_a_tracked_source(tmp_path):
+def _ids(out):
+    return {s["id"]: s for s in json.loads(out.read_text(encoding="utf-8"))["sources"]}
+
+
+def _held(out):
+    return {a["key"]: a for a in json.loads(
+        out.with_name("registry-anomalies.json").read_text(encoding="utf-8"))["anomalies"]}
+
+
+def test_build_registry_never_drops_a_tracked_source(tmp_path):
+    # Until 28 Nov 2026 this refused the whole write - and on 29 Sep one deleted
+    # upstream file froze the registry for every model, and the site with it, for
+    # weeks. The source is kept; the rest of the registry is written.
     out = tmp_path / "sources.json"
-    br.main(str(_fake_aial(tmp_path, ["alpha", "beta"])), out_path=out)
-    before = out.read_bytes()
-    assert {"testorg/alpha", "testorg/beta"} <= {s["id"] for s in json.loads(before)["sources"]}
+    assert br.main(str(_fake_aial(tmp_path, ["alpha", "beta"])), out_path=out) == 0
+    beta_before = _ids(out)["testorg/beta"]
     (tmp_path / "aial" / "evals" / "beta.yaml").unlink()       # upstream rename/removal
-    with pytest.raises(SystemExit, match="testorg/beta"):
-        br.main(str(tmp_path / "aial"), out_path=out)
-    assert out.read_bytes() == before                           # committed registry untouched
+    (tmp_path / "aial" / "evals" / "gamma.yaml").write_text(
+        "model_name: gamma\norganization: Testorg\n", encoding="utf-8")
+    assert br.main(str(tmp_path / "aial"), out_path=out) == 2    # news, the day it happens
+    by_id = _ids(out)
+    assert "testorg/gamma" in by_id, "the rest of the registry must still be written"
+    beta = by_id["testorg/beta"]
+    assert not beta.get("retired"), "it still has a document of its own to track"
+    # what its gone eval file contributed 404s by construction and is not fetched
+    kinds = {t["kind"] for t in beta["targets"]}
+    assert kinds == {"provider-live", "aial-archive"}
+    assert {t["url"] for t in beta["targets"]} < {t["url"] for t in beta_before["targets"]}
+    # what AIAL said stays as history and is marked as such for the site
+    assert beta["aial"]["left_registry"]
+    assert "carried-forward:testorg/beta" in _held(out)
     assert not out.with_name(out.name + ".tmp").exists()
+    # the next refresh holds the same thing back: known, so not news again
+    assert br.main(str(tmp_path / "aial"), out_path=out) == 0
+    assert "testorg/beta" in _ids(out)
+
+
+def test_a_vanished_source_with_nothing_else_to_track_is_retired_with_its_reason(tmp_path):
+    out = tmp_path / "sources.json"
+    repo = _fake_aial(tmp_path, ["alpha"])
+    (repo / "evals" / "solo.yaml").write_text(
+        "model_name: solo\norganization: Testorg\n", encoding="utf-8")   # AIAL-only, missing
+    br.main(str(repo), out_path=out)
+    (repo / "evals" / "solo.yaml").unlink()
+    br.main(str(repo), out_path=out)
+    solo = _ids(out)["testorg/solo"]
+    assert "no longer in their repository" in solo["retired"]
+    assert solo["targets"] == []
 
 
 def test_build_registry_carries_a_retired_source_forward_flagged(tmp_path, monkeypatch):
@@ -324,15 +362,30 @@ def test_the_scoring_framework_is_tracked_so_a_score_can_be_read_as_a_grade(tmp_
 
 
 
-def test_two_eval_files_that_collapse_to_one_id_fail_the_build(tmp_path):
+def test_two_eval_files_that_collapse_to_one_id_are_both_held_out(tmp_path):
     # "claude-sonnet-4.5.yaml" and "claude-sonnet-4-5.yaml" both slugify to the
-    # same source id; the second silently overwrote the first's history
-    repo = _fake_aial(tmp_path, ["sonnet-4-5"])
+    # same source id; the second silently overwrote the first's history. Nothing
+    # decides by file order: neither is taken, and the rest is written.
+    repo = _fake_aial(tmp_path, ["sonnet-4-5", "other"])
     (repo / "evals" / "sonnet 4 5.yaml").write_text(
         'model_name: "Sonnet 4.5 again"\norganization: "Testorg"\n', encoding="utf-8")
-    with pytest.raises(SystemExit) as exc:
-        br.main(str(repo), out_path=tmp_path / "sources.json")
-    assert "same source id" in str(exc.value)
+    out = tmp_path / "sources.json"
+    assert br.main(str(repo), out_path=out) == 2
+    by_id = _ids(out)
+    assert "testorg/sonnet-4-5" not in by_id and "testorg/other" in by_id
+    assert "same-id:testorg/sonnet-4-5" in _held(out)
+
+
+def test_the_file_that_built_an_id_keeps_it_when_a_second_file_collides(tmp_path):
+    out = tmp_path / "sources.json"
+    repo = _fake_aial(tmp_path, ["sonnet-4-5"])
+    br.main(str(repo), out_path=out)
+    (repo / "evals" / "sonnet 4 5.yaml").write_text(
+        'model_name: "Sonnet 4.5 again"\norganization: "Testorg"\n', encoding="utf-8")
+    br.main(str(repo), out_path=out)
+    src = _ids(out)["testorg/sonnet-4-5"]
+    assert src["aial"]["eval_yaml"] == "evals/sonnet-4-5.yaml"
+    assert src["model"] == "sonnet-4-5"
 
 
 def test_a_model_with_a_tracked_document_is_not_reported_missing(tmp_path):
@@ -453,8 +506,13 @@ def test_a_declared_duplicate_is_skipped_only_while_its_model_is_built_elsewhere
     srcs = json.loads(out.read_text(encoding="utf-8"))["sources"]
     assert [s["id"] for s in srcs if s.get("aial")] == ["testorg/alpha"]
     (repo / "evals" / "alpha.yaml").unlink()
-    with pytest.raises(SystemExit, match="alpha-copy.yaml"):
-        br.main(str(repo), out_path=out)
+    # which file now carries the model is decided by a person, not inherited:
+    # until then the model's committed entry stands and the run says so
+    assert br.main(str(repo), out_path=out) == 2
+    assert "testorg/alpha" in _ids(out)
+    held = _held(out)
+    assert "duplicate-orphaned:alpha-copy.yaml" in held
+    assert "carried-forward:testorg/alpha" in held
 
 
 def test_an_evaluation_linking_another_models_document_is_held_out_while_the_link_stands(
@@ -515,14 +573,66 @@ def test_an_archived_copy_already_tracked_is_kept_when_upstream_no_longer_holds_
         "a tracked copy that vanishes is the sweep's absence to record, not the registry's to hide"
 
 
-def test_two_models_claiming_one_document_fail_the_build(tmp_path):
-    # an upstream file headed "Muse Glimmer / Meta AI" links xAI's Grok document
-    repo = _fake_aial(tmp_path, ["grok"])
+def test_two_new_models_claiming_one_document_take_it_neither(tmp_path):
+    # an upstream file headed "Muse Glimmer / Meta AI" links xAI's Grok document.
+    # Neither held it before, so neither files it as its own; a model left with no
+    # document of its own is held out rather than published as missing.
+    repo = _fake_aial(tmp_path, ["grok"])                 # also archives grok.pdf
     (repo / "evals" / "glimmer.yaml").write_text(
         "model_name: Glimmer\norganization: Otherorg\n"
         "public_summary_link: https://example.org/grok.pdf\n", encoding="utf-8")
-    with pytest.raises(SystemExit, match="more than one model"):
-        br.main(str(repo), out_path=tmp_path / "sources.json")
+    out = tmp_path / "sources.json"
+    assert br.main(str(repo), out_path=out) == 2
+    by_id = _ids(out)
+    assert "otherorg/glimmer" not in by_id
+    grok = by_id["testorg/grok"]
+    assert [t["kind"] for t in grok["targets"] if t["kind"] in br.CLAIM_KINDS] == ["aial-archive"]
+    assert grok["status"] == "published"
+    assert "shared-document:https://example.org/grok.pdf" in _held(out)
+
+
+def test_the_model_that_held_a_document_keeps_it_when_another_claims_it(tmp_path):
+    # 26 Oct 2026: AIAL's Phi 4 Reasoning Vision 15B file named Phi-4 Reasoning's
+    # archived copy. The incumbent keeps it; the tracked newcomer to the dispute
+    # keeps everything else, its own summary included, and stays current.
+    out = tmp_path / "sources.json"
+    repo = _fake_aial(tmp_path, ["reasoning"])
+    (repo / "evals" / "vision.yaml").write_text(
+        "model_name: vision\norganization: Testorg\n"
+        "public_summary_link: https://example.org/vision.pdf\n", encoding="utf-8")
+    br.main(str(repo), out_path=out)
+    (repo / "evals" / "vision.yaml").write_text(
+        "model_name: vision\norganization: Testorg\n"
+        "public_summary_link: https://example.org/vision.pdf\n"
+        "archive_file_name: reasoning.pdf\nevaluation_date: 2026-10-26\n", encoding="utf-8")
+    assert br.main(str(repo), out_path=out) == 2
+    by_id = _ids(out)
+    assert br.AIAL_ARCHIVE_BASE + "reasoning.pdf" in {t["url"] for t in by_id["testorg/reasoning"]["targets"]}
+    vision = by_id["testorg/vision"]
+    assert {t["url"] for t in vision["targets"] if t["kind"] in br.CLAIM_KINDS} == {
+        "https://example.org/vision.pdf"}
+    assert vision["aial"]["archive_file_name"] == ""
+    assert vision["aial"]["evaluation_date"] == "2026-10-26"   # the rest stays current
+    assert vision["status"] == "published"
+
+
+def test_a_tracked_model_whose_only_document_is_disputed_keeps_its_committed_entry(tmp_path):
+    # AIAL re-points a tracked model at another model's file: dropping just that
+    # target would publish the model as missing
+    out = tmp_path / "sources.json"
+    repo = _fake_aial(tmp_path, ["a"])
+    (repo / "evals" / "b.yaml").write_text(
+        "model_name: b\norganization: Testorg\n"
+        "public_summary_link: https://example.org/b.pdf\n", encoding="utf-8")
+    br.main(str(repo), out_path=out)
+    b_before = _ids(out)["testorg/b"]
+    (repo / "evals" / "b.yaml").write_text(
+        "model_name: b\norganization: Testorg\n"
+        "public_summary_link: https://example.org/a.pdf\n", encoding="utf-8")
+    br.main(str(repo), out_path=out)
+    b = _ids(out)["testorg/b"]
+    assert {t["url"] for t in b["targets"]} == {t["url"] for t in b_before["targets"]}
+    assert b["status"] == "published"
 
 
 def test_a_hub_page_several_models_link_is_not_a_document_claim(tmp_path):
@@ -554,21 +664,27 @@ def test_a_renamed_eval_file_keeps_the_id_its_captures_live_under(tmp_path):
     assert by_id["testorg/alpha"]["aial"]["eval_yaml"] == "evals/testorg-alpha-v2.yaml"
 
 
-def test_a_rename_that_also_renames_the_model_still_fails_closed(tmp_path):
+def test_a_rename_that_also_renames_the_model_is_not_guessed(tmp_path):
     # the identity is what the file says; when that changes too, nothing proves the
-    # two files are one model, and a human decides rather than the builder guessing
+    # two files are one model, and a human decides rather than the builder guessing.
+    # Meanwhile nothing is lost: the tracked model keeps its committed entry, and
+    # the new file - claiming that model's document - is held out.
     out = tmp_path / "sources.json"
     repo = _fake_aial(tmp_path, ["alpha"])
     br.main(str(repo), out_path=out)
-    before = out.read_bytes()
     (repo / "evals" / "alpha.yaml").unlink()
     (repo / "evals" / "testorg-alpha-v2.yaml").write_text(
         NL.join(["model_name: Alpha Two", "organization: Testorg",
                  "public_summary_link: https://example.org/alpha.pdf", ""]),
         encoding="utf-8")
-    with pytest.raises(SystemExit, match="testorg/alpha"):
-        br.main(str(repo), out_path=out)
-    assert out.read_bytes() == before
+    assert br.main(str(repo), out_path=out) == 2
+    by_id = _ids(out)
+    assert by_id["testorg/alpha"]["model"] == "alpha"
+    assert "https://example.org/alpha.pdf" in {t["url"] for t in by_id["testorg/alpha"]["targets"]}
+    assert "testorg/alpha-v2" not in by_id
+    held = _held(out)
+    assert "carried-forward:testorg/alpha" in held
+    assert "EVAL_FILE_SLUGS" in held["carried-forward:testorg/alpha"]["detail"]
 
 
 def test_a_mislabelled_header_is_read_as_the_model_the_file_is_about(
@@ -609,3 +725,85 @@ def test_a_hand_pin_no_upstream_file_answers_to_is_reported(tmp_path, monkeypatc
     monkeypatch.setattr(br, "EVAL_FILE_SLUGS", dict(br.EVAL_FILE_SLUGS, ghost="alpha"))
     br.main(str(_fake_aial(tmp_path, ["alpha"])), out_path=tmp_path / "sources.json")
     assert "no upstream file is named ghost.yaml" in capsys.readouterr().out
+
+
+# --- 28 Nov 2026: what the refresh does instead of refusing --------------------
+
+def test_a_document_the_providers_own_hub_attributes_becomes_a_source(tmp_path):
+    # Meta's hub lists "2026 - Muse Wonder"; AIAL does not list the model. Captured
+    # under an id no registry entry carried, it rendered nowhere and froze the site.
+    out = tmp_path / "sources.json"
+    (tmp_path / "hub_editions.json").write_text(json.dumps({"meta/muse-wonder": {
+        "provider": "Meta", "model": "Muse Wonder", "series": "EU AI Act Transparency Reports",
+        "edition": "2026 - Muse Wonder", "first_seen": "2026-10-13"}}), encoding="utf-8")
+    br.main(str(_fake_aial(tmp_path, ["alpha"])), out_path=out)
+    src = _ids(out)["meta/muse-wonder"]
+    assert (src["provider"], src["model"], src["status"]) == ("Meta", "Muse Wonder", "published")
+    assert src["targets"] == [] and "2026 - Muse Wonder" in src["note"]
+
+
+def test_an_aial_entry_takes_over_a_hub_registered_id(tmp_path):
+    out = tmp_path / "sources.json"
+    (tmp_path / "hub_editions.json").write_text(json.dumps({"testorg/alpha": {
+        "provider": "Testorg", "model": "alpha", "edition": "2026 - alpha"}}),
+        encoding="utf-8")
+    br.main(str(_fake_aial(tmp_path, ["alpha"])), out_path=out)
+    src = _ids(out)["testorg/alpha"]
+    assert src.get("aial") and "hub" not in src
+
+
+def test_aial_listing_a_standalone_model_does_not_stop_the_refresh(tmp_path, monkeypatch):
+    # MAI-Voice-2 is a hand-written standalone entry; AIAL adding it under the
+    # same id used to raise and refuse every write
+    monkeypatch.setattr(br, "STANDALONE_SOURCES", [
+        {"id": "testorg/alpha", "provider": "Testorg", "model": "alpha",
+         "status": "missing", "targets": [], "note": "hand-written"}])
+    out = tmp_path / "sources.json"
+    br.main(str(_fake_aial(tmp_path, ["alpha"])), out_path=out)
+    srcs = [s for s in json.loads(out.read_text(encoding="utf-8"))["sources"]
+            if s["id"] == "testorg/alpha"]
+    assert len(srcs) == 1 and srcs[0].get("aial")
+
+
+def test_a_relocation_retires_the_address_it_replaces(tmp_path, monkeypatch):
+    # Google renamed Gemini 3 Pro's file; AIAL still links the old name, which
+    # would otherwise be fetched - and recorded absent - every day
+    old, new = "https://example.org/alpha.pdf", "https://example.org/alpha-renamed.pdf"
+    reloc = tmp_path / "crawler" / "relocations.json"
+    reloc.parent.mkdir()
+    reloc.write_text(json.dumps({"testorg/alpha": [
+        {"kind": "provider-live", "url": new, "replaces": old, "note": "n"}]}), encoding="utf-8")
+    monkeypatch.setattr(br, "__file__", str(tmp_path / "crawler" / "build_registry.py"))
+    out = tmp_path / "sources.json"
+    br.main(str(_fake_aial(tmp_path, ["alpha"])), out_path=out)
+    urls = {t["url"] for t in _ids(out)["testorg/alpha"]["targets"]}
+    assert new in urls and old not in urls
+
+
+def test_an_older_relocation_names_what_it_replaces_in_its_note():
+    r = {"url": "https://x.org/b.PDF", "note": "auto-relocation, fingerprint-confirmed "
+         "2026-11-16 16:20 UTC (byte-identical; replaces https://x.org/b.pdf)"}
+    assert br.replaced_url(r) == "https://x.org/b.pdf"
+    assert br.replaced_url({"url": "u", "note": "no replacement named"}) is None
+
+
+def test_a_github_viewer_link_is_rewritten_to_the_file_itself():
+    # AIAL linked Apertus 1.5's summary through GitHub's viewer page on 19 Oct 2026
+    assert br.normalize_url(
+        "https://github.com/swiss-ai/apertus-legal/blob/main/apertus_1.5/Summary.pdf") == \
+        "https://raw.githubusercontent.com/swiss-ai/apertus-legal/main/apertus_1.5/Summary.pdf"
+    assert br.normalize_url("https://github.com/org/repo") == "https://github.com/org/repo"
+
+
+def test_an_anomaly_keeps_the_date_it_was_first_seen(tmp_path, monkeypatch):
+    repo = _fake_aial(tmp_path, ["grok"])
+    (repo / "evals" / "glimmer.yaml").write_text(
+        "model_name: Glimmer\norganization: Otherorg\n"
+        "public_summary_link: https://example.org/grok.pdf\n", encoding="utf-8")
+    out = tmp_path / "sources.json"
+    monkeypatch.setattr(br, "_today", lambda: "2026-11-28")
+    assert br.main(str(repo), out_path=out) == 2
+    monkeypatch.setattr(br, "_today", lambda: "2026-11-29")
+    assert br.main(str(repo), out_path=out) == 0
+    (a,) = _held(out).values()
+    assert a["first_seen"] == "2026-11-28"

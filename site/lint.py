@@ -16,7 +16,12 @@ Checks:
       that blob from its Stored-file cell
   L10 captured HTML is never served executable from the blob store
   L11 every state.json entry's source id exists in crawler/sources.json (an
-      orphan entry would silently render nowhere)
+      orphan entry would silently render nowhere). A WARNING, not a finding: it
+      reddens the run but does not hold back the deploy. It blocked the deploy
+      until 28 Nov 2026, to stop a registry rename from unpublishing a model's
+      pages - the registry itself now never drops a tracked id - and on 13 Oct
+      one new Meta edition captured under an unregistered id froze the whole
+      site for seven weeks. L19 still blocks for every registered source.
   L20 a page never points the reader at a Wayback witness it also reports as
       not saved (1,396 pages did)
   L21 a model page never asserts a provider "publishes a" summary while also
@@ -65,9 +70,24 @@ DIST_SIZE_LIMIT_MB = 800
 # build, i.e. one that wrote ledger.json
 DATA = Path(__file__).resolve().parent.parent / "data"
 
+def report_warnings(warnings) -> None:
+    """Make warnings visible to the workflow without failing the step: the count
+    goes to the step's outputs (the red-flag gate reads it) and the list to the
+    job summary."""
+    out, summary = os.environ.get("GITHUB_OUTPUT"), os.environ.get("GITHUB_STEP_SUMMARY")
+    if out:
+        with open(out, "a", encoding="utf-8") as fh:
+            fh.write(f"warnings={len(warnings)}\n")
+    if summary and warnings:
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write("### Site lint warnings (deployed anyway)\n\n"
+                     + "".join(f"- {w}\n" for w in warnings) + "\n")
+
+
 def main() -> int:
     import json
     findings = []
+    warnings = []
     noindexed = set()
     # generated pages only: copied capture artifacts (raw.html) are archived
     # third-party documents, not subject to site checks
@@ -226,20 +246,22 @@ def main() -> int:
     for f in (DIST / "blob").glob("*.html"):
         findings.append(f"L10 captured HTML served executable: blob/{f.name}")
 
-    # L11: every state entry must belong to a registered source — an orphan key
-    # (source deleted or renamed in the registry) renders NOWHERE and would be
-    # silent unpublishing. Lint owns this gate because lint blocks the deploy.
+    # L11: every state entry should belong to a registered source — an orphan key
+    # renders NOWHERE. Reported, and the run reddens, but the deploy proceeds: the
+    # rest of the site is right, and holding it back froze it for seven weeks over
+    # one unregistered Meta edition (see the module docstring).
     import json
     root = DIST.parent.parent
     state_p = root / "data" / "state.json"
     sources_p = root / "crawler" / "sources.json"
+    ids = None
     if state_p.exists() and sources_p.exists():
         state = json.loads(state_p.read_text(encoding="utf-8"))
         ids = {s["id"] for s in json.loads(
             sources_p.read_text(encoding="utf-8"))["sources"]}
         for key in sorted(state):
             if key.split("::", 1)[0] not in ids:
-                findings.append(f"L11 state entry has no registry source "
+                warnings.append(f"L11 state entry has no registry source "
                                 f"(renders nowhere): {key}")
 
     # L14 sitemap consistency: every listed URL resolves to a built page and
@@ -265,10 +287,13 @@ def main() -> int:
     # omission from the evidence record
     if (DIST / "ledger.json").exists() and (DATA / "state.json").exists():
         state = json.loads((DATA / "state.json").read_text(encoding="utf-8"))
-        expected = sum(len(e.get("versions", [])) for e in state.values())
+        # an orphan's versions are L11's to report; every registered source's
+        # versions must each have their page
+        expected = sum(len(e.get("versions", [])) for k, e in state.items()
+                       if ids is None or k.split("::", 1)[0] in ids)
         if n_version_pages != expected:
             findings.append(f"L19 {n_version_pages} version pages built for {expected} "
-                            f"versions in data/state.json")
+                            f"versions of registered sources in data/state.json")
 
     # L15: a domain-mode deploy must carry its full SEO surface
     site_url = os.environ.get("GPAI_SITE_URL", "")
@@ -288,9 +313,13 @@ def main() -> int:
         findings.append(f"L16 built site is {total_mb:.0f} MB — above the "
                         f"{DIST_SIZE_LIMIT_MB} MB guard (GitHub Pages limit 1 GB)")
     print(f"site/lint: built site {total_mb:.1f} MB")
-    print(f"site/lint: {len(pages)} pages checked, {len(findings)} findings")
+    print(f"site/lint: {len(pages)} pages checked, {len(findings)} findings, "
+          f"{len(warnings)} warnings")
     for f in findings:
         print("  " + f)
+    for w in warnings:
+        print("  WARNING " + w)
+    report_warnings(warnings)
     return 1 if findings else 0
 
 

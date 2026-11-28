@@ -573,7 +573,10 @@ def test_lint_l10_executable_html_in_blob(tmp_path, monkeypatch):
     assert findings == [f"L10 captured HTML served executable: blob/{SHA}.html"]
 
 
-def test_lint_l11_orphan_state_key(tmp_path, monkeypatch):
+def test_lint_l11_orphan_state_key_is_reported_without_holding_back_the_deploy(
+        tmp_path, monkeypatch):
+    # 13 Oct 2026: one Meta edition captured under an unregistered id made this a
+    # blocking finding, and the whole site stayed frozen for seven weeks
     dist = _mk_dist(tmp_path)
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "state.json").write_text(json.dumps({
@@ -582,10 +585,33 @@ def test_lint_l11_orphan_state_key(tmp_path, monkeypatch):
     (tmp_path / "crawler").mkdir()
     (tmp_path / "crawler" / "sources.json").write_text(
         json.dumps({"sources": [{"id": "prov/model"}]}), encoding="utf-8")
+    out, summary = tmp_path / "gh_output", tmp_path / "gh_summary"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     rc, findings = run_lint(monkeypatch, dist)
+    assert rc == 0 and findings == []
+    assert out.read_text(encoding="utf-8") == "warnings=1\n"      # the gate reddens
+    assert "ghost/model::provider-live-x" in summary.read_text(encoding="utf-8")
+
+
+def test_lint_l19_still_blocks_a_missing_page_of_a_registered_source(tmp_path, monkeypatch):
+    dist = _mk_dist(tmp_path)
+    (dist / "ledger.json").write_text("{}", encoding="utf-8")
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "state.json").write_text(json.dumps({
+        "ghost/model::provider-live-x": {"versions": [{"sha256": "a", "dir": "d1"}]},
+        "prov/model::provider-live-y": {"versions": [{"sha256": "b", "dir": "d2"}]}}),
+        encoding="utf-8")
+    (tmp_path / "crawler").mkdir()
+    (tmp_path / "crawler" / "sources.json").write_text(
+        json.dumps({"sources": [{"id": "prov/model"}]}), encoding="utf-8")
+    monkeypatch.setattr(lint, "DATA", data)
+    rc, findings = run_lint(monkeypatch, dist)
+    # the orphan's version is L11's to report; the registered one has no page
     assert rc == 1
-    assert findings == ["L11 state entry has no registry source "
-                        "(renders nowhere): ghost/model::provider-live-x"]
+    assert findings == ["L19 0 version pages built for 1 versions of registered "
+                        "sources in data/state.json"]
 
 
 def test_lint_l1_broken_internal_link(tmp_path, monkeypatch):
