@@ -1,15 +1,15 @@
 {
-  "generated_utc": "2026-09-16T07:10:00Z",
+  "generated_utc": "2026-11-28T18:15:56Z",
   "seed": {
     "aial_repo": "https://github.com/AIAccountabilityLab/gpai-training-transparency",
-    "aial_head": "7690efae269270c8528ed649b06124415f3f88a7"
+    "aial_head": "5e352608612af45894b4671f99f83f4b51378694"
   },
   "counts": {
-    "published": 75,
+    "published": 81,
     "missing": 49,
     "watch": 12,
     "regulatory": 1,
-    "total": 137
+    "total": 143
   },
   "sources": [
     {
@@ -21,7 +21,7 @@
         {
           "kind": "provider-live",
           "url": "https://www.adobe.com/cc-shared/assets/pdf/trust-center/ungated/whitepapers/creative-cloud/adobe-firefly-image-model-5-training-set.pdf",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -47,6 +47,43 @@
         "evaluation_date": "2026-07-22",
         "category": "New model",
         "archive_file_name": "Adobe_Firefly_2026_07_22.pdf"
+      }
+    },
+    {
+      "id": "aleph-alpha/kolibri",
+      "provider": "Aleph Alpha",
+      "model": "Kolibri-1",
+      "status": "published",
+      "targets": [
+        {
+          "kind": "provider-live",
+          "url": "https://aleph-alpha.com/downloads/Kolibri_1_-_Sufficiently_Detailed_Summary.pdf",
+          "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/Aleph_Alpha_Kolibri-1_2026_10_20.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
+          "kind": "aial-eval",
+          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/aleph-alpha-kolibri.yaml",
+          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "aial-eval-page",
+          "url": "https://aial.ie/research/gpai-training-transparency/evals/aleph-alpha-kolibri/",
+          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        }
+      ],
+      "aial": {
+        "eval_yaml": "evals/aleph-alpha-kolibri.yaml",
+        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/aleph-alpha-kolibri/",
+        "public_summary_date": "2026-10-03",
+        "model_publication_date": "2025-10-14",
+        "evaluation_date": "2026-10-19",
+        "category": "New model",
+        "archive_file_name": "Aleph_Alpha_Kolibri-1_2026_10_20.pdf"
       }
     },
     {
@@ -224,6 +261,44 @@
         "evaluation_date": "",
         "category": "New model",
         "archive_file_name": ""
+      }
+    },
+    {
+      "id": "anthropic/claude-haiku-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Haiku 5.5",
+      "status": "published",
+      "targets": [
+        {
+          "kind": "provider-live",
+          "url": "https://trust.anthropic.com/resources",
+          "note": "public_summary_link per AIAL eval metadata",
+          "render": true
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Haiku_5_5_2026_10_07.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
+          "kind": "aial-eval",
+          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/anthropic-claude-haiku-5-5.yaml",
+          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "aial-eval-page",
+          "url": "https://aial.ie/research/gpai-training-transparency/evals/anthropic-claude-haiku-5-5/",
+          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        }
+      ],
+      "aial": {
+        "eval_yaml": "evals/anthropic-claude-haiku-5-5.yaml",
+        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/anthropic-claude-haiku-5-5/",
+        "public_summary_date": "2026-10-07",
+        "model_publication_date": "2026-10-07",
+        "evaluation_date": "2026-10-19",
+        "category": "New model",
+        "archive_file_name": "Claude_Haiku_5_5_2026_10_07.pdf"
       }
     },
     {
@@ -460,6 +535,44 @@
       }
     },
     {
+      "id": "anthropic/claude-opus-5-5",
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "status": "published",
+      "targets": [
+        {
+          "kind": "provider-live",
+          "url": "https://trust.anthropic.com/resources",
+          "note": "public_summary_link per AIAL eval metadata",
+          "render": true
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Opus_5_5_2026_09_28.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
+          "kind": "aial-eval",
+          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/anthropic-claude-opus-5-5.yaml",
+          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "aial-eval-page",
+          "url": "https://aial.ie/research/gpai-training-transparency/evals/anthropic-claude-opus-5-5/",
+          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        }
+      ],
+      "aial": {
+        "eval_yaml": "evals/anthropic-claude-opus-5-5.yaml",
+        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/anthropic-claude-opus-5-5/",
+        "public_summary_date": "2026-09-22",
+        "model_publication_date": "2026-09-22",
+        "evaluation_date": "",
+        "category": "New model",
+        "archive_file_name": "Claude_Opus_5_5_2026_09_28.pdf"
+      }
+    },
+    {
       "id": "anthropic/claude-opus-5",
       "provider": "Anthropic",
       "model": "Claude Opus 5",
@@ -592,7 +705,7 @@
     {
       "id": "anthropic/mythos5-1",
       "provider": "Anthropic",
-      "model": "Mythos 5.1 / Fable 5.1",
+      "model": "Claude Mythos 5.1 / Fable 5.1",
       "status": "published",
       "targets": [
         {
@@ -728,33 +841,6 @@
       "aial": {
         "eval_yaml": "evals/black-forest-labs-flux-2-pro.yaml",
         "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/black-forest-labs-flux-2-pro/",
-        "public_summary_date": "",
-        "model_publication_date": "2025-11-25",
-        "evaluation_date": "",
-        "category": "New model",
-        "archive_file_name": ""
-      }
-    },
-    {
-      "id": "black-forest-labs/flux-2",
-      "provider": "Black Forest Labs",
-      "model": "FLUX.2",
-      "status": "missing",
-      "targets": [
-        {
-          "kind": "aial-eval",
-          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/black-forest-labs-flux-2.yaml",
-          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
-        },
-        {
-          "kind": "aial-eval-page",
-          "url": "https://aial.ie/research/gpai-training-transparency/evals/black-forest-labs-flux-2/",
-          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
-        }
-      ],
-      "aial": {
-        "eval_yaml": "evals/black-forest-labs-flux-2.yaml",
-        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/black-forest-labs-flux-2/",
         "public_summary_date": "",
         "model_publication_date": "2025-11-25",
         "evaluation_date": "",
@@ -951,43 +1037,6 @@
       }
     },
     {
-      "id": "bytedance/seedream-5-0-pro",
-      "provider": "ByteDance",
-      "model": "Seedream 5.0 Pro",
-      "status": "published",
-      "targets": [
-        {
-          "kind": "provider-live",
-          "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/transparency/20260803/Public%20Summary%20of%20Training%20Data%20Content%20for%20Seedream%205.0%20Pro%20.pdf",
-          "note": "public_summary_link per AIAL eval metadata"
-        },
-        {
-          "kind": "aial-archive",
-          "url": "https://aial.ie/research/gpai-training-transparency/archive/ByteDance_Seedeam_5_0_2026_09_08.pdf",
-          "note": "AIAL write-once snapshot (attribution: aial.ie)"
-        },
-        {
-          "kind": "aial-eval",
-          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/bytedance-seedance-5.0pro.yaml",
-          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
-        },
-        {
-          "kind": "aial-eval-page",
-          "url": "https://aial.ie/research/gpai-training-transparency/evals/bytedance-seedance-5.0pro/",
-          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
-        }
-      ],
-      "aial": {
-        "eval_yaml": "evals/bytedance-seedance-5.0pro.yaml",
-        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/bytedance-seedance-5.0pro/",
-        "public_summary_date": "2026-07-31",
-        "model_publication_date": "2026-07-01",
-        "evaluation_date": "2026-09-08",
-        "category": "New",
-        "archive_file_name": "ByteDance_Seedeam_5_0_2026_09_08.pdf"
-      }
-    },
-    {
       "id": "bytedance/seedance2-0",
       "provider": "ByteDance",
       "model": "Seedance 2.0",
@@ -1062,9 +1111,46 @@
       }
     },
     {
+      "id": "bytedance/seedream-5-0-pro",
+      "provider": "ByteDance",
+      "model": "Seedream 5.0 Pro",
+      "status": "published",
+      "targets": [
+        {
+          "kind": "provider-live",
+          "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/transparency/20260803/Public%20Summary%20of%20Training%20Data%20Content%20for%20Seedream%205.0%20Pro%20.pdf",
+          "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/ByteDance_Seedeam_5_0_2026_09_08.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
+          "kind": "aial-eval",
+          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/bytedance-seedream-5.0pro.yaml",
+          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "aial-eval-page",
+          "url": "https://aial.ie/research/gpai-training-transparency/evals/bytedance-seedream-5.0pro/",
+          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        }
+      ],
+      "aial": {
+        "eval_yaml": "evals/bytedance-seedream-5.0pro.yaml",
+        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/bytedance-seedream-5.0pro/",
+        "public_summary_date": "2026-07-31",
+        "model_publication_date": "2026-07-01",
+        "evaluation_date": "2026-09-08",
+        "category": "New",
+        "archive_file_name": "ByteDance_Seedeam_5_0_2026_09_08.pdf"
+      }
+    },
+    {
       "id": "cohere/command-a-plus",
       "provider": "Cohere",
-      "model": "C4AI Command A Plus",
+      "model": "Command A+",
       "status": "published",
       "targets": [
         {
@@ -1189,7 +1275,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-instruct-2512/resolve/main/PLLuM_2512_instruct_Public_Summary_of_Training_Content.pdf",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -1226,7 +1312,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-base-2512/resolve/main/PLLuM_2512_base_Public_Summary_of_Training_Content.pdf",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -1428,11 +1514,6 @@
       "status": "published",
       "targets": [
         {
-          "kind": "provider-live",
-          "url": "https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_2026-7-2_2026-7-2_en_v1.pdf",
-          "note": "public_summary_link per AIAL eval metadata"
-        },
-        {
           "kind": "aial-archive",
           "url": "https://aial.ie/research/gpai-training-transparency/archive/Gemini_2026_07_21.pdf",
           "note": "AIAL write-once snapshot (attribution: aial.ie)"
@@ -1446,6 +1527,11 @@
           "kind": "aial-eval-page",
           "url": "https://aial.ie/research/gpai-training-transparency/evals/google-gemini-3-pro/",
           "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "provider-live",
+          "url": "https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_Gemini_3_2026-7-2_2026-7-2_en_v1.pdf",
+          "note": "auto-relocation, fingerprint-confirmed 2026-11-28 17:40 UTC (byte-identical to an archived version of this target, renamed within the same storage bucket; replaces https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_2026-7-2_2026-7-2_en_v1.pdf)"
         }
       ],
       "aial": {
@@ -2062,7 +2148,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Magma-8B/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2135,8 +2221,13 @@
       "targets": [
         {
           "kind": "provider-live",
-          "url": "https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.pdf",
-          "note": "manually verified direct URL"
+          "url": "https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.PDF",
+          "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/MAI_Code_1_1_Flash_2026_10_26.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
         },
         {
           "kind": "aial-eval",
@@ -2156,7 +2247,7 @@
         "model_publication_date": "2026-03-04",
         "evaluation_date": "2026-09-04",
         "category": "Fine-tune",
-        "archive_file_name": ""
+        "archive_file_name": "MAI_Code_1_1_Flash_2026_10_26.pdf"
       }
     },
     {
@@ -2169,6 +2260,11 @@
           "kind": "provider-live",
           "url": "https://microsoft.ai/pdf/MAI-Cyber-1-Flash-Data-Card.pdf",
           "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/MAI_Cyber_1_Flash_2026_08_03.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
         },
         {
           "kind": "aial-eval",
@@ -2188,7 +2284,7 @@
         "model_publication_date": "2026-07-27",
         "evaluation_date": "2026-08-04",
         "category": "New model",
-        "archive_file_name": ""
+        "archive_file_name": "MAI_Cyber_1_Flash_2026_08_03.pdf"
       }
     },
     {
@@ -2200,7 +2296,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/MAI-DS-R1/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2334,7 +2430,7 @@
         "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/microsoft-mai-image-2_6/",
         "public_summary_date": "2026-09-04",
         "model_publication_date": "2026-08-16",
-        "evaluation_date": "",
+        "evaluation_date": "2026-09-11",
         "category": "New model",
         "archive_file_name": "MAI_Image_2_6_2026_09_11.pdf"
       }
@@ -2385,7 +2481,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/phi-1_5/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2422,7 +2518,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/phi-1/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2459,7 +2555,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-2/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2496,7 +2592,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2533,7 +2629,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-3-small-128k-instruct/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2570,7 +2666,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2607,7 +2703,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-eval",
@@ -2639,7 +2735,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2676,7 +2772,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/phi-4/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "provider-live",
@@ -2718,7 +2814,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-tiny-MoE-instruct/resolve/main/data_summary_card.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -2755,7 +2851,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B/resolve/main/DATACARD.md",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-eval",
@@ -2811,11 +2907,6 @@
       "model": "Midjourney Image and Video family of models",
       "status": "published",
       "targets": [
-        {
-          "kind": "provider-live",
-          "url": "https://docs.midjourney.com/hc/en-us/articles/48067080311309-Public-Summary-of-Training-Content",
-          "note": "public_summary_link per AIAL eval metadata"
-        },
         {
           "kind": "aial-archive",
           "url": "https://aial.ie/research/gpai-training-transparency/archive/Midjourney_Midjourney_2026_09_08.pdf",
@@ -2977,6 +3068,11 @@
       "status": "published",
       "targets": [
         {
+          "kind": "provider-page",
+          "url": "https://legal.mistral.ai/ai-governance/models/ministral-3-14b",
+          "note": "manually verified direct URL"
+        },
+        {
           "kind": "provider-live",
           "url": "https://legal.mistral.ai/documents/Ministral%203%20-%2014B%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf",
           "note": "manually verified direct URL"
@@ -3013,6 +3109,11 @@
       "model": "Ministral 3 3B",
       "status": "published",
       "targets": [
+        {
+          "kind": "provider-page",
+          "url": "https://legal.mistral.ai/ai-governance/models/ministral-3-3b",
+          "note": "manually verified direct URL"
+        },
         {
           "kind": "provider-live",
           "url": "https://legal.mistral.ai/documents/Ministral%203%20-%203B%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf",
@@ -3051,6 +3152,11 @@
       "status": "published",
       "targets": [
         {
+          "kind": "provider-page",
+          "url": "https://legal.mistral.ai/ai-governance/models/ministral-3-8b",
+          "note": "manually verified direct URL"
+        },
+        {
           "kind": "provider-live",
           "url": "https://legal.mistral.ai/documents/Ministral%203%20-%208B%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf",
           "note": "manually verified direct URL"
@@ -3087,6 +3193,11 @@
       "model": "Mistral Large 3",
       "status": "published",
       "targets": [
+        {
+          "kind": "provider-page",
+          "url": "https://legal.mistral.ai/ai-governance/models/mistral-large-3",
+          "note": "manually verified direct URL"
+        },
         {
           "kind": "provider-live",
           "url": "https://legal.mistral.ai/documents/Mistral%20Large%203%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf",
@@ -3125,6 +3236,11 @@
       "status": "published",
       "targets": [
         {
+          "kind": "provider-page",
+          "url": "https://legal.mistral.ai/ai-governance/models/mistral-small-4",
+          "note": "manually verified direct URL"
+        },
+        {
           "kind": "provider-live",
           "url": "https://legal.mistral.ai/documents/Mistral%20Small%204%20-%20Public%20Summary%20of%20Training%20Content.docx.pdf",
           "note": "manually verified direct URL"
@@ -3158,7 +3274,7 @@
     {
       "id": "nvidia/nemotron-nano",
       "provider": "NVIDIA",
-      "model": "Nemotron Nano",
+      "model": "Nemotron Nano 12B v2",
       "status": "published",
       "targets": [
         {
@@ -3201,7 +3317,7 @@
         {
           "kind": "provider-live",
           "url": "https://cdn.openai.com/pdf/eb1f5ac3-009e-4d51-b2da-f5f327913115/gpt-5-5-eu-ai-act-public-summary-of-training-content.pdf",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata"
         },
         {
           "kind": "aial-archive",
@@ -3332,6 +3448,11 @@
           "note": "public_summary_link per AIAL eval metadata"
         },
         {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/GPT_5_2_2026_08_17.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
           "kind": "aial-eval",
           "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/openai-gpt-5.2.yaml",
           "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
@@ -3349,19 +3470,24 @@
         "model_publication_date": "2025-12-11",
         "evaluation_date": "2026-08-17",
         "category": "New",
-        "archive_file_name": ""
+        "archive_file_name": "GPT_5_2_2026_08_17.pdf"
       }
     },
     {
       "id": "openai/gpt-image-2",
       "provider": "OpenAI",
-      "model": "GPT Image 2.0",
+      "model": "GPT Images 2.0",
       "status": "published",
       "targets": [
         {
           "kind": "provider-live",
           "url": "https://cdn.openai.com/pdf/chatgpt-images-2-0-eu-ai-act-public-summary-of-training-content.pdf",
           "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/GPT_Image_2_2026_08_17.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
         },
         {
           "kind": "aial-eval",
@@ -3381,7 +3507,44 @@
         "model_publication_date": "2026-04-21",
         "evaluation_date": "2026-08-18",
         "category": "New",
-        "archive_file_name": ""
+        "archive_file_name": "GPT_Image_2_2026_08_17.pdf"
+      }
+    },
+    {
+      "id": "openai/gpt-images-2-5",
+      "provider": "OpenAI",
+      "model": "ChatGPT Images 2.5 Flare",
+      "status": "published",
+      "targets": [
+        {
+          "kind": "provider-live",
+          "url": "https://cdn.openai.com/pdf/chatgpt-images-2-5-flare-eu-ai-act-public-summary-of-training-content.pdf",
+          "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/ChatGPT_Images_2_5_Flare_2026_09_18.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
+          "kind": "aial-eval",
+          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/openai-gpt-images-2-5.yaml",
+          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "aial-eval-page",
+          "url": "https://aial.ie/research/gpai-training-transparency/evals/openai-gpt-images-2-5/",
+          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        }
+      ],
+      "aial": {
+        "eval_yaml": "evals/openai-gpt-images-2-5.yaml",
+        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/openai-gpt-images-2-5/",
+        "public_summary_date": "2026-09-08",
+        "model_publication_date": "2026-09-08",
+        "evaluation_date": "",
+        "category": "New model",
+        "archive_file_name": "ChatGPT_Images_2_5_Flare_2026_09_18.pdf"
       }
     },
     {
@@ -3423,6 +3586,11 @@
           "note": "public_summary_link per AIAL eval metadata"
         },
         {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/GPT_5_4_Nano_2026_08_17.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
+        },
+        {
           "kind": "aial-eval",
           "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/openai-gpt5.4-nano.yaml",
           "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
@@ -3440,7 +3608,7 @@
         "model_publication_date": "2026-03-12",
         "evaluation_date": "2026-08-17",
         "category": "New",
-        "archive_file_name": ""
+        "archive_file_name": "GPT_5_4_Nano_2026_08_17.pdf"
       }
     },
     {
@@ -3453,6 +3621,11 @@
           "kind": "provider-live",
           "url": "https://cdn.openai.com/pdf/gpt-6-astra-eu-ai-act-public-summary-of-training-content.pdf",
           "note": "public_summary_link per AIAL eval metadata"
+        },
+        {
+          "kind": "aial-archive",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/GPT_6_Astra_2026_10_26.pdf",
+          "note": "AIAL write-once snapshot (attribution: aial.ie)"
         },
         {
           "kind": "aial-eval",
@@ -3472,7 +3645,7 @@
         "model_publication_date": "2025-09-03",
         "evaluation_date": "2026-08-17",
         "category": "New",
-        "archive_file_name": ""
+        "archive_file_name": "GPT_6_Astra_2026_10_26.pdf"
       }
     },
     {
@@ -3713,7 +3886,7 @@
         {
           "kind": "provider-live",
           "url": "https://raw.githubusercontent.com/swiss-ai/apertus-legal/main/apertus_1.5/Apertus_1_5_EU_Public_Summary.pdf",
-          "note": "manually verified direct URL"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "cop-doc",
@@ -3722,7 +3895,7 @@
         },
         {
           "kind": "aial-archive",
-          "url": "https://aial.ie/research/gpai-training-transparency/archive/Apertus_1_5_2026_08_05.pdf",
+          "url": "https://aial.ie/research/gpai-training-transparency/archive/Apertus_1_5_2026_10_19.pdf",
           "note": "AIAL write-once snapshot (attribution: aial.ie)"
         },
         {
@@ -3739,11 +3912,11 @@
       "aial": {
         "eval_yaml": "evals/swissai-apertus-1-5.yaml",
         "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/swissai-apertus-1-5/",
-        "public_summary_date": "2026-07-17",
+        "public_summary_date": "2026-10-06",
         "model_publication_date": "2026-07-14",
-        "evaluation_date": "2026-08-05",
+        "evaluation_date": "2026-10-19",
         "category": "New model",
-        "archive_file_name": "Apertus_1_5_2026_08_05.pdf"
+        "archive_file_name": "Apertus_1_5_2026_10_19.pdf"
       }
     },
     {
@@ -3755,7 +3928,7 @@
         {
           "kind": "provider-live",
           "url": "https://huggingface.co/swiss-ai/Apertus-70B-2509/resolve/main/Apertus_EU_Public_Summary.pdf",
-          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF viewer URLs rewritten to the direct-download form)"
+          "note": "public_summary_link per AIAL eval metadata, normalized (tracking tokens stripped; HF and GitHub viewer URLs rewritten to the direct-download form)"
         },
         {
           "kind": "aial-archive",
@@ -4276,6 +4449,61 @@
           "note": "AIAL's recommendations to providers and regulators"
         }
       ]
+    },
+    {
+      "id": "meta/muse-ember",
+      "provider": "Meta",
+      "model": "Muse Ember",
+      "status": "published",
+      "targets": [],
+      "hub": {
+        "series": "EU AI Act Transparency Reports",
+        "edition": "2026 - Muse Ember",
+        "registered": "2026-11-10"
+      },
+      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Ember' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-11-10). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
+    },
+    {
+      "id": "meta/muse-wonder",
+      "provider": "Meta",
+      "model": "Muse Wonder",
+      "status": "published",
+      "targets": [],
+      "hub": {
+        "series": "EU AI Act Transparency Reports",
+        "edition": "2026 - Muse Wonder",
+        "registered": "2026-10-13"
+      },
+      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Wonder' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-10-13). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
+    },
+    {
+      "id": "black-forest-labs/flux-2",
+      "provider": "Black Forest Labs",
+      "model": "FLUX.2",
+      "status": "missing",
+      "targets": [
+        {
+          "kind": "aial-eval",
+          "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/black-forest-labs-flux-2.yaml",
+          "note": "AIAL evaluation rubric, scored (attribution: aial.ie; assessment is AIAL's research, not a legal determination)"
+        },
+        {
+          "kind": "aial-eval-page",
+          "url": "https://aial.ie/research/gpai-training-transparency/evals/black-forest-labs-flux-2/",
+          "note": "AIAL's published evaluation page for this model, carrying the letter grade (attribution: aial.ie; AIAL's research, not a legal determination)"
+        }
+      ],
+      "aial": {
+        "eval_yaml": "evals/black-forest-labs-flux-2.yaml",
+        "eval_page": "https://aial.ie/research/gpai-training-transparency/evals/black-forest-labs-flux-2/",
+        "public_summary_date": "",
+        "model_publication_date": "2025-11-25",
+        "evaluation_date": "",
+        "category": "New model",
+        "archive_file_name": "",
+        "left_registry": "2026-11-28"
+      },
+      "retired": "retired 2026-09-29: the AI Accountability Lab removed its evaluation of the FLUX.2 family entry that day (the file was reused for another model); the four FLUX.2 variants it lists separately stay tracked, and no document of this entry's own had been located"
     }
   ]
 }

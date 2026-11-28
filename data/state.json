@@ -31,7 +31,8 @@
     ],
     "last_sha256": "09275f31dffa639f993c8727ccc10f950e1e4fa6c6a15be9d9c44989577e9fd4",
     "last_capture": "captures/swiss-ai-initiative__apertus-1-5/aial-archive-06b32069/20260811T102152Z",
-    "last_text_sha256": "f1e4949fbb90ec37689f2f0de731165c25ee5982a3976e049640ca1d0207efe3"
+    "last_text_sha256": "f1e4949fbb90ec37689f2f0de731165c25ee5982a3976e049640ca1d0207efe3",
+    "retired": "superseded 28 Nov 2026: AIAL's metadata has named a newer archived copy (Apertus_1_5_2026_10_19.pdf) since 19 Oct 2026, which is tracked; this write-once copy is unchanged"
   },
   "swiss-ai-initiative/apertus::provider-live-5a089c6d": {
     "versions": [
@@ -893,7 +894,8 @@
     ],
     "last_sha256": "1513fea5261d75056fa3d0bcce5df65d9fd484e5d87454cb1213a4b885b89b73",
     "last_capture": "captures/google__gemini-3-pro/provider-live-7094bd37/20260811T103456Z",
-    "last_text_sha256": "87b80769a90f9c0c87cbcf0b95fb3483d9b9028ce49d28b2eee3c95bc038a498"
+    "last_text_sha256": "87b80769a90f9c0c87cbcf0b95fb3483d9b9028ce49d28b2eee3c95bc038a498",
+    "retired": "superseded 28 Nov 2026: Google renamed this file within its transparency-report storage bucket on 13 Oct 2026; the same bytes (SHA-256 1513fea5...) are tracked at report-downloads/pdf-report-ii_Gemini_3_2026-7-2_2026-7-2_en_v1.pdf"
   },
   "google/gemini-3-pro::aial-archive-639ce1cb": {
     "versions": [
@@ -2283,7 +2285,8 @@
     ],
     "last_sha256": "fac4efe11133b9d7f8bada16d820a888e69e47ba6e05a604efd0879a9641c22b",
     "last_text_sha256": "8424ffc5447e4ffdac24b4b33f74af89b9da9b5e653f5c2b862cb941c3befa76",
-    "last_capture": "captures/microsoft__mai-code-1-1-flash/provider-live-0400a155/20260817T144107Z"
+    "last_capture": "captures/microsoft__mai-code-1-1-flash/provider-live-0400a155/20260817T144107Z",
+    "retired": "superseded 28 Nov 2026: since 11 Nov 2026 microsoft.ai serves this file only at the upper-case .PDF address (byte-identical, SHA-256 fac4efe1...), which is tracked"
   },
   "google/transparency-bucket::watch-page-81cd3682": {
     "versions": [
@@ -16241,7 +16244,8 @@
     ],
     "last_sha256": "88f28e6cf90a26a04164da22edbd4552a1c6addf9da388a78babf13e69045325",
     "last_text_sha256": "82ed1f091b4fc2290d6bbabf70f957bc3d50be286cc883710d3247af361e9909",
-    "last_capture": "captures/bytedance__seedream-5-0-pro/aial-eval-d0cdde0a/20260913T115208Z"
+    "last_capture": "captures/bytedance__seedream-5-0-pro/aial-eval-d0cdde0a/20260913T115208Z",
+    "retired": "superseded 28 Nov 2026: AIAL renamed this evaluation file bytedance-seedream-5.0pro.yaml on 26 Oct 2026 (correcting 'seedance'); the evaluation is tracked at the new address"
   },
   "bytedance/seedream-5-0-pro::aial-eval-page-b57e2d15": {
     "versions": [
@@ -16256,7 +16260,8 @@
     ],
     "last_sha256": "a5c5504b40cc8c780066c443632b656fc5e467747a11ed09c12b603508ca3288",
     "last_text_sha256": "b52131713bda21aa4c83289a59a1959bdc2e201e9c56518f932c248cf05cee30",
-    "last_capture": "captures/bytedance__seedream-5-0-pro/aial-eval-page-b57e2d15/20261102T140220Z"
+    "last_capture": "captures/bytedance__seedream-5-0-pro/aial-eval-page-b57e2d15/20261102T140220Z",
+    "retired": "superseded 28 Nov 2026: AIAL renamed this evaluation's page evals/bytedance-seedream-5.0pro/ on 26 Oct 2026; tracked at the new address"
   },
   "bytedance/seedance2-0::provider-live-ee81278c": {
     "versions": [
@@ -17263,7 +17268,8 @@
     ],
     "last_sha256": "4727620f263f6ca1200ae8769346fdd452f3af4dd4dd4182139dda73f6a9fe9f",
     "last_text_sha256": "5d1e51bce3f446fc8cfcc56bc12241a5ca276e520ea51d579b6e48826dc2111b",
-    "last_capture": "captures/midjourney__midjourney/provider-live-12a613cb/20260913T121650Z"
+    "last_capture": "captures/midjourney__midjourney/provider-live-12a613cb/20260913T121650Z",
+    "retired": "retired 28 Nov 2026: since 25 Oct 2026 docs.midjourney.com has answered automated clients with a Cloudflare challenge (HTTP 403) from both networks this project checks from; the article was last fetched on 24 Oct 2026, unchanged since its 13 Sep 2026 capture, and AIAL's archived copy carries the model"
   },
   "midjourney/midjourney::aial-archive-c3eaf08c": {
     "versions": [
@@ -20552,7 +20558,8 @@
     ],
     "last_sha256": "987efb3c3076d9042c5a31d22f245f75203f9ef252d8f933031b4bb3c665e943",
     "last_text_sha256": "25d82a708519325cfacbec452c1c72e5f3ce2fec61d19067ae2c3ee982471734",
-    "last_capture": "captures/black-forest-labs__flux-2/aial-eval-a8be667b/20260916T072927Z"
+    "last_capture": "captures/black-forest-labs__flux-2/aial-eval-a8be667b/20260916T072927Z",
+    "retired": "retired 28 Nov 2026: the AI Accountability Lab removed this evaluation file from its repository on 29 Sep 2026, and the model has left its registry"
   },
   "black-forest-labs/flux-2::aial-eval-page-fe4628d3": {
     "versions": [
@@ -20563,7 +20570,8 @@
     ],
     "last_sha256": "872cc7683d4958c34f73252542026b6752cf85b1b295978acc10aa86b1907945",
     "last_text_sha256": "77e222115e5252e49c0b1f9df08c3c43304f41dcc6fe328dc9f8332989873e56",
-    "last_capture": "captures/black-forest-labs__flux-2/aial-eval-page-fe4628d3/20260916T072938Z"
+    "last_capture": "captures/black-forest-labs__flux-2/aial-eval-page-fe4628d3/20260916T072938Z",
+    "retired": "retired 28 Nov 2026: the AI Accountability Lab removed this evaluation on 29 Sep 2026, and the model has left its registry"
   },
   "black-forest-labs/flux-3::aial-eval-d7f6d381": {
     "versions": [

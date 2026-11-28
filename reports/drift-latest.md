@@ -3,13 +3,10 @@
 | Model | Verdict | Similarity / note | Newest vs previous version |
 |---|---|---|---|
 | Adobe Firefly | DRIFT-CANDIDATE | 0.9604 | changed (67 word(s)) |
-| C4AI Command A Plus | DRIFT-CANDIDATE | 0.9581 | single version |
+| Command A+ | DRIFT-CANDIDATE | 0.9581 | single version |
 | FastwebMIIA | DRIFT-CANDIDATE | 0.6103 | single version |
 | Muse Image | DRIFT-CANDIDATE | 0.9934 | changed (3 word(s), 5 moved) |
 | Muse Spark | DRIFT-CANDIDATE | 0.9902 | changed (10 word(s)) |
-| Apertus v1.5 | DRIFT-CANDIDATE | 0.704 | changed (1813 word(s), 20 moved) |
-| Bria 3.2 | near-identical | 0.9998 — 1 word(s) differ | changed (1 word(s)) |
-| SmolLM3-3B | near-identical | 0.9973 — 16 word(s) differ | changed (16 word(s)) |
 | Muse Glimmer | near-identical | 0.9968 — 12 word(s) differ, 2 moved | changed (12 word(s), 2 moved) |
 | Magma-8B | near-identical | 0.9996 — 3 word(s) differ | single version |
 | MAI-DS-R1 | near-identical | 0.9995 — 3 word(s) differ | single version |
@@ -22,20 +19,30 @@
 | Phi-4 Mini Instruct | near-identical | 0.9995 — 3 word(s) differ | single version |
 | Phi-4 Reasoning | near-identical | 0.9995 — 3 word(s) differ | single version |
 | Phi-MoE | near-identical | 0.9995 — 3 word(s) differ | single version |
-| Mythos 5.1 / Fable 5.1 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
-| Midjourney Image and Video family of models | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
+| Claude Mythos 5.1 / Fable 5.1 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Baguettotron and Monad | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Pleias 1.0 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
+| Kolibri-1 | incomplete | live=0 archive=n | — |
+| Claude Haiku 5.5 | incomplete | live=0 archive=n | — |
+| Claude Opus 5.5 | incomplete | live=0 archive=n | — |
+| Gemini 3 Pro | incomplete | live=0 archive=y | — |
+| Muse Ember | incomplete | live=1 archive=n | — |
+| Muse Wonder | incomplete | live=1 archive=n | — |
+| MAI-Code-1.1-Flash | incomplete | live=0 archive=y | — |
 | MAI-Cyber-1-Flash | incomplete | live=1 archive=n | — |
 | Phi-4 Multimodal Instruct | incomplete | live=1 archive=n | — |
 | Phi 4 Reasoning Vision 15B | incomplete | live=1 archive=n | — |
+| Midjourney Image and Video family of models | incomplete | live=0 archive=y | — |
 | GPT-5.2 | incomplete | live=1 archive=n | — |
 | GPT-5.4 Nano | incomplete | live=1 archive=n | — |
-| GPT Image 2.0 | incomplete | live=1 archive=n | — |
+| GPT Images 2.0 | incomplete | live=1 archive=n | — |
+| ChatGPT Images 2.5 Flare | incomplete | live=0 archive=n | — |
 | Luciole Base | incomplete | live=0 archive=y | — |
 | Luciole Instruct 1.1 | incomplete | live=0 archive=y | — |
 | Hy3 | incomplete | live=0 archive=y | — |
 | Nova 2 Lite | same-content | 1.0 | single version |
+| Bria 3.2 | same-content | in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy) | identical text |
+| SmolLM3-3B | same-content | in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy) | identical text |
 | Inkling | same-content | 1.0 | single version |
 | Domyn Large | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
 | Claude Mythos 5 / Claude Fable 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
@@ -51,9 +58,7 @@
 | Seedance 2.5 | identical-bytes |  | single version |
 | Seedream 5.0 Pro | identical-bytes |  | single version |
 | DeepSeek-V4 | identical-bytes |  | single version |
-| Gemini 3 Pro | identical-bytes |  | single version |
 | Gemma 4 | identical-bytes |  | single version |
-| MAI-Code-1.1-Flash | identical-bytes |  | single version |
 | MAI-Code-1-Flash | identical-bytes |  | single version |
 | MAI-Image-2 | identical-bytes |  | single version |
 | MAI-Image-2.5 | identical-bytes |  | single version |
@@ -68,12 +73,13 @@
 | Ministral 3 8B | identical-bytes |  | single version |
 | Mistral Large 3 | identical-bytes |  | single version |
 | Mistral Small 4 | identical-bytes |  | single version |
-| Nemotron Nano | identical-bytes |  | single version |
+| Nemotron Nano 12B v2 | identical-bytes |  | single version |
 | GPT-5.5 | identical-bytes |  | single version |
 | GPT-5.6 Luna | identical-bytes |  | single version |
 | GPT-6 Astra | identical-bytes |  | single version |
 | Bielik v3 11B Instruct | identical-bytes |  | single version |
 | Apertus | identical-bytes |  | single version |
+| Apertus v1.5 | identical-bytes |  | changed (1814 word(s), 20 moved) |
 | Inkling Small | identical-bytes |  | single version |
 | Grok 4.5 | identical-bytes |  | single version |
 | Grok Voice Think Fast 2.0 | identical-bytes |  | single version |

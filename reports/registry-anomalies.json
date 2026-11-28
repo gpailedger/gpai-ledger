@@ -1,0 +1,17 @@
+{
+  "aial_head": "5e352608612af45894b4671f99f83f4b51378694",
+  "anomalies": [
+    {
+      "key": "shared-document:https://aial.ie/research/gpai-training-transparency/archive/phi4_reasoning_2026_09_11.pdf",
+      "kind": "shared-document",
+      "detail": "https://aial.ie/research/gpai-training-transparency/archive/phi4_reasoning_2026_09_11.pdf is claimed by microsoft/phi-4-reasoning, microsoft/phi4-reasoning-vision15b: microsoft/phi-4-reasoning held it before and keeps it",
+      "url": "https://aial.ie/research/gpai-training-transparency/archive/phi4_reasoning_2026_09_11.pdf",
+      "ids": [
+        "microsoft/phi-4-reasoning",
+        "microsoft/phi4-reasoning-vision15b"
+      ],
+      "kept_by": "microsoft/phi-4-reasoning",
+      "first_seen": "2026-11-28"
+    }
+  ]
+}
