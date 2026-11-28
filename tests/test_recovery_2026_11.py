@@ -427,3 +427,17 @@ def test_a_deliberately_retired_model_whose_file_is_gone_is_marked_as_left(tmp_p
     br.main(str(repo), out_path=out)
     gone = {s["id"]: s for s in json.loads(out.read_text(encoding="utf-8"))["sources"]}["t/gone"]
     assert gone["retired"] == "retired 2026-09-29: removed" and gone["aial"]["left_registry"]
+
+
+def test_a_recapture_with_identical_text_is_not_a_new_document_version():
+    # SmolLM3: 64 captures whose stored text hashes differ (Hugging Face's counters)
+    # and whose summary text the ledger finds identical in every pair
+    def row(ts, text_sha, verdict):
+        return {"ts": ts, "kind": "provider-live", "tslug": "provider-live-1",
+                "url": "https://hf.example/space", "stored_as": "raw.html", "sha": ts,
+                "text_sha": text_sha, "retired": None, "managed": None,
+                "diff_verdict": verdict}
+    rows = [row("20260811T000000Z", "a", None), row("20260812T000000Z", "b", "method-changed"),
+            row("20260813T000000Z", "c", "identical-text"), row("20260814T000000Z", "d", "changed"),
+            row("20260815T000000Z", "e", "identical-text")]
+    assert build.distinct_documents(rows, {"https://hf.example/space"}) == 2

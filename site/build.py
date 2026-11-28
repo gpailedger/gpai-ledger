@@ -1029,12 +1029,30 @@ def is_document(r, inpage_urls) -> bool:
             or bool(r["managed"]))
 
 
+# ledger verdicts under which a re-capture carries the same document text as the
+# capture before it, or under which there is no evidence that it does not
+SAME_DOCUMENT_VERDICTS = ("identical-text", "method-changed", "format-changed")
+
+
 def distinct_documents(rows_data, inpage_urls) -> int:
     """Number of distinct document versions: byte-identical copies (the
     provider's file and AIAL's archived copy) and text-identical re-captures
-    of one document count once."""
-    return len({r.get("text_sha") or r["sha"] for r in rows_data
-                if is_document(r, inpage_urls) and not r["retired"]})
+    of one document count once - including a re-capture the version-diffs ledger
+    finds identical in text, or not comparable, to the one before it. Stored text
+    hashes alone counted 64 versions of SmolLM3's summary, whose text never
+    changed: Hugging Face's counters around it did."""
+    keys, current = set(), {}
+    for r in sorted(rows_data, key=lambda r: r.get("ts") or ""):
+        if not is_document(r, inpage_urls) or r["retired"]:
+            continue
+        target = r.get("tslug") or (r.get("kind"), r["url"])
+        if target in current and r.get("diff_verdict") in SAME_DOCUMENT_VERDICTS:
+            key = current[target]
+        else:
+            key = r.get("text_sha") or r["sha"]
+        current[target] = key
+        keys.add(key)
+    return len(keys)
 
 
 def status_checked(source, checked) -> str:
@@ -2114,7 +2132,7 @@ def main(generated: str = None) -> int:
                 pair = (VDIFFS.get((sid, tslug, prior_dir, ver["dir"]))
                         if prior_dir else None)
                 row = {
-                    "ts": cap_slug, "kind": m["target_kind"],
+                    "ts": cap_slug, "kind": m["target_kind"], "tslug": tslug,
                     # a state harvested from upstream history was all fetched on one
                     # day, so the capture timestamp cannot order it for a reader
                     "upstream_date": m.get("git_commit_date"),
