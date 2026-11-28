@@ -22,21 +22,14 @@
 | Claude Mythos 5.1 / Fable 5.1 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Baguettotron and Monad | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Pleias 1.0 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
-| Kolibri-1 | incomplete | live=0 archive=n | — |
-| Claude Haiku 5.5 | incomplete | live=0 archive=n | — |
-| Claude Opus 5.5 | incomplete | live=0 archive=n | — |
-| Gemini 3 Pro | incomplete | live=0 archive=y | — |
 | Muse Ember | incomplete | live=1 archive=n | — |
 | Muse Wonder | incomplete | live=1 archive=n | — |
-| MAI-Code-1.1-Flash | incomplete | live=0 archive=y | — |
-| MAI-Cyber-1-Flash | incomplete | live=1 archive=n | — |
 | Phi-4 Multimodal Instruct | incomplete | live=1 archive=n | — |
 | Phi 4 Reasoning Vision 15B | incomplete | live=1 archive=n | — |
 | Midjourney Image and Video family of models | incomplete | live=0 archive=y | — |
 | GPT-5.2 | incomplete | live=1 archive=n | — |
 | GPT-5.4 Nano | incomplete | live=1 archive=n | — |
 | GPT Images 2.0 | incomplete | live=1 archive=n | — |
-| ChatGPT Images 2.5 Flare | incomplete | live=0 archive=n | — |
 | Luciole Base | incomplete | live=0 archive=y | — |
 | Luciole Instruct 1.1 | incomplete | live=0 archive=y | — |
 | Hy3 | incomplete | live=0 archive=y | — |
@@ -44,13 +37,16 @@
 | Inkling | same-content | 1.0 | single version |
 | Domyn Large | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
 | SmolLM3-3B | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
+| Claude Haiku 5.5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Mythos 5 / Claude Fable 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Mythos Preview | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Opus 4.7 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Opus 4.8 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Opus 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
+| Claude Opus 5.5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Sonnet 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Bria 3.2 | inpage-baseline | in-page document with a single capture — drift detection starts from its next content change | single version |
+| Kolibri-1 | identical-bytes |  | single version |
 | FLUX.3 | identical-bytes |  | single version |
 | FIBO | identical-bytes |  | single version |
 | Seed 2.0 Pro | identical-bytes |  | single version |
@@ -58,8 +54,11 @@
 | Seedance 2.5 | identical-bytes |  | single version |
 | Seedream 5.0 Pro | identical-bytes |  | single version |
 | DeepSeek-V4 | identical-bytes |  | single version |
+| Gemini 3 Pro | identical-bytes |  | single version |
 | Gemma 4 | identical-bytes |  | single version |
+| MAI-Code-1.1-Flash | identical-bytes |  | single version |
 | MAI-Code-1-Flash | identical-bytes |  | single version |
+| MAI-Cyber-1-Flash | identical-bytes |  | single version |
 | MAI-Image-2 | identical-bytes |  | single version |
 | MAI-Image-2.5 | identical-bytes |  | single version |
 | MAI-Image-2.6 | identical-bytes |  | single version |
@@ -76,6 +75,7 @@
 | Nemotron Nano 12B v2 | identical-bytes |  | single version |
 | GPT-5.5 | identical-bytes |  | single version |
 | GPT-5.6 Luna | identical-bytes |  | single version |
+| ChatGPT Images 2.5 Flare | identical-bytes |  | single version |
 | GPT-6 Astra | identical-bytes |  | single version |
 | Bielik v3 11B Instruct | identical-bytes |  | single version |
 | Apertus | identical-bytes |  | single version |

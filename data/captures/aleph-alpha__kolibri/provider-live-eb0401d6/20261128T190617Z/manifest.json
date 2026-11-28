@@ -1,0 +1,46 @@
+{
+  "source_id": "aleph-alpha/kolibri",
+  "provider": "Aleph Alpha",
+  "model": "Kolibri-1",
+  "target_kind": "provider-live",
+  "sha256": "21d99d0f1e473a069712e6b0c5af0e247e53ae8d766532e89c5df881d6782ee7",
+  "size_bytes": 286150,
+  "stored_as": "raw.pdf",
+  "text_sha256": "9626d6ac1e1b4387634eb66f014cc204c42ebc18a60dbfa9b1fcd483707e010b",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://aleph-alpha.com/downloads/Kolibri_1_-_Sufficiently_Detailed_Summary.pdf",
+    "final_url": "https://aleph-alpha.com/downloads/Kolibri_1_-_Sufficiently_Detailed_Summary.pdf",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "\"45dc6-65d4169f8ada5\"",
+    "last_modified": "Wed, 07 Oct 2026 15:03:12 GMT",
+    "content_length": "286150",
+    "fetched_at": "2026-11-28T19:06:16Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261128190619/https://aleph-alpha.com/downloads/Kolibri_1_-_Sufficiently_Detailed_Summary.pdf",
+    "snapshot_ts": "20261128190619",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-1bd86f68503aeacb5a778976f841b712acbdcdc8",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:06:17Z",
+    "at": "2026-11-28T19:06:23Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:06:27Z"
+  }
+}

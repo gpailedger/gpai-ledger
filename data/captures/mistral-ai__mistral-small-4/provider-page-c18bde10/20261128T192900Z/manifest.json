@@ -1,0 +1,42 @@
+{
+  "source_id": "mistral-ai/mistral-small-4",
+  "provider": "Mistral AI",
+  "model": "Mistral Small 4",
+  "target_kind": "provider-page",
+  "sha256": "dbb88bdbe61bb84dc3429fa5f5f595eb7615374cb649b66b7af9caf133c5905a",
+  "size_bytes": 50331,
+  "stored_as": "raw.html",
+  "text_sha256": "95b7a17b0661c1b2985a1731ce7a0501d96ebfd70f6edde1f3bbbdeec68ba6d2",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://legal.mistral.ai/ai-governance/models/mistral-small-4",
+    "final_url": "https://legal.mistral.ai/ai-governance/models/mistral-small-4/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": "W/\"a5f278f82c0c35ed88139c737920ecdd-ssl\"",
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-11-28T19:29:00Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save/status/spn2-c97c6c819ef5c2dd8d93191f56d0e2cd0fe6b3ec (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "job_id": "spn2-c97c6c819ef5c2dd8d93191f56d0e2cd0fe6b3ec",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:29:00Z",
+    "at": "2026-11-28T19:29:10Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:29:15Z"
+  }
+}

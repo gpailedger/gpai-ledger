@@ -1,0 +1,46 @@
+{
+  "source_id": "openai/gpt-images-2-5",
+  "provider": "OpenAI",
+  "model": "ChatGPT Images 2.5 Flare",
+  "target_kind": "provider-live",
+  "sha256": "d7794b5230bb19aabd8fdc8b132e5f34afb10c96d49544c79eaa37192894f08f",
+  "size_bytes": 211112,
+  "stored_as": "raw.pdf",
+  "text_sha256": "ac802d254418519081e9a65e9a01f17dde468d32b847b85b17e748832675be85",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://cdn.openai.com/pdf/chatgpt-images-2-5-flare-eu-ai-act-public-summary-of-training-content.pdf",
+    "final_url": "https://cdn.openai.com/pdf/chatgpt-images-2-5-flare-eu-ai-act-public-summary-of-training-content.pdf",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": null,
+    "last_modified": "Wed, 09 Sep 2026 00:48:56 GMT",
+    "content_length": null,
+    "fetched_at": "2026-11-28T19:30:16Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261128193018/https://cdn.openai.com/pdf/chatgpt-images-2-5-flare-eu-ai-act-public-summary-of-training-content.pdf",
+    "snapshot_ts": "20261128193018",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-f84382f820a3f6e64aeaa498ae5cba7559f092fa",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:30:17Z",
+    "at": "2026-11-28T19:30:22Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:30:27Z"
+  }
+}

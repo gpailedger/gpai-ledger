@@ -1,0 +1,33 @@
+{
+  "source_id": "anthropic/claude-haiku-5-5",
+  "provider": "Anthropic",
+  "model": "Claude Haiku 5.5",
+  "target_kind": "aial-archive",
+  "sha256": "a157f9b8db80443687b6f03ad41393b48ed67646cbb7fb3a684c22f2e613f8db",
+  "size_bytes": 254424,
+  "stored_as": "raw.pdf",
+  "text_sha256": "b41113ca2ed3bb94aa06995878d7f1eaa2037cc89f6a0729dd6352b076d4c05a",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Haiku_5_5_2026_10_07.pdf",
+    "final_url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Haiku_5_5_2026_10_07.pdf",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "\"tnvdt35gbc\"",
+    "last_modified": "Mon, 02 Nov 2026 10:15:03 GMT",
+    "content_length": "254424",
+    "fetched_at": "2026-11-28T19:08:53Z"
+  },
+  "prior_sha256": null,
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:09:00Z"
+  }
+}

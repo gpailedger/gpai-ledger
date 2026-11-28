@@ -1,0 +1,46 @@
+{
+  "source_id": "microsoft/mai-code-1-1-flash",
+  "provider": "Microsoft",
+  "model": "MAI-Code-1.1-Flash",
+  "target_kind": "provider-live",
+  "sha256": "fac4efe11133b9d7f8bada16d820a888e69e47ba6e05a604efd0879a9641c22b",
+  "size_bytes": 352608,
+  "stored_as": "raw.pdf",
+  "text_sha256": "8424ffc5447e4ffdac24b4b33f74af89b9da9b5e653f5c2b862cb941c3befa76",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.PDF",
+    "final_url": "https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.PDF",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "\"6adf1b83-56160\"",
+    "last_modified": "Mon, 26 Oct 2026 09:21:07 GMT",
+    "content_length": "352608",
+    "fetched_at": "2026-11-28T19:19:12Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261128191931/https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Data-Card.PDF",
+    "snapshot_ts": "20261128191931",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-9a7055ca2a9d2cbf047f47968c1be4b6c97bea6e",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:19:12Z",
+    "at": "2026-11-28T19:19:33Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:19:38Z"
+  }
+}

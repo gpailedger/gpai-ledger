@@ -1,0 +1,33 @@
+{
+  "source_id": "anthropic/claude-opus-5-5",
+  "provider": "Anthropic",
+  "model": "Claude Opus 5.5",
+  "target_kind": "aial-archive",
+  "sha256": "f8d2bd1f4fe21ce9cc31222799afdad325f697d96271c2970b6d2488eb173b16",
+  "size_bytes": 284579,
+  "stored_as": "raw.pdf",
+  "text_sha256": "b27f852615548d8eeb1f653a087c938b645c8677073b36358751c50de4c29b75",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Opus_5_5_2026_09_28.pdf",
+    "final_url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Opus_5_5_2026_09_28.pdf",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "\"tm4m3363kz\"",
+    "last_modified": "Tue, 29 Sep 2026 12:45:03 GMT",
+    "content_length": "284579",
+    "fetched_at": "2026-11-28T19:10:13Z"
+  },
+  "prior_sha256": null,
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:10:19Z"
+  }
+}

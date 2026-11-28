@@ -1,0 +1,33 @@
+{
+  "source_id": "openai/gpt-images-2-5",
+  "provider": "OpenAI",
+  "model": "ChatGPT Images 2.5 Flare",
+  "target_kind": "aial-eval",
+  "sha256": "cf3e6f325aba6f5589589b5d0b12ad2e1da4d484d16e0cce80a626a627a46229",
+  "size_bytes": 4059,
+  "stored_as": "raw.yaml",
+  "text_sha256": "ea811c93cef7331bc8376ac9ca639229bd4fa31e6bd00724b5e65fd68dd660a4",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/openai-gpt-images-2-5.yaml",
+    "final_url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/openai-gpt-images-2-5.yaml",
+    "status_code": 200,
+    "content_type": "text/plain",
+    "etag": "W/\"b246c211629212c4394e770d88960ab3f9e48623c92f8631f51d4f75ea7f73c0\"",
+    "last_modified": null,
+    "content_length": "680",
+    "fetched_at": "2026-11-28T19:30:45Z"
+  },
+  "prior_sha256": null,
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:30:48Z"
+  }
+}

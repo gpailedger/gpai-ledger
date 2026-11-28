@@ -1,0 +1,41 @@
+{
+  "source_id": "mistral-ai/ministral-3-8b",
+  "provider": "Mistral AI",
+  "model": "Ministral 3 8B",
+  "target_kind": "provider-page",
+  "sha256": "58942fd65448067b41ba3034b030f3c219de615eced8efcc2ea90a3fcc65e4ad",
+  "size_bytes": 52497,
+  "stored_as": "raw.html",
+  "text_sha256": "0018771eac02a51e4e2a4f9f9eb21adb65a083fb6ce95885ac2c42b54f902cea",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://legal.mistral.ai/ai-governance/models/ministral-3-8b",
+    "final_url": "https://legal.mistral.ai/ai-governance/models/ministral-3-8b/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": "W/\"f78d8114bc46e97e6b1273de85763810-ssl\"",
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-11-28T19:28:19Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:28:19Z",
+    "at": "2026-11-28T19:28:19Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:28:25Z"
+  }
+}

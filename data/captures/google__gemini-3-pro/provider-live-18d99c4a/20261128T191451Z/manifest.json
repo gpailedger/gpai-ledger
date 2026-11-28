@@ -1,0 +1,46 @@
+{
+  "source_id": "google/gemini-3-pro",
+  "provider": "Google",
+  "model": "Gemini 3 Pro",
+  "target_kind": "provider-live",
+  "sha256": "1513fea5261d75056fa3d0bcce5df65d9fd484e5d87454cb1213a4b885b89b73",
+  "size_bytes": 95225,
+  "stored_as": "raw.pdf",
+  "text_sha256": "87b80769a90f9c0c87cbcf0b95fb3483d9b9028ce49d28b2eee3c95bc038a498",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_Gemini_3_2026-7-2_2026-7-2_en_v1.pdf",
+    "final_url": "https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_Gemini_3_2026-7-2_2026-7-2_en_v1.pdf",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "\"2fa3d463065723ffa66515262f95116d\"",
+    "last_modified": "Tue, 13 Oct 2026 20:20:14 GMT",
+    "content_length": "95225",
+    "fetched_at": "2026-11-28T19:14:50Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261128191539/https://storage.googleapis.com/transparencyreport/report-downloads/pdf-report-ii_Gemini_3_2026-7-2_2026-7-2_en_v1.pdf",
+    "snapshot_ts": "20261128191539",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-55dd8bb00aa9461940799af78c35611b92d5eb95",
+    "via": "spn2",
+    "requested_at": "2026-11-28T19:14:51Z",
+    "at": "2026-11-28T19:15:43Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:15:47Z"
+  }
+}

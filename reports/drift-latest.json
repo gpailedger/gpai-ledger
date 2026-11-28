@@ -67,8 +67,10 @@
   {
     "id": "aleph-alpha/kolibri",
     "model": "Kolibri-1",
-    "verdict": "incomplete",
-    "note": "live=0 archive=n"
+    "verdict": "identical-bytes",
+    "self_history": {
+      "verdict": "single-version"
+    }
   },
   {
     "id": "amazon/nova-2-lite",
@@ -85,8 +87,8 @@
   {
     "id": "anthropic/claude-haiku-5-5",
     "model": "Claude Haiku 5.5",
-    "verdict": "incomplete",
-    "note": "live=0 archive=n"
+    "verdict": "bundle-covered",
+    "note": "document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes"
   },
   {
     "id": "anthropic/claude-mythos-5-fable-5",
@@ -115,8 +117,8 @@
   {
     "id": "anthropic/claude-opus-5-5",
     "model": "Claude Opus 5.5",
-    "verdict": "incomplete",
-    "note": "live=0 archive=n"
+    "verdict": "bundle-covered",
+    "note": "document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes"
   },
   {
     "id": "anthropic/claude-opus-5",
@@ -629,8 +631,10 @@
   {
     "id": "google/gemini-3-pro",
     "model": "Gemini 3 Pro",
-    "verdict": "incomplete",
-    "note": "live=0 archive=y"
+    "verdict": "identical-bytes",
+    "self_history": {
+      "verdict": "single-version"
+    }
   },
   {
     "id": "google/gemma-4",
@@ -954,14 +958,18 @@
   {
     "id": "microsoft/mai-code-1-1-flash",
     "model": "MAI-Code-1.1-Flash",
-    "verdict": "incomplete",
-    "note": "live=0 archive=y"
+    "verdict": "identical-bytes",
+    "self_history": {
+      "verdict": "single-version"
+    }
   },
   {
     "id": "microsoft/mai-cyber-1-flash",
     "model": "MAI-Cyber-1-Flash",
-    "verdict": "incomplete",
-    "note": "live=1 archive=n"
+    "verdict": "identical-bytes",
+    "self_history": {
+      "verdict": "single-version"
+    }
   },
   {
     "id": "microsoft/mai-ds-r1",
@@ -1418,8 +1426,10 @@
   {
     "id": "openai/gpt-images-2-5",
     "model": "ChatGPT Images 2.5 Flare",
-    "verdict": "incomplete",
-    "note": "live=0 archive=n"
+    "verdict": "identical-bytes",
+    "self_history": {
+      "verdict": "single-version"
+    }
   },
   {
     "id": "openai/gpt-5-4-nano",

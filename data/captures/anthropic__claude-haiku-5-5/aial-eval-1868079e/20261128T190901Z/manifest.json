@@ -1,0 +1,33 @@
+{
+  "source_id": "anthropic/claude-haiku-5-5",
+  "provider": "Anthropic",
+  "model": "Claude Haiku 5.5",
+  "target_kind": "aial-eval",
+  "sha256": "4127e6b6339f1735756546274abdbe0c1aa7c3b77858cbe48c779f37c74a8f0e",
+  "size_bytes": 4087,
+  "stored_as": "raw.yaml",
+  "text_sha256": "3ce1d6fcd5ae612d3fbd58b15226f0ff30e1c42cfc34b64a7a560a24911800f5",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/anthropic-claude-haiku-5-5.yaml",
+    "final_url": "https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/main/evals/anthropic-claude-haiku-5-5.yaml",
+    "status_code": 200,
+    "content_type": "text/plain",
+    "etag": "W/\"e9623c6a238520cb7226816787cfc5b71cfdbeaf94ac0d44be486d30f87c2a74\"",
+    "last_modified": null,
+    "content_length": "848",
+    "fetched_at": "2026-11-28T19:09:01Z"
+  },
+  "prior_sha256": null,
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-11-28T19:09:07Z"
+  }
+}
