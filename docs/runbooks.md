@@ -98,8 +98,25 @@ page), or any party disputes a capture:
   the rule version it was computed under; if the rule changes, the record is
   recomputed and the earlier verdict kept under `prior_verdicts`. The site
   takes every "content changed" row note and every `/changes/` (Atom) entry
-  from this ledger, falling back to the stored text hashes (or, for documents
-  without text, the byte hashes) only for a pair that has no record yet.
+  for a content change from this ledger, falling back to the stored text
+  hashes (or, for documents without text, the byte hashes) only for a pair
+  that has no record yet. A bundle's entry names its members instead of a word
+  count (the manifests' `inner_file` / `inner_sha256` records: added, removed,
+  changed, renamed).
+- **The other two kinds of `/changes/` entry** (since 29 Nov 2026) are not
+  pairs and are derived by `site/build.py` at build time, nothing stored:
+  *New summary* — a published model's earliest capture of any copy of its
+  summary (provider copy or AIAL's archived copy), wherever that capture is
+  filed (AIAL's tracker often holds the bytes weeks before the model is
+  registered), skipped on the archive's first day and when the bytes were
+  first carried by a bundle or by another published model, which announced
+  them already; *No longer resolves* / *Was unavailable* — an absence episode
+  on a provider's own copy confirmed by the witness or the operator (never by
+  the runner's own consecutive 404s), voided by any sighting of the document
+  alive, ended by the next successful fetch or by a relocation that replaced
+  the address. Atom ids: a content change keeps its capture permalink; a first
+  capture is `<model page>#first-capture`; an absence is
+  `<model page>#absence-<target>-<confirmation time>`.
 - **`reports/drift-latest.md` / `.json`** — the live-vs-archive view per
   published source, overwritten each run: `identical-bytes`; `same-content`
   (extracted text identical under the same treatment); `near-identical`

@@ -89,6 +89,11 @@ THIRD_PARTY_METHOD_KINDS = ("aial-method",)
 # kinds that ARE the provider's own document: an absence on one of these is a
 # statement about the provider, and the page's tense has to follow it
 PROVIDER_DOC_KINDS = ("provider-live", "provider-page")
+# kinds whose document is a copy of the summary itself — the provider's, or a
+# third party's archived copy of the provider's file. The first of these the
+# archive holds for a model is when it first captured that model's summary; a
+# Code of Practice document, an official template or an evaluation is not one.
+SUMMARY_COPY_KINDS = PROVIDER_DOC_KINDS + ("aial-archive",)
 
 # Bumped BY HAND when a person actually re-reads the legal explainer against the
 # current text of the Regulation. Deriving it from the build date asserted a
@@ -192,6 +197,11 @@ caption{position:absolute;left:-999px}
 .tag-missing{color:var(--bad-t);background:var(--bad-b)}
 .tag-regulatory{color:var(--reg-t);background:var(--reg-b)}
 .tag-watch{color:var(--watch-t);background:var(--watch-b)}
+.tag-changed{color:var(--reg-t);background:var(--reg-b)}
+.tag-new{color:var(--ok-t);background:var(--ok-b)}
+.tag-gone{color:var(--bad-t);background:var(--bad-b)}
+.tag-back{color:var(--watch-t);background:var(--watch-b)}
+ul.events li{margin:.5rem 0}
 footer.site{border-top:1px solid var(--border);margin-top:2rem;font-family:var(--sans);
  font-size:.875rem;color:var(--muted)}
 footer.site .inner{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 2.5rem;
@@ -418,6 +428,9 @@ def last_checked_map():
     # module-level and rebuilt per build: a stale note would disclose a skip that
     # belonged to a previous run
     UNCHECKED_NOTES.clear()
+    _EPISODE_OPEN.clear()
+    _LAST_SEEN.clear()
+    ABSENCE_EPISODES.clear()
     per_target = {}          # (source, target) -> newest non-skipped ts
     skipped = {}             # (source, target) -> newest skip ts
     p = DATA / "events.jsonl"
@@ -456,6 +469,9 @@ def last_checked_map():
             if sha:
                 PRUNED_EVENTS[sha] = e
         _track_absence(e, src)
+        _track_episode(e, src)
+    # an episode still open at the end of the log is a document still not served
+    ABSENCE_EPISODES.extend(ep for ep in _EPISODE_OPEN.values() if ep.get("confirmed"))
     _narrow_to_every_target(out, per_target, skipped)
     return out
 
@@ -524,6 +540,66 @@ def _track_absence(e, src) -> None:
         for v in e.get("confirmed_by") or []:
             if isinstance(v, str) and v not in rec["by"]:
                 rec["by"].append(v)
+
+
+# Every confirmed absence of a provider's own copy, ongoing or over, for the
+# changes feed. GONE_TARGETS holds only the current state (a model page states
+# what is true today); the feed is a history, so an absence that ended — Bielik's
+# server answered 404 for half a day on 22-23 Aug 2026 — stays listed with the
+# date the document came back. Filled by last_checked_map().
+ABSENCE_EPISODES = []
+# (source, target) -> the absence being observed on that address
+_EPISODE_OPEN = {}
+# (source, target) -> ts the document was last seen live: fetched by the runner,
+# attested from a second network, or seen by the witness
+_LAST_SEEN = {}
+# The vantages that confirm an absence independently of the daily runner. Until
+# 23 Aug 2026 two consecutive days of the runner's own 404s also "confirmed" one
+# (`consecutive-days`); that route was retired the same day after it published a
+# false absence of MAI-Image-2, and it confirms nothing here.
+INDEPENDENT_VANTAGES = ("witness", "operator")
+SERVED_OUTCOMES = ("new", "unchanged", "unchanged-content", "recheck-recovered")
+
+
+def _track_episode(e, src) -> None:
+    """Maintain ABSENCE_EPISODES over the event stream. An episode opens at the
+    first absence observation after the document was last seen, counts as
+    confirmed from the first independent confirmation, and ends when the runner
+    fetches the document again. A sighting of it alive by another vantage voids
+    the episode instead, as absence_streaks() voids the confirmation: the claim
+    that it was gone was contradicted, and the feed never repeats it."""
+    key = (src, e.get("target"))
+    ts = e.get("ts")
+    if not all(key) or not isinstance(ts, str) or not ts:
+        return
+    outcome, absence = e.get("outcome"), e.get("absence")
+    if outcome in SERVED_OUTCOMES:
+        ep = _EPISODE_OPEN.pop(key, None)
+        if ep and ep.get("confirmed"):
+            ep["ended"], ep["ended_with"] = ts, outcome
+            ABSENCE_EPISODES.append(ep)
+        _LAST_SEEN[key] = ts
+        return
+    if outcome == "live-attested" or absence == "contradicted":
+        _EPISODE_OPEN.pop(key, None)
+        _LAST_SEEN[key] = ts
+        return
+    if (outcome != "error" or not absence
+            or (e.get("kind") or "") not in PROVIDER_DOC_KINDS):
+        return
+    ep = _EPISODE_OPEN.get(key)
+    if ep is None:
+        ep = _EPISODE_OPEN[key] = {"source": src, "target": key[1],
+                                   "kind": e.get("kind"), "url": e.get("url"),
+                                   "since": ts, "last_seen": _LAST_SEEN.get(key),
+                                   "by": []}
+    if absence == "confirmed":
+        by = [v for v in (e.get("confirmed_by") or []) if v in INDEPENDENT_VANTAGES]
+        if by:
+            ep.setdefault("confirmed", ts)
+        for v in by:
+            if v not in ep["by"]:
+                ep["by"].append(v)
 
 
 # what a confirmed absence means depends on WHOSE copy stopped answering: the
@@ -1832,50 +1908,341 @@ def render_status_page(status_rows) -> str:
               "available with its proof.</p>")
 
 
-def render_changes_page(changes) -> str:
-    if changes:
-        def _entry(c):
-            before = (f"<a href='{esc(c['prior_link'])}'>capture of "
-                      f"{esc(c['prior_date'])}</a>" if c.get("prior_link")
-                      else "the previous capture")
-            delta = (f" ({int(c['word_delta'])} word(s) differ in the extracted text)"
-                     if c.get("word_delta") is not None else "")
-            # the same claim the Atom feed makes for this entry: a summary
-            # published as a web page is "the page carrying it", and an entry
-            # without a like-for-like comparison says what it rests on
-            if c.get("inpage"):
-                what = "the page carrying this summary changed"
-            elif c.get("kind") == "cop-doc":
-                what = ("its Code of Practice document changed (related to, but not, "
-                        "the training-data summary)")
-            elif c.get("unverified"):
-                what = ("the stored text hashes differ (the like-for-like comparison "
-                        "that would confirm a content change is not available)")
-            else:
-                what = "content changed"
-            return (f"<li><strong><time datetime='{esc(c['iso'])}'>{esc(c['date'])}</time></strong> — "
-                    f"{esc(c['model'])} ({esc(c['provider'])}): {esc(what)}{delta} "
-                    f"between {before} and the "
-                    f"<a href='{esc(c['link'])}'>capture of {esc(c['date'])}</a>. "
-                    f"<span class='muted'>Dates are capture dates; the provider's "
-                    f"edit occurred at or before the later capture.</span></li>")
-        body_list = "<ul>" + "".join(_entry(c) for c in changes) + "</ul>"
+# Each kind of event the changes feed lists: its label on the page, and the tag
+# style that label wears. Until 29 Nov 2026 the feed listed only the first kind,
+# so four summaries that stopped resolving in November 2026, and every summary
+# newly captured, reached its readers nowhere but the model and status pages.
+CHANGE_TAGS = {
+    "changed": ("Changed", "changed"),        # same address, new content
+    "new": ("New summary", "new"),            # captured by this archive for the first time
+    "gone": ("No longer resolves", "gone"),   # a provider's copy, confirmed gone
+    "back": ("Was unavailable", "back"),      # ... and later served again
+}
+
+
+def _day_of(ts) -> str:
+    """'2026-11-28T17:42:57Z' or '20261128T174257Z' -> '2026-11-28'; '' if neither."""
+    m = re.match(r"(\d{4})-?(\d{2})-?(\d{2})T", str(ts or ""))
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+
+
+def _human_day(day: str) -> str:
+    return human_date(day.replace("-", "") + "T") if day else ""
+
+
+def _event_slug(ts: str) -> str:
+    """An event's ISO time in the capture-slug form the feed sorts by."""
+    return str(ts).replace("-", "").replace(":", "")
+
+
+def bundle_member_diff(prior_inner, inner) -> dict:
+    """Member by member, what differs between two captures of a bundle: files
+    added, removed, changed (same name, new bytes) and renamed (same bytes, new
+    name). Both arguments are a manifest's inner_file / inner_sha256 records."""
+    before = {n["inner_file"]: n.get("inner_sha256") for n in prior_inner}
+    after = {n["inner_file"]: n.get("inner_sha256") for n in inner}
+    name_of = {sha: name for name, sha in before.items() if sha}
+    diff = {"added": [], "removed": [], "changed": [], "renamed": []}
+    renamed_from = set()
+    for name in sorted(after):
+        sha = after[name]
+        if name in before:
+            if before[name] != sha:
+                diff["changed"].append(name)
+        elif sha and name_of.get(sha) and name_of[sha] not in after:
+            diff["renamed"].append((name_of[sha], name))
+            renamed_from.add(name_of[sha])
+        else:
+            diff["added"].append(name)
+    diff["removed"] = [n for n in sorted(before)
+                       if n not in after and n not in renamed_from]
+    return diff
+
+
+def _quoted_names(names) -> str:
+    q = [f"“{n}”" for n in names]
+    return q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1]
+
+
+def bundle_change_text(diff) -> tuple:
+    """(what, tail) for a bundle's entry. A bundle's word count says nothing a
+    reader can use: Anthropic's grew by a whole summary five times, and the feed
+    called each one a content change of 1,000+ words. Name the files instead."""
+    parts = []
+    for key, one, many in (
+            ("added", "was added to the bundle", "were added to the bundle"),
+            ("changed", "changed (new bytes under the same file name)",
+             "changed (new bytes under the same file names)"),
+            ("removed", "was removed from the bundle", "were removed from the bundle")):
+        if diff[key]:
+            parts.append(f"{_quoted_names(diff[key])} "
+                         f"{one if len(diff[key]) == 1 else many}")
+    for old, new in diff["renamed"]:
+        parts.append(f"“{old}” was renamed “{new}” (identical bytes)")
+    tail = ("; the files already in it are unchanged, byte for byte"
+            if not (diff["changed"] or diff["removed"] or diff["renamed"]) else "")
+    return "; ".join(parts), tail
+
+
+def new_summary_entry(source, first, own=None, holder=None) -> dict:
+    """The feed entry for a model whose summary this archive captured for the
+    first time. first / own: {"ts": capture slug, "sid": source id, "kind": target
+    kind, "link": version permalink} for the earliest capture of the summary's
+    bytes and for the model's own earliest capture; holder: the registry source
+    the earliest capture is filed under, when that is not the model. The date is
+    the capture's: when the provider published is not observable here, and a
+    summary can be found long after — AIAL dates Kolibri-1's 3 Oct 2026, and this
+    archive first held a copy on 20 Oct."""
+    via = {"aial-archive": "from the AI Accountability Lab's archived copy of the "
+                           "provider's document",
+           "provider-page": "from the provider page carrying it"}.get(
+               first["kind"], "from the provider's own copy")
+    detail = ""
+    if holder:
+        detail = (f"That capture is filed under “{holder['model']}”"
+                  + (", which this archive watches" if holder.get("status") == "watch"
+                     else "")
+                  + (f"; the model has had a page of its own since "
+                     f"{human_date(own['ts'])}" if own else "")
+                  + ". ")
+    aial = source.get("aial") or {}
+    dated = str(aial.get("public_summary_date") or "")
+    # a date from a tracker that no longer lists the model is not presented as
+    # that tracker's current view (render_model_page drops it the same way)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dated) and not aial.get("left_registry"):
+        detail += (f"The AI Accountability Lab's tracker dates the summary "
+                   f"{_human_day(dated)}. ")
+    detail += ("A first capture dates this archive's copy, not the provider's "
+               "publication, which can be earlier.")
+    what = f"first captured by this archive, {via}"
+    return {"type": "new", "ts": first["ts"], "iso": iso_date(first["ts"]),
+            "date": human_date(first["ts"]), "model": source["model"],
+            "provider": source["provider"], "kind": first["kind"],
+            "what": what, "headline": f"new summary, {what}",
+            "detail": detail, "link": first["link"],
+            # one per model, whichever capture turns out to be the earliest
+            "atom_id": f"{PREFIX}ledger/{source['id']}/#first-capture"}
+
+
+def absence_entry(source, ep, model_path: str):
+    """The feed entry for a confirmed absence of a provider's own copy — when it
+    was last seen, when it stopped answering, who confirmed it and, once it is
+    served again, when. None for a record that cannot be dated."""
+    conf = _day_of(ep.get("confirmed"))
+    if not conf:
+        return None
+    copy = ("the provider page carrying its summary" if ep.get("kind") == "provider-page"
+            else "the provider's copy of its summary")
+    since, last = _day_of(ep.get("since")), _day_of(ep.get("last_seen"))
+    ended = ep.get("ended")
+    if last and since and last == since:
+        window = f"It stopped resolving on {_human_day(since)}."
+    elif last and since:
+        window = (f"It was last seen live on {_human_day(last)} and "
+                  + (f"was not served from {_human_day(since)}." if ended else
+                     f"has not been served since {_human_day(since)}."))
     else:
-        body_list = ("<p class='muted'>No content changes detected yet since the "
-                     "archive began (11 August 2026). New entries appear here the "
-                     "day a change is captured.</p>")
+        window = (f"It was not served from {_human_day(since)}." if ended else
+                  f"It has not been served since {_human_day(since)}.") if since else ""
+    confirmed = (f"Confirmed on {_human_day(conf)}, "
+                 f"{gone_corroboration(ep.get('by'))}.")
+    if ended:
+        came_back = {
+            "new": "with a new version, archived here",
+            "moved": "at a new address, byte-identical to the version archived here",
+        }.get(ep.get("ended_with"), "serving the version already archived here")
+        what = f"{copy} stopped resolving, and later resolved again"
+        detail = (f"{window} {confirmed} It resolved again on "
+                  f"{_human_day(_day_of(ended))}, {came_back}.")
+    else:
+        what = f"{copy} no longer resolves"
+        detail = (f"{window} {confirmed} Every version captured while it resolved "
+                  f"stays archived here with its proof.")
+    return {"type": "back" if ended else "gone",
+            "ts": _event_slug(ep["confirmed"]), "iso": ep["confirmed"],
+            "date": _human_day(conf), "model": source["model"],
+            "provider": source["provider"], "kind": ep.get("kind"),
+            "what": what, "detail": detail.strip(), "link": model_path,
+            # one entry per episode, kept apart from the model page's own URL
+            "atom_id": f"{model_path}#absence-{ep.get('target')}-{_event_slug(ep['confirmed'])}",
+            "atom_updated": ended or ep["confirmed"]}
+
+
+def first_capture_entries(sources, summary_firsts, summary_shas, bundle_firsts,
+                          first_by_sha, began: str) -> list:
+    """New-summary entries: one per published model, dated by the archive's
+    earliest capture of any copy of its summary — wherever that capture is filed —
+    unless that was on the archive's first day (began, YYYYMMDD).
+
+    The same bytes are often captured before the model has a page: AIAL's tracker,
+    which this archive watches, carried Kolibri-1's summary from 20 Oct 2026, and
+    the model was registered only on 28 Nov. Those bytes were captured on 20 Oct.
+    Two holders already announce what they hold, and are not announced twice:
+    Anthropic's trust-center bundle (its entries name each file added; AIAL's
+    copies of Claude Opus 5.5 and Haiku 5.5 are byte-identical to files it carried
+    from 23 Sep and 12 Oct), and another published model's page."""
+    by_id = {s["id"]: s for s in sources}
+    out = []
+    for source in sources:
+        sid = source["id"]
+        own = summary_firsts.get(sid)
+        if not own or source.get("status") != "published":
+            continue
+        shas = summary_shas.get(sid, ())
+        first = min([own] + [first_by_sha[s] for s in shas if s in first_by_sha],
+                    key=lambda c: c["ts"])
+        if any(bundle_firsts[s][0] <= first["ts"] for s in shas if s in bundle_firsts):
+            continue
+        holder = None
+        if first["sid"] != sid:
+            holder = by_id.get(first["sid"])
+            if holder is None:
+                first = own          # filed under an id no page renders: not linkable
+            elif holder.get("status") == "published":
+                continue             # that model's own entry announced these bytes
+        if began and first["ts"][:8] <= began:
+            continue
+        out.append(new_summary_entry(source, first, own,
+                                     holder if first is not own else None))
+    return out
+
+
+_REPLACES_NOTE = re.compile(r"replaces (https?://[^\s)]+)")
+
+
+def absence_entries(sources, episodes, relocations, state) -> list:
+    """Entries for the confirmed absences of a published model's own copy. An
+    address a fingerprint-confirmed relocation replaced (crawler/relocations.json)
+    did not lose its document: it moved, and the entry says when it was found
+    again — or, if the new address was already being captured before the old one
+    was confirmed gone, there is no entry, because the summary never stopped
+    being served."""
+    by_id = {s["id"]: s for s in sources}
+    moved = {}            # (source, replaced url) -> first capture slug at the new address
+    for sid, relos in (relocations or {}).items():
+        for r in relos if isinstance(relos, list) else []:
+            if not isinstance(r, dict) or not r.get("url") or not r.get("kind"):
+                continue
+            m = _REPLACES_NOTE.search(str(r.get("note") or ""))
+            old = r.get("replaces") or (m.group(1) if m else None)
+            versions = (state.get(f"{sid}::{cap.target_slug(r['kind'], r['url'])}")
+                        or {}).get("versions") or []
+            if old and versions:
+                moved[(sid, old)] = (str(versions[0]["dir"]).replace("\\", "/")
+                                     .rsplit("/", 1)[-1])
+    out = []
+    for ep in episodes:
+        source = by_id.get(ep.get("source"))
+        if not source or source.get("status") != "published" or not ep.get("confirmed"):
+            continue
+        found = moved.get((source["id"], ep.get("url")))
+        if found and not ep.get("ended"):
+            if found < _event_slug(ep["confirmed"]):
+                continue
+            ep = dict(ep, ended=iso_date(found), ended_with="moved")
+        entry = absence_entry(source, ep, f"{PREFIX}ledger/{source['id']}/")
+        if entry:
+            out.append(entry)
+    return out
+
+
+def _changes_item(c) -> str:
+    """One entry of the /changes/ list. The claim it makes is the claim the Atom
+    feed makes for the same event."""
+    kind = c.get("type") or "changed"
+    label, style = CHANGE_TAGS.get(kind, CHANGE_TAGS["changed"])
+    head = (f"<li><span class='tag tag-{style}'>{label}</span> "
+            f"<strong><time datetime='{esc(c['iso'])}'>{esc(c['date'])}</time></strong> — "
+            f"{esc(c['model'])} ({esc(c['provider'])}): ")
+    if kind == "new" and not c.get("bundle"):
+        return (head + f"{esc(c['what'])} (<a href='{esc(c['link'])}'>capture of "
+                f"{esc(c['date'])}</a>). "
+                f"<span class='muted'>{esc(c.get('detail'))}</span></li>")
+    if kind in ("gone", "back"):
+        return (head + f"{esc(c['what'])}. {esc(c.get('detail'))} "
+                f"<a href='{esc(c['link'])}'>Model page</a>.</li>")
+    before = (f"the <a href='{esc(c['prior_link'])}'>capture of "
+              f"{esc(c['prior_date'])}</a>" if c.get("prior_link")
+              else "the previous capture")
+    delta = (f" ({int(c['word_delta'])} word(s) differ in the extracted text)"
+             if c.get("word_delta") is not None and not c.get("bundle") else "")
+    # a summary published as a web page is "the page carrying it", a related
+    # document is named as such, and an entry without a like-for-like
+    # comparison says what it rests on
+    if c.get("bundle"):
+        what = c["what"]
+    elif c.get("inpage"):
+        what = "the page carrying this summary changed"
+    elif c.get("kind") == "cop-doc":
+        what = ("its Code of Practice document changed (related to, but not, "
+                "the training-data summary)")
+    elif c.get("kind") == "regulatory":
+        what = "the official document changed (it is not a training-data summary)"
+    elif c.get("unverified"):
+        what = ("the stored text hashes differ (the like-for-like comparison "
+                "that would confirm a content change is not available)")
+    elif c.get("kind") == "aial-archive":
+        what = ("the AI Accountability Lab's archived copy of the summary changed")
+    else:
+        what = "content changed"
+    return (head + f"{esc(what)}{delta} between {before} and the "
+            f"<a href='{esc(c['link'])}'>capture of {esc(c['date'])}</a>"
+            f"{esc(c.get('tail'))}. "
+            f"<span class='muted'>Dates are capture dates; the provider's "
+            f"edit occurred at or before the later capture.</span></li>")
+
+
+def atom_entry(c) -> str:
+    """One Atom entry. A content change keeps the title, id and date it has
+    always had, so a reader subscribed before 29 Nov 2026 is not shown it again;
+    an absence is identified by its episode, and dated by the last thing that
+    happened to it (confirmed, or served again)."""
+    headline = c.get("headline") or c["what"]
+    kind = c.get("type") or "changed"
+    if kind in ("gone", "back"):
+        summary = f"{c['model']} — {c['what']}. {c.get('detail') or ''}"
+    elif kind == "new" and not c.get("bundle"):
+        summary = f"{c['model']} — {headline} ({c['date']}). {c.get('detail') or ''}"
+    else:
+        summary = f"{c['model']} — {headline} ({c['date']})."
+    return (f"<entry><title>{esc(c['model'])} ({esc(c['provider'])}): "
+            f"{esc(headline)}</title>"
+            f"<link href='{esc(SITE_URL + c['link'])}'/>"
+            f"<id>{esc(SITE_URL + (c.get('atom_id') or c['link']))}</id>"
+            f"<updated>{esc(c.get('atom_updated') or c['iso'])}</updated>"
+            f"<summary>{esc(summary.strip())}</summary></entry>")
+
+
+def render_changes_page(changes, began: str = "") -> str:
+    """began: the archive's first capture day as a slug date (YYYYMMDD)."""
+    began_text = human_date(began + "T") if began else "11 Aug 2026"
+    if changes:
+        body_list = ("<ul class='events'>" + "".join(_changes_item(c) for c in changes)
+                     + "</ul>")
+    else:
+        body_list = (f"<p class='muted'>Nothing recorded yet since the archive began "
+                     f"({esc(began_text)}). New entries appear here the day an "
+                     f"event is observed.</p>")
     feed = ("Subscribe: <a href='atom.xml'>Atom feed</a>." if SITE_URL else "")
     return (f"<h1>What changed, and when</h1>"
-            f"<p>Every detected content change to a tracked summary — same "
-            f"location, new content — newest first, each linking the before and "
-            f"after captures so the difference can be verified byte-for-byte. "
-            f"A change to a related document this ledger archives, such as a "
-            f"provider's Code of Practice document, is listed too and named as "
-            f"such. "
-            f"Newly discovered summaries appear on the "
-            f"<a href='{PREFIX}status/'>status page</a>; differences between a "
-            f"provider's live copy and third-party archived copies are noted on "
-            f"the model pages. {feed}</p>"
+            f"<p>Three kinds of event, newest first. <strong>Changed</strong>: the "
+            f"content of a tracked summary changed at the same location; the entry "
+            f"links the captures before and after, so the difference can be "
+            f"verified byte for byte. A change to a related document this ledger "
+            f"archives, such as a provider's Code of Practice document, is listed "
+            f"too and named as such. <strong>New summary</strong>: this archive "
+            f"captured a model's summary for the first time. <strong>No longer "
+            f"resolves</strong>: the provider's copy stopped answering, listed once "
+            f"a check independent of this project's daily runner confirmed it; if it "
+            f"is served again, the entry stays, with the date it came back.</p>"
+            f"<p class='muted'>Dates are this archive's observations: an edit, a "
+            f"publication or a removal happened at or before the capture or check "
+            f"that shows it. The summaries captured on the archive's first day, "
+            f"{esc(began_text)}, are its starting point and are not listed as new; "
+            f"one found later is listed on the day it was first captured, which can "
+            f"be long after its provider published it. Differences between a "
+            f"provider's live copy and third-party "
+            f"archived copies are noted on the model pages. {feed}</p>"
             + body_list)
 
 
@@ -1939,10 +2306,22 @@ def render_dataset_page(n_versions: int, first_date: str) -> str:
             f"snapshot archives a redirect target rather than the tracked address</li>"
             f"</ul>"
             f"<h2>Scope of the changes feed</h2>"
-            f"<p>The <a href='{PREFIX}changes/'>changes feed</a> covers content "
-            f"changes to already-tracked summaries (same target, new content). "
-            f"Newly published summaries appear on the "
-            f"<a href='{PREFIX}status/'>status page</a> when discovered.</p>"
+            f"<p>The <a href='{PREFIX}changes/'>changes feed</a> lists three kinds "
+            f"of event. First, a new version of an already-tracked document (same "
+            f"target, new content), decided by re-extracting both captures with one "
+            f"tool and comparing their text; for a bundle of several documents, the "
+            f"entry names the files added, removed or changed. Second, a model's "
+            f"summary captured by this archive for the first time, dated by that "
+            f"capture: the provider's publication is not observable here and can be "
+            f"much earlier, so the entry gives the AI Accountability Lab's date for "
+            f"the summary where it has one. The summaries captured on the archive's "
+            f"first day are its starting point and are not listed. Third, a "
+            f"provider's copy that stopped resolving, listed once the Internet "
+            f"Archive or a check from a second network confirms it; if the document "
+            f"is served again, the entry stays and gives the date it came back. The "
+            f"entry also says when the copy was last seen live and when it was first "
+            f"found missing, because a confirmation can follow the disappearance by "
+            f"days.</p>"
             f"<h2>Cite this archive</h2>"
             f"<p>Cite version permalinks directly — they are stable. Suggested "
             f"form: <em>GPAI Ledger, “&lt;Model&gt; training-data summary, "
@@ -2003,6 +2382,19 @@ CORRECTION_LOG = [
      "and one Muse Ember re-upload recorded during the repair. A Code of Practice "
      "change is now labelled as such. Separately, from 13 Oct to 28 Nov the site did "
      "not update; collection continued throughout."),
+    ("29 Nov 2026", "The changes feed listed only new versions at an address already "
+     "tracked, so its readers were not told when a summary was captured for the "
+     "first time or stopped being served — and four stopped resolving in November: "
+     "Microsoft's MAI-Code-1-Flash, MAI-Cyber-1-Flash and MAI-Thinking-1, and "
+     "SpeakLeash's Bielik. The feed now lists all three kinds of event, back to the "
+     "archive's start. Its five entries for Anthropic's trust-center bundle said the "
+     "bundle's content had changed; each time a new summary had been added to it and "
+     "no file already in it had changed, and the entries now name the file added. The "
+     "previous note's 'collection continued throughout' needs a qualification: the "
+     "list of tracked models did not change from mid-September to 28 Nov, so "
+     "Kolibri-1 and ChatGPT Images 2.5 Flare, whose summaries this archive held from "
+     "20 Oct and 30 Sep through AIAL's tracker, had no page of their own until "
+     "28 Nov."),
 ]
 
 
@@ -2077,6 +2469,12 @@ def main(generated: str = None) -> int:
     export_rows, change_entries, sitemap = [], [], []
     n_versions_total = 0
     first_capture_overall = "99999999"
+    # for the feed's "new summary" entries, resolved once every source is read:
+    # source id -> its earliest capture of a copy of its summary, and the bytes
+    # of every such copy; each bundle member's earliest appearance in a bundle
+    # (inner sha256 -> (capture slug, source id)); and every stored file's
+    # earliest capture, under whichever source it is filed (sha256 -> capture)
+    summary_firsts, summary_shas, bundle_firsts, first_by_sha = {}, {}, {}, {}
 
     for source in registry["sources"]:
         sid = source["id"]
@@ -2097,6 +2495,7 @@ def main(generated: str = None) -> int:
             prior_text_sha = None
             prior_slug = None
             prior_dir = None
+            prior_inner = None      # the previous capture's bundle members, if a bundle
             for ver in tstate.get("versions", []):
                 cap_dir = DATA / ver["dir"]
                 manifest_path = cap_dir / "manifest.json"
@@ -2188,6 +2587,20 @@ def main(generated: str = None) -> int:
                 rows_data.append(row)
                 n_versions_total += 1
                 first_capture_overall = min(first_capture_overall, cap_slug[:8])
+                here = {"ts": cap_slug, "sid": sid, "kind": row["kind"],
+                        "link": f"{PREFIX}ledger/{sid}/v/{cap_slug}/"}
+                if m["sha256"] not in first_by_sha or cap_slug < first_by_sha[m["sha256"]]["ts"]:
+                    first_by_sha[m["sha256"]] = here
+                if is_document(row, inpage_urls) and row["kind"] in SUMMARY_COPY_KINDS:
+                    first = summary_firsts.get(sid)
+                    if first is None or cap_slug < first["ts"]:
+                        summary_firsts[sid] = here
+                    summary_shas.setdefault(sid, set()).add(m["sha256"])
+                inner = zip_inner_files(m)
+                for n in inner:
+                    s = n.get("inner_sha256")
+                    if s and (s not in bundle_firsts or cap_slug < bundle_firsts[s][0]):
+                        bundle_firsts[s] = (cap_slug, sid)
                 export_rows.append({
                     "source_id": sid,
                     # the capture's own description wins over the source it is
@@ -2235,8 +2648,43 @@ def main(generated: str = None) -> int:
                                and row["text_sha"] is not None
                                and row["prior_text_sha"] != row["text_sha"])
                     unverified = changed
-                if changed and is_document(row, inpage_urls):
+                # a bundle of several documents is described by its members:
+                # which files were added, removed or changed since the capture
+                # before. Measured against the immediate predecessor, so that is
+                # the capture the entry links as "before".
+                bundle = None
+                if changed and inner and prior_inner:
+                    diff = bundle_member_diff(prior_inner, inner)
+                    if any(diff.values()):
+                        bundle = diff
+                if changed and is_document(row, inpage_urls) and bundle:
+                    what, tail = bundle_change_text(bundle)
+                    # a new summary, unless the bytes were archived before, or
+                    # something other than a summary was all that was added
+                    added_shas = {n.get("inner_sha256") for n in inner
+                                  if n["inner_file"] in bundle["added"]}
+                    is_new = (bundle["added"]
+                              and not (bundle["changed"] or bundle["removed"]
+                                       or bundle["renamed"])
+                              and all(zip_file_label(n) == "Art. 53 summary"
+                                      for n in bundle["added"])
+                              and not any(s in SHA_FIRST and SHA_FIRST[s][0] < cap_slug
+                                          for s in added_shas))
                     change_entries.append({
+                        "type": "new" if is_new else "changed", "bundle": True,
+                        "iso": iso_date(cap_slug), "ts": cap_slug,
+                        "date": human_date(cap_slug),
+                        "model": source["model"], "provider": source["provider"],
+                        "what": what, "tail": tail,
+                        "headline": (f"new summary: {what}" if is_new else what) + tail,
+                        "kind": row["kind"], "word_delta": None,
+                        "link": f"{PREFIX}ledger/{sid}/v/{cap_slug}/",
+                        "prior_link": f"{PREFIX}ledger/{sid}/v/{prior_slug}/",
+                        "prior_date": human_date(prior_slug),
+                    })
+                elif changed and is_document(row, inpage_urls):
+                    change_entries.append({
+                        "type": "changed",
                         "iso": iso_date(cap_slug), "ts": cap_slug,
                         "date": human_date(cap_slug),
                         "model": source["model"], "provider": source["provider"],
@@ -2257,6 +2705,14 @@ def main(generated: str = None) -> int:
                                   "the training-data summary) changed vs the "
                                   "previous capture"
                                   if row["kind"] == "cop-doc" else
+                                  # the Commission's template is the form a
+                                  # summary is written on, not a summary
+                                  "the official document (not a training-data "
+                                  "summary) changed vs the previous capture"
+                                  if row["kind"] == "regulatory" else
+                                  "the AI Accountability Lab's archived copy of the "
+                                  "summary changed vs the previous capture"
+                                  if row["kind"] == "aial-archive" else
                                   "summary content changed vs the previous capture")
                                  + (" made with the same capture method"
                                     if pair and pair.get("compared_with") else "")
@@ -2292,6 +2748,7 @@ def main(generated: str = None) -> int:
                 prior_text_sha = m.get("text_sha256")
                 prior_slug = cap_slug
                 prior_dir = ver["dir"]
+                prior_inner = inner
 
         # pass 2: write version pages (needs sha_first for canonical-of-duplicate)
         sha_first_page = {}
@@ -2419,8 +2876,11 @@ def main(generated: str = None) -> int:
         if source["status"] in ("published", "missing"):
             model_rows.append(((source["provider"].lower(), source["model"].lower()), row))
             n_docs = distinct_documents(rows_data, inpage_urls)
+            # the column is "Last content change": a first capture or an absence
+            # is not one
             content_changes = [c for c in change_entries
-                               if c["model"] == source["model"]
+                               if c.get("type", "changed") == "changed"
+                               and c["model"] == source["model"]
                                and c["provider"] == source["provider"]]
             last = max(content_changes, key=lambda c: c["ts"], default=None)
             last_change = last["date"] if last else "—"
@@ -2501,26 +2961,37 @@ def main(generated: str = None) -> int:
           canonical_path=f"{PREFIX}status/")
     sitemap.append((f"{PREFIX}status/", None))
 
+    # the two kinds of event no single capture pair shows: a model's first
+    # capture (resolved now that every source and bundle has been read) and a
+    # provider copy that stopped resolving
+    began = first_capture_overall if first_capture_overall != "99999999" else ""
+    change_entries.extend(first_capture_entries(
+        registry["sources"], summary_firsts, summary_shas, bundle_firsts,
+        first_by_sha, began))
+    reloc_p = ROOT / "crawler" / "relocations.json"
+    try:
+        relocations = (json.loads(reloc_p.read_text(encoding="utf-8"))
+                       if reloc_p.exists() else {})
+    except ValueError:
+        relocations = {}
+    change_entries.extend(absence_entries(registry["sources"], ABSENCE_EPISODES,
+                                          relocations if isinstance(relocations, dict)
+                                          else {}, state))
     change_entries.sort(key=lambda c: c["ts"], reverse=True)
+    # every entry, not the latest hundred: the page is the record, and a model's
+    # first capture must not push an earlier edit off it
     write(DIST / "changes" / "index.html",
           "Latest changes to AI training-data summaries | GPAI Ledger",
-          render_changes_page(change_entries[:100]),
-          desc="Every detected content change to a tracked Article 53(1)(d) "
-               "training-data summary, dated and linked to before/after archived "
-               "versions.",
+          render_changes_page(change_entries, began),
+          desc="Changes to tracked Article 53(1)(d) training-data summaries — new "
+               "versions, summaries captured for the first time, and provider "
+               "copies that no longer resolve — dated and linked to the archived "
+               "evidence.",
           canonical_path=f"{PREFIX}changes/")
     sitemap.append((f"{PREFIX}changes/", None))
     if SITE_URL:
         (DIST / "changes").mkdir(exist_ok=True)
-        feed_entries = "".join(
-            f"<entry><title>{esc(c['model'])} ({esc(c['provider'])}): "
-            f"{esc(c['what'])}</title>"
-            f"<link href='{esc(SITE_URL + c['link'])}'/>"
-            f"<id>{esc(SITE_URL + c['link'])}</id>"
-            f"<updated>{esc(c['iso'])}</updated>"
-            f"<summary>{esc(c['model'])} — {esc(c['what'])} "
-            f"({esc(c['date'])}).</summary></entry>"
-            for c in change_entries[:50])
+        feed_entries = "".join(atom_entry(c) for c in change_entries[:50])
         now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         (DIST / "changes" / "atom.xml").write_text(
             f"<?xml version='1.0' encoding='utf-8'?>\n"
