@@ -1990,6 +1990,19 @@ CORRECTION_LOG = [
      "tracked in their own right. A relocation must now name its model and may not "
      "take a document another model tracks, and a page several models link no "
      "longer identifies any one of them."),
+    ("28 Nov 2026", "The change feed listed changes that were not edits to a "
+     "summary: SmolLM3's Hugging Face Space page carries other models' download and "
+     "like counters, which changed almost daily; Bria's entries were its site menu; "
+     "and on 16 Sep the Commission's template addresses briefly served an outage "
+     "page, which was recorded as two template changes. Change detection now reads a "
+     "Space as its app and an in-page summary without the site's header, navigation "
+     "and footer, a page served in place of a document is never stored as a "
+     "version, and the status table counts a document version only where that "
+     "comparison sees new text. The 73 captures involved were pruned, each logged "
+     "with its hash and reason: 61 SmolLM3, 7 Bria, 4 at the template's addresses, "
+     "and one Muse Ember re-upload recorded during the repair. A Code of Practice "
+     "change is now labelled as such. Separately, from 13 Oct to 28 Nov the site did "
+     "not update; collection continued throughout."),
 ]
 
 
