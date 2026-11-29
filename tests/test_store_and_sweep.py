@@ -939,8 +939,27 @@ def test_a_witness_confirmation_joins_the_operators_in_confirmed_by(tmp_path, mo
                              "absence": "confirmed", "confirmed_by": ["operator"]}) + "\n")
     monkeypatch.setattr(cap, "fetch", _seq([_err(), _err()]))
     monkeypatch.setattr(cap, "wayback_witness", _w("absent", 404))
+    # a standing confirmation is re-witnessed on its weekly day only; pinned, or
+    # the outcome depends on the weekday the suite runs (it failed on Sundays)
+    monkeypatch.setattr(rc_mod, "witness_due", lambda url, now=None: True)
     assert _run_wb(monkeypatch, reg, data_root) == 0
     assert _events(data_root)[-1]["confirmed_by"] == ["operator", "witness"]
+
+
+def test_on_other_days_a_standing_confirmation_keeps_its_vantages_without_a_witness(
+        tmp_path, monkeypatch):
+    reg, data_root = _day1(tmp_path, monkeypatch)
+    with open(Path(data_root) / "events.jsonl", "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps({"ts": f"{_days_ago(1)}T09:00:00Z", "source": "prov/model",
+                             "target": TARGET, "kind": "provider-live", "outcome": "error",
+                             "error": "HTTP 404", "vantage": "operator",
+                             "absence": "confirmed", "confirmed_by": ["operator"]}) + "\n")
+    monkeypatch.setattr(cap, "fetch", _seq([_err(), _err()]))
+    monkeypatch.setattr(cap, "wayback_witness", lambda url: pytest.fail("witness spent"))
+    monkeypatch.setattr(rc_mod, "witness_due", lambda url, now=None: False)
+    assert _run_wb(monkeypatch, reg, data_root) == 0
+    e = _events(data_root)[-1]
+    assert (e["confirmed_by"], e["witness_skipped"]) == (["operator"], "already-confirmed")
 
 
 def test_absence_streaks_track_the_dates_an_absence_was_confirmed(tmp_path):
