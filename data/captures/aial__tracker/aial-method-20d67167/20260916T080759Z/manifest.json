@@ -32,10 +32,25 @@
     "at": "2026-09-16T08:08:04Z"
   },
   "wayback": {
-    "ok": false,
-    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261129133039/https://aial.ie/research/gpai-training-transparency/detailed-overview",
+    "snapshot_ts": "20261129133039",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-fb80f6ebd8736cceb9eb3432b4c266bdc6d76a2e",
     "via": "spn2",
-    "requested_at": "2026-11-29T11:12:07Z",
-    "at": "2026-11-29T11:12:23Z"
-  }
+    "requested_at": "2026-11-29T13:31:26Z",
+    "at": "2026-11-29T13:31:31Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+      "via": "spn2",
+      "requested_at": "2026-11-29T11:12:07Z",
+      "at": "2026-11-29T11:12:23Z"
+    }
+  ]
 }
