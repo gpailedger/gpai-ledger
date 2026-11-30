@@ -37826,6 +37826,19 @@
       }
     ]
   },
+  "google/transparency-bucket::watch-page-81cd3682::captures/google__transparency-bucket/watch-page-81cd3682/20261127T160621Z>captures/google__transparency-bucket/watch-page-81cd3682/20261130T175048Z": {
+    "verdict": "no-text",
+    "same_tool": false,
+    "rule": "identity-v5",
+    "compared_via": "stored extracts (no extracted text for the previous and newest capture)",
+    "source": "google/transparency-bucket",
+    "target": "watch-page-81cd3682",
+    "from_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261127T160621Z",
+    "to_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261130T175048Z",
+    "from_sha256": "7fa8020192c311c83fa87919c2634960103b71a5527aff400a4dedd1b71c5112",
+    "to_sha256": "a1a4ac165ea1348f5d280ced6ddfc55a4a9ca4f8e2220c254e0e36aade3e53c4",
+    "computed_at": "2026-11-30T17:56:00Z"
+  },
   "google/veo-3-1::aial-eval-3021560e::captures/google__veo-3-1/aial-eval-3021560e/20260829T143404Z>captures/google__veo-3-1/aial-eval-3021560e/20261117T152829Z": {
     "verdict": "changed",
     "similarity": 0.9968,
@@ -73996,5 +74009,48 @@
         "computed_at": "2026-11-27T16:11:57Z"
       }
     ]
+  },
+  "xai/model-catalog::watch-page-905d5d7a::captures/xai__model-catalog/watch-page-905d5d7a/20261127T160548Z>captures/xai__model-catalog/watch-page-905d5d7a/20261130T174833Z": {
+    "verdict": "changed",
+    "similarity": 0.9897,
+    "word_delta": 25,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Grok Models Pricing SpaceXSI",
+        "new": "Grok models pricing SpaceXSI"
+      },
+      {
+        "op": "insert",
+        "old": "Grok Build Grok Bot",
+        "new": "Build Agents Window Terminal UI Cloud Agents Code review Origin SDK and API Admin Ent Models pricing Learn Help Grok"
+      },
+      {
+        "op": "replace",
+        "old": "Additional Information Regarding Models No",
+        "new": "Additional information regarding models No"
+      },
+      {
+        "op": "replace",
+        "old": "Model Aliases Some",
+        "new": "Model aliases Some"
+      },
+      {
+        "op": "replace",
+        "old": "November 25, 2026",
+        "new": "November 26, 2026"
+      }
+    ],
+    "source": "xai/model-catalog",
+    "target": "watch-page-905d5d7a",
+    "from_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261127T160548Z",
+    "to_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261130T174833Z",
+    "from_sha256": "7a501722efdc245511ffccea187421a15df5e9795bc9de96f67539342ebe05f3",
+    "to_sha256": "beaff55d7e62d1957fe7e3bfd8f4d2f29f71f740611c98fdd23357ee0684cc0d",
+    "computed_at": "2026-11-30T17:56:01Z"
   }
 }

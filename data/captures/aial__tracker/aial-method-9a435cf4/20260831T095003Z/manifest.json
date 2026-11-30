@@ -38,9 +38,18 @@
   },
   "wayback": {
     "ok": false,
-    "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
     "via": "spn2",
-    "requested_at": "2026-11-29T15:05:05Z",
-    "at": "2026-11-29T15:07:05Z"
-  }
+    "requested_at": "2026-11-30T17:54:55Z",
+    "at": "2026-11-30T17:54:55Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
+      "via": "spn2",
+      "requested_at": "2026-11-29T15:05:05Z",
+      "at": "2026-11-29T15:07:05Z"
+    }
+  ]
 }
