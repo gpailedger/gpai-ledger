@@ -22280,6 +22280,22 @@
       }
     ]
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261119T151345Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261202T004718Z": {
+    "verdict": "identical-text",
+    "similarity": 1.0,
+    "word_delta": 0,
+    "moved_words": 0,
+    "same_tool": false,
+    "compared_via": "stored extracts",
+    "rule": "identity-v5",
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261119T151345Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261202T004718Z",
+    "from_sha256": "1b0c9ed030bc9a282a152cfac12c9dc15624007359d561c39ae3a8d7a9297ea9",
+    "to_sha256": "aa6fc5e8b431a38449b78008db237874a669d758588a344653736d674e210bb2",
+    "computed_at": "2026-12-02T00:55:31Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -37838,6 +37854,19 @@
     "from_sha256": "7fa8020192c311c83fa87919c2634960103b71a5527aff400a4dedd1b71c5112",
     "to_sha256": "a1a4ac165ea1348f5d280ced6ddfc55a4a9ca4f8e2220c254e0e36aade3e53c4",
     "computed_at": "2026-11-30T17:56:00Z"
+  },
+  "google/transparency-bucket::watch-page-81cd3682::captures/google__transparency-bucket/watch-page-81cd3682/20261130T175048Z>captures/google__transparency-bucket/watch-page-81cd3682/20261202T004835Z": {
+    "verdict": "no-text",
+    "same_tool": false,
+    "rule": "identity-v5",
+    "compared_via": "stored extracts (no extracted text for the previous and newest capture)",
+    "source": "google/transparency-bucket",
+    "target": "watch-page-81cd3682",
+    "from_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261130T175048Z",
+    "to_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261202T004835Z",
+    "from_sha256": "a1a4ac165ea1348f5d280ced6ddfc55a4a9ca4f8e2220c254e0e36aade3e53c4",
+    "to_sha256": "a14dac8fc03fb5f1d6b560ce202e68fefe2b9330da7dbb0527b7e31582372ab8",
+    "computed_at": "2026-12-02T00:55:31Z"
   },
   "google/veo-3-1::aial-eval-3021560e::captures/google__veo-3-1/aial-eval-3021560e/20260829T143404Z>captures/google__veo-3-1/aial-eval-3021560e/20261117T152829Z": {
     "verdict": "changed",
@@ -64171,6 +64200,44 @@
       }
     ]
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261125T163358Z>captures/openai__model-catalog/watch-page-0e5ba652/20261202T004649Z": {
+    "verdict": "changed",
+    "similarity": 0.9926,
+    "word_delta": 30,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Legacy APIs Agent Builder Overview Migration guide Node reference Safety in building agents Evals Getting started Working with evals Prompt optimizer External models Graders Fine-tuning",
+        "new": "APIs Migrate from Agent Builder Migrate from Evals Fine-tuning"
+      },
+      {
+        "op": "replace",
+        "old": "fine-tuning Direct preference optimization Best practices Assistants",
+        "new": "Vision fine-tuning Best practices Graders Assistants"
+      },
+      {
+        "op": "replace",
+        "old": "ChatKit Overview Customize Widgets Actions Advanced integrations Overview",
+        "new": "Overview Server setup Customize Widgets Actions Overview"
+      },
+      {
+        "op": "insert",
+        "old": "Code plugin Security",
+        "new": "Code plugin Widget origin migration Security"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261125T163358Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261202T004649Z",
+    "from_sha256": "1ad88fb7fe1262967fda0b750a88de43503b016f7926816bceffd77085c8f69a",
+    "to_sha256": "0cb3307a28f727b02130385ad89bbf74c79c6bb32c77872b2a7ad048b7404694",
+    "computed_at": "2026-12-02T00:55:31Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,
@@ -74052,5 +74119,33 @@
     "from_sha256": "7a501722efdc245511ffccea187421a15df5e9795bc9de96f67539342ebe05f3",
     "to_sha256": "beaff55d7e62d1957fe7e3bfd8f4d2f29f71f740611c98fdd23357ee0684cc0d",
     "computed_at": "2026-11-30T17:56:01Z"
+  },
+  "xai/model-catalog::watch-page-905d5d7a::captures/xai__model-catalog/watch-page-905d5d7a/20261130T174833Z>captures/xai__model-catalog/watch-page-905d5d7a/20261202T004751Z": {
+    "verdict": "changed",
+    "similarity": 0.9935,
+    "word_delta": 12,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Troubleshooting Reasoning Cookbook Platforms",
+        "new": "Reasoning Troubleshooting Tool Call IDs TypeScript SDK Cookbook"
+      },
+      {
+        "op": "insert",
+        "old": "Troubleshooting Reasoning Cookbook Platforms",
+        "new": "Reasoning Troubleshooting Tool Call IDs TypeScript SDK Cookbook"
+      }
+    ],
+    "source": "xai/model-catalog",
+    "target": "watch-page-905d5d7a",
+    "from_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261130T174833Z",
+    "to_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261202T004751Z",
+    "from_sha256": "beaff55d7e62d1957fe7e3bfd8f4d2f29f71f740611c98fdd23357ee0684cc0d",
+    "to_sha256": "216f104802bc9d73822ca6e6b3c55ccb4428b1ebe97047e47069d17a77d892c8",
+    "computed_at": "2026-12-02T00:55:32Z"
   }
 }
