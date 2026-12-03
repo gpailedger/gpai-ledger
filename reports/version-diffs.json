@@ -51862,6 +51862,39 @@
     "changes": [],
     "changes_withheld": true
   },
+  "mistral-ai/ministral-3-14b::provider-page-924453ce::captures/mistral-ai__ministral-3-14b/provider-page-924453ce/20261128T192559Z>captures/mistral-ai__ministral-3-14b/provider-page-924453ce/20261203T055505Z": {
+    "verdict": "changed",
+    "similarity": 0.9716,
+    "word_delta": 9,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "AI Systems Search... K",
+        "new": "Systems Marking and Detection Search..."
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Ministral 3",
+        "new": "Systems Marking and Detection Ministral"
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Terms Commercial",
+        "new": "Systems Marking and Detection Terms"
+      }
+    ],
+    "source": "mistral-ai/ministral-3-14b",
+    "target": "provider-page-924453ce",
+    "from_dir": "captures/mistral-ai__ministral-3-14b/provider-page-924453ce/20261128T192559Z",
+    "to_dir": "captures/mistral-ai__ministral-3-14b/provider-page-924453ce/20261203T055505Z",
+    "from_sha256": "c42d13bb965f30f6f31afbabf6c87708511e7f1a6249c28e885b1da954b6756c",
+    "to_sha256": "2d371f2d81fc5ca2222fa279783ed457ee3f948fe4082df72df7b427527332ad",
+    "computed_at": "2026-12-03T06:08:23Z"
+  },
   "mistral-ai/ministral-3-3b::aial-eval-92d08ad7::captures/mistral-ai__ministral-3-3b/aial-eval-92d08ad7/20260916T075341Z>captures/mistral-ai__ministral-3-3b/aial-eval-92d08ad7/20261102T141811Z": {
     "verdict": "changed",
     "similarity": 0.9936,
@@ -52674,6 +52707,39 @@
     "changes": [],
     "changes_withheld": true
   },
+  "mistral-ai/ministral-3-3b::provider-page-4a1cd3dc::captures/mistral-ai__ministral-3-3b/provider-page-4a1cd3dc/20261128T192711Z>captures/mistral-ai__ministral-3-3b/provider-page-4a1cd3dc/20261203T055541Z": {
+    "verdict": "changed",
+    "similarity": 0.9714,
+    "word_delta": 9,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "AI Systems Search... K",
+        "new": "Systems Marking and Detection Search..."
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Ministral 3",
+        "new": "Systems Marking and Detection Ministral"
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Terms Commercial",
+        "new": "Systems Marking and Detection Terms"
+      }
+    ],
+    "source": "mistral-ai/ministral-3-3b",
+    "target": "provider-page-4a1cd3dc",
+    "from_dir": "captures/mistral-ai__ministral-3-3b/provider-page-4a1cd3dc/20261128T192711Z",
+    "to_dir": "captures/mistral-ai__ministral-3-3b/provider-page-4a1cd3dc/20261203T055541Z",
+    "from_sha256": "a7bb6c9f7442fa7d767a43870a22fd2d05d69c5a49f44adc2f2e6af5019c3d74",
+    "to_sha256": "e89caa0b51fc8ef8ae756cb58437bb909bb20668bf7879d789c4e8a484cec43b",
+    "computed_at": "2026-12-03T06:08:23Z"
+  },
   "mistral-ai/ministral-3-8b::aial-eval-0a062f3e::captures/mistral-ai__ministral-3-8b/aial-eval-0a062f3e/20260916T075357Z>captures/mistral-ai__ministral-3-8b/aial-eval-0a062f3e/20261102T141825Z": {
     "verdict": "changed",
     "similarity": 0.9936,
@@ -53485,6 +53551,39 @@
     ],
     "changes": [],
     "changes_withheld": true
+  },
+  "mistral-ai/ministral-3-8b::provider-page-2d26169f::captures/mistral-ai__ministral-3-8b/provider-page-2d26169f/20261128T192819Z>captures/mistral-ai__ministral-3-8b/provider-page-2d26169f/20261203T055618Z": {
+    "verdict": "changed",
+    "similarity": 0.9714,
+    "word_delta": 9,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "AI Systems Search... K",
+        "new": "Systems Marking and Detection Search..."
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Ministral 3",
+        "new": "Systems Marking and Detection Ministral"
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Terms Commercial",
+        "new": "Systems Marking and Detection Terms"
+      }
+    ],
+    "source": "mistral-ai/ministral-3-8b",
+    "target": "provider-page-2d26169f",
+    "from_dir": "captures/mistral-ai__ministral-3-8b/provider-page-2d26169f/20261128T192819Z",
+    "to_dir": "captures/mistral-ai__ministral-3-8b/provider-page-2d26169f/20261203T055618Z",
+    "from_sha256": "58942fd65448067b41ba3034b030f3c219de615eced8efcc2ea90a3fcc65e4ad",
+    "to_sha256": "bb174c09573008213ef9258d96d666ad3b73a449fb2225b25eabc27bc02c1ee8",
+    "computed_at": "2026-12-03T06:08:23Z"
   },
   "mistral-ai/mistral-large-3::aial-eval-d3581a40::captures/mistral-ai__mistral-large-3/aial-eval-d3581a40/20260916T075415Z>captures/mistral-ai__mistral-large-3/aial-eval-d3581a40/20261102T141841Z": {
     "verdict": "changed",
@@ -54381,6 +54480,39 @@
       }
     ],
     "changes_withheld": true
+  },
+  "mistral-ai/mistral-large-3::provider-page-d33b67ef::captures/mistral-ai__mistral-large-3/provider-page-d33b67ef/20261128T192841Z>captures/mistral-ai__mistral-large-3/provider-page-d33b67ef/20261203T055714Z": {
+    "verdict": "changed",
+    "similarity": 0.9639,
+    "word_delta": 10,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "AI Systems Search... K",
+        "new": "Systems Marking and Detection Search..."
+      },
+      {
+        "op": "insert",
+        "old": "Systems Mistral Large",
+        "new": "Systems Marking and Detection Mistral Large"
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Terms Commercial",
+        "new": "Systems Marking and Detection Terms"
+      }
+    ],
+    "source": "mistral-ai/mistral-large-3",
+    "target": "provider-page-d33b67ef",
+    "from_dir": "captures/mistral-ai__mistral-large-3/provider-page-d33b67ef/20261128T192841Z",
+    "to_dir": "captures/mistral-ai__mistral-large-3/provider-page-d33b67ef/20261203T055714Z",
+    "from_sha256": "aaadde8d90ee5f3427e6f28872284741ee65e38477cb62496ae705dea30001d3",
+    "to_sha256": "99446844c4bdb7a9253a575bdd33d0a2d90d6452e0eaa9c027455d659dd826b9",
+    "computed_at": "2026-12-03T06:08:23Z"
   },
   "mistral-ai/mistral-small-4::aial-eval-dfd77328::captures/mistral-ai__mistral-small-4/aial-eval-dfd77328/20260916T075431Z>captures/mistral-ai__mistral-small-4/aial-eval-dfd77328/20261102T141854Z": {
     "verdict": "changed",
@@ -55306,6 +55438,39 @@
     "changes": [],
     "changes_withheld": true
   },
+  "mistral-ai/mistral-small-4::provider-page-c18bde10::captures/mistral-ai__mistral-small-4/provider-page-c18bde10/20261128T192900Z>captures/mistral-ai__mistral-small-4/provider-page-c18bde10/20261203T055749Z": {
+    "verdict": "changed",
+    "similarity": 0.9627,
+    "word_delta": 10,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "AI Systems Search... K",
+        "new": "Systems Marking and Detection Search..."
+      },
+      {
+        "op": "insert",
+        "old": "Systems Mistral Small",
+        "new": "Systems Marking and Detection Mistral Small"
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Terms Commercial",
+        "new": "Systems Marking and Detection Terms"
+      }
+    ],
+    "source": "mistral-ai/mistral-small-4",
+    "target": "provider-page-c18bde10",
+    "from_dir": "captures/mistral-ai__mistral-small-4/provider-page-c18bde10/20261128T192900Z",
+    "to_dir": "captures/mistral-ai__mistral-small-4/provider-page-c18bde10/20261203T055749Z",
+    "from_sha256": "dbb88bdbe61bb84dc3429fa5f5f595eb7615374cb649b66b7af9caf133c5905a",
+    "to_sha256": "24be7975f8ba86477b1d388934767e41967b4252fd0230fde626fdaf3de78ce1",
+    "computed_at": "2026-12-03T06:08:23Z"
+  },
   "mistral-ai/model-catalog::watch-page-de362d33::captures/mistral-ai__model-catalog/watch-page-de362d33/20260819T150414Z>captures/mistral-ai__model-catalog/watch-page-de362d33/20260903T061527Z": {
     "verdict": "changed",
     "similarity": 0.8939,
@@ -55723,6 +55888,39 @@
         "computed_at": "2026-11-28T15:11:32Z"
       }
     ]
+  },
+  "mistral-ai/model-catalog::watch-page-de362d33::captures/mistral-ai__model-catalog/watch-page-de362d33/20261128T150427Z>captures/mistral-ai__model-catalog/watch-page-de362d33/20261203T060225Z": {
+    "verdict": "changed",
+    "similarity": 0.9932,
+    "word_delta": 10,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "AI Systems Search... K",
+        "new": "Systems Marking and Detection Search..."
+      },
+      {
+        "op": "insert",
+        "old": "Systems Models Browse",
+        "new": "Systems Marking and Detection Models Browse"
+      },
+      {
+        "op": "insert",
+        "old": "AI Systems Terms Commercial",
+        "new": "Systems Marking and Detection Terms"
+      }
+    ],
+    "source": "mistral-ai/model-catalog",
+    "target": "watch-page-de362d33",
+    "from_dir": "captures/mistral-ai__model-catalog/watch-page-de362d33/20261128T150427Z",
+    "to_dir": "captures/mistral-ai__model-catalog/watch-page-de362d33/20261203T060225Z",
+    "from_sha256": "13acb278e17fafd7799ec4f3ed5c2515fc5ea5cd6401ed1204b9c74d78aacbe9",
+    "to_sha256": "b00f76bd13638710ad7770289ceb613bc31e8631863a49ed4e496346448d9be1",
+    "computed_at": "2026-12-03T06:08:23Z"
   },
   "nvidia/nemotron-nano::aial-eval-a337bf3b::captures/nvidia__nemotron-nano/aial-eval-a337bf3b/20260913T123014Z>captures/nvidia__nemotron-nano/aial-eval-a337bf3b/20260930T114400Z": {
     "verdict": "changed",
@@ -64237,6 +64435,29 @@
     "from_sha256": "1ad88fb7fe1262967fda0b750a88de43503b016f7926816bceffd77085c8f69a",
     "to_sha256": "0cb3307a28f727b02130385ad89bbf74c79c6bb32c77872b2a7ad048b7404694",
     "computed_at": "2026-12-02T00:55:31Z"
+  },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261202T004649Z>captures/openai__model-catalog/watch-page-0e5ba652/20261203T060154Z": {
+    "verdict": "changed",
+    "similarity": 0.9996,
+    "word_delta": 2,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "ranges Operations Rate limits",
+        "new": "Operations Health alerts Rate"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261202T004649Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261203T060154Z",
+    "from_sha256": "0cb3307a28f727b02130385ad89bbf74c79c6bb32c77872b2a7ad048b7404694",
+    "to_sha256": "cb9d2ed899611feb96c160777edca817838218d422216f7513e3b74d31ced0eb",
+    "computed_at": "2026-12-03T06:08:23Z"
   },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",

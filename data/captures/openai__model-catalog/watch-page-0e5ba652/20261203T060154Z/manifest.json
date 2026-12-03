@@ -1,0 +1,47 @@
+{
+  "source_id": "openai/model-catalog",
+  "provider": "OpenAI",
+  "model": "Model catalog (developer docs)",
+  "target_kind": "watch-page",
+  "sha256": "cb9d2ed899611feb96c160777edca817838218d422216f7513e3b74d31ced0eb",
+  "size_bytes": 425304,
+  "stored_as": "raw.html",
+  "text_sha256": "1cc5297437f005e650c30090cf28a0892a6ab14f08ec852593af1b8f3e8f5c02",
+  "doc_links_sha256": "eb1119ab46acbbe2ac257ea98091c12f07d8e27df4b37206292850dc5d301fda",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://developers.openai.com/api/docs/models",
+    "final_url": "https://developers.openai.com/api/docs/models",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-12-03T06:01:54Z"
+  },
+  "prior_sha256": "0cb3307a28f727b02130385ad89bbf74c79c6bb32c77872b2a7ad048b7404694",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261203060157/https://developers.openai.com/api/docs/models",
+    "snapshot_ts": "20261203060157",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-1d7e8a5ad8f31418fe6dcefa60d872f262db8271",
+    "via": "spn2",
+    "requested_at": "2026-12-03T06:01:54Z",
+    "at": "2026-12-03T06:02:10Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-03T06:02:15Z"
+  }
+}

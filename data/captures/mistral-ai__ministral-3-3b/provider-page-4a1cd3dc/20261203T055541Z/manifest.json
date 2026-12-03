@@ -1,0 +1,47 @@
+{
+  "source_id": "mistral-ai/ministral-3-3b",
+  "provider": "Mistral AI",
+  "model": "Ministral 3 3B",
+  "target_kind": "provider-page",
+  "sha256": "e89caa0b51fc8ef8ae756cb58437bb909bb20668bf7879d789c4e8a484cec43b",
+  "size_bytes": 52929,
+  "stored_as": "raw.html",
+  "text_sha256": "3d58b40b7d2667c32f99e2063d2548be3235634af9dc68e4240ff449447413cb",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://legal.mistral.ai/ai-governance/models/ministral-3-3b",
+    "final_url": "https://legal.mistral.ai/ai-governance/models/ministral-3-3b/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": "W/\"1368a99f8be1ffce11a8b8413730eead-ssl\"",
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-12-03T05:55:41Z"
+  },
+  "prior_sha256": "a7bb6c9f7442fa7d767a43870a22fd2d05d69c5a49f44adc2f2e6af5019c3d74",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261203055545/https://legal.mistral.ai/ai-governance/models/ministral-3-3b/",
+    "snapshot_ts": "20261203055545",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-90e8bd6a64343d2f66f5584469db721599435d0a",
+    "via": "spn2",
+    "requested_at": "2026-12-03T05:55:41Z",
+    "at": "2026-12-03T05:55:58Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-03T05:56:02Z"
+  }
+}
