@@ -1,0 +1,46 @@
+{
+  "source_id": "aleph-alpha/kolibri",
+  "provider": "Aleph Alpha",
+  "model": "Kolibri-1",
+  "target_kind": "provider-live",
+  "sha256": "536414a427e2a60da218f374030090b94ee15bcc98c54e8af3edfacc174e8e29",
+  "size_bytes": 290418,
+  "stored_as": "raw.pdf",
+  "text_sha256": "6ddb012e9054b0800ceb571b0920bb95008e7fa368ea960059ec965cb7a25101",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://aleph-alpha.com/downloads/Kolibri_1_-_Sufficiently_Detailed_Summary.pdf",
+    "final_url": "https://aleph-alpha.com/downloads/bienenelfe_1_-_data_summary.pdf",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "\"46e72-661b9f4cdf5e2\"",
+    "last_modified": "Thu, 03 Dec 2026 12:32:44 GMT",
+    "content_length": "290418",
+    "fetched_at": "2026-12-04T06:28:02Z"
+  },
+  "prior_sha256": "21d99d0f1e473a069712e6b0c5af0e247e53ae8d766532e89c5df881d6782ee7",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261204062806/https://aleph-alpha.com/downloads/bienenelfe_1_-_data_summary.pdf",
+    "snapshot_ts": "20261204062806",
+    "fresh": true,
+    "same_url": false,
+    "job_id": "spn2-1bd86f68503aeacb5a778976f841b712acbdcdc8",
+    "via": "spn2",
+    "requested_at": "2026-12-04T06:28:04Z",
+    "at": "2026-12-04T06:28:10Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-04T06:28:18Z"
+  }
+}

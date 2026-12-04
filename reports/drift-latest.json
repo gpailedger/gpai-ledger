@@ -67,10 +67,67 @@
   {
     "id": "aleph-alpha/kolibri",
     "model": "Kolibri-1",
-    "verdict": "identical-bytes",
+    "similarity": 0.9992,
+    "compared_via": "re-extracted from the stored bytes with pypdf 6.21.4",
+    "same_tool": true,
     "self_history": {
-      "verdict": "single-version"
-    }
+      "verdict": "changed",
+      "similarity": 0.9992,
+      "word_delta": 7,
+      "moved_words": 0,
+      "changes": [
+        {
+          "op": "replace",
+          "old": "Summary: 1.0 Last update: 03.10.2026 General",
+          "new": "Summary: 1.0.1 Last update: 03.12.2026 General"
+        },
+        {
+          "op": "replace",
+          "old": ": Kolibri-1 Model",
+          "new": ": Bienenelfe-1 Model"
+        },
+        {
+          "op": "delete",
+          "old": "N/A 6 ☐ Additional",
+          "new": "N/ A Additional comments"
+        },
+        {
+          "op": "insert",
+          "old": ": N/A 1. Data",
+          "new": "A 6 ☐ 1."
+        }
+      ],
+      "compared_via": "re-extracted from the stored bytes with pypdf 6.21.4",
+      "same_tool": true,
+      "from_dir": "captures/aleph-alpha__kolibri/provider-live-eb0401d6/20261128T190617Z",
+      "to_dir": "captures/aleph-alpha__kolibri/provider-live-eb0401d6/20261204T062804Z"
+    },
+    "basis": "live-vs-archive",
+    "verdict": "near-identical",
+    "word_delta": 7,
+    "moved_words": 0,
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Summary: 1.0 Last update: 03.10.2026 General",
+        "new": "Summary: 1.0.1 Last update: 03.12.2026 General"
+      },
+      {
+        "op": "replace",
+        "old": ": Kolibri-1 Model",
+        "new": ": Bienenelfe-1 Model"
+      },
+      {
+        "op": "delete",
+        "old": "N/A 6 ☐ Additional",
+        "new": "N/ A Additional comments"
+      },
+      {
+        "op": "insert",
+        "old": ": N/A 1. Data",
+        "new": "A 6 ☐ 1."
+      }
+    ]
   },
   {
     "id": "amazon/nova-2-lite",
