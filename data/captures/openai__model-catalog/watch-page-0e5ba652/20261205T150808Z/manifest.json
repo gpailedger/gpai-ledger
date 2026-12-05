@@ -1,0 +1,41 @@
+{
+  "source_id": "openai/model-catalog",
+  "provider": "OpenAI",
+  "model": "Model catalog (developer docs)",
+  "target_kind": "watch-page",
+  "sha256": "e7909cd0d82709a42287ecf5cf5e55f4d01fb4fc70dcd6a12a2accb6bdd71ddf",
+  "size_bytes": 425617,
+  "stored_as": "raw.html",
+  "text_sha256": "5b448127f350e5d89ce8fda63c84ebf6d5738572ba0e6082b4049a80cdd6d186",
+  "doc_links_sha256": "eb1119ab46acbbe2ac257ea98091c12f07d8e27df4b37206292850dc5d301fda",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://developers.openai.com/api/docs/models",
+    "final_url": "https://developers.openai.com/api/docs/models",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-12-05T15:08:07Z"
+  },
+  "prior_sha256": "fca67a6a2f1a556375b543566f5719e6037b68281c1c74c3637ac7a3d4641709",
+  "wayback": {
+    "ok": false,
+    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f0f0eff4650>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+    "via": "spn2",
+    "requested_at": "2026-12-05T15:08:08Z",
+    "at": "2026-12-05T15:10:08Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-05T15:10:12Z"
+  }
+}

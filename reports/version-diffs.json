@@ -64596,6 +64596,59 @@
     "to_sha256": "fca67a6a2f1a556375b543566f5719e6037b68281c1c74c3637ac7a3d4641709",
     "computed_at": "2026-12-04T07:02:33Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261204T064834Z>captures/openai__model-catalog/watch-page-0e5ba652/20261205T150808Z": {
+    "verdict": "changed",
+    "similarity": 0.9923,
+    "word_delta": 42,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "OpenAI models Learn Docs,",
+        "new": "models API playground Try the APIs and explore the code behind each example Learn"
+      },
+      {
+        "op": "insert",
+        "old": "items Manage sessions",
+        "new": "items Memory and history Manage sessions"
+      },
+      {
+        "op": "insert",
+        "old": "In your ChatGPT",
+        "new": "In your iOS or Android app In your"
+      },
+      {
+        "op": "insert",
+        "old": "Product Feeds Hotel",
+        "new": "Product Feeds Upload creative assets Hotel"
+      },
+      {
+        "op": "insert",
+        "old": "Tracking Reporting Troubleshooting Account",
+        "new": "Reporting Insights queries Troubleshooting"
+      },
+      {
+        "op": "replace",
+        "old": "API Reference Authentication Ad Account Audit Logs Campaigns Ad Groups Ads Insights Files Conversion Setup Home",
+        "new": "Reference Introduction Authentication Home Get"
+      },
+      {
+        "op": "insert",
+        "old": "Blog Cookbook Learn Community",
+        "new": "Cookbook API playground Learn"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261204T064834Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261205T150808Z",
+    "from_sha256": "fca67a6a2f1a556375b543566f5719e6037b68281c1c74c3637ac7a3d4641709",
+    "to_sha256": "e7909cd0d82709a42287ecf5cf5e55f4d01fb4fc70dcd6a12a2accb6bdd71ddf",
+    "computed_at": "2026-12-05T15:19:04Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,

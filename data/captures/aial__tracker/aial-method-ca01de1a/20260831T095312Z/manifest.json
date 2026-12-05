@@ -38,10 +38,19 @@
   },
   "wayback": {
     "ok": false,
-    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save/status/spn2-09a0cb69a67d08b68dabcf23d47b1af9d3a81301 (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7efef752f6b0>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
-    "job_id": "spn2-09a0cb69a67d08b68dabcf23d47b1af9d3a81301",
+    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f97d0b6e570>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
     "via": "spn2",
-    "requested_at": "2026-12-04T06:54:43Z",
-    "at": "2026-12-04T06:57:14Z"
-  }
+    "requested_at": "2026-12-05T15:12:27Z",
+    "at": "2026-12-05T15:14:27Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save/status/spn2-09a0cb69a67d08b68dabcf23d47b1af9d3a81301 (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7efef752f6b0>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+      "job_id": "spn2-09a0cb69a67d08b68dabcf23d47b1af9d3a81301",
+      "via": "spn2",
+      "requested_at": "2026-12-04T06:54:43Z",
+      "at": "2026-12-04T06:57:14Z"
+    }
+  ]
 }
