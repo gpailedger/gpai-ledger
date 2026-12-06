@@ -37,11 +37,17 @@
     "at": "2026-08-31T09:53:18Z"
   },
   "wayback": {
-    "ok": false,
-    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f97d0b6e570>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261206150709/https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/ba85baa38308f6e2503c1cec4a9b7805d998dce3/public/recommendations.html",
+    "snapshot_ts": "20261206150709",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-09a0cb69a67d08b68dabcf23d47b1af9d3a81301",
     "via": "spn2",
-    "requested_at": "2026-12-05T15:12:27Z",
-    "at": "2026-12-05T15:14:27Z"
+    "requested_at": "2026-12-06T15:07:07Z",
+    "at": "2026-12-06T15:07:14Z"
   },
   "wayback_attempts": [
     {
@@ -51,6 +57,13 @@
       "via": "spn2",
       "requested_at": "2026-12-04T06:54:43Z",
       "at": "2026-12-04T06:57:14Z"
+    },
+    {
+      "ok": false,
+      "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f97d0b6e570>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+      "via": "spn2",
+      "requested_at": "2026-12-05T15:12:27Z",
+      "at": "2026-12-05T15:14:27Z"
     }
   ]
 }
