@@ -1,4 +1,4 @@
-# Probe of missing summaries — 2026-11-30
+# Probe of missing summaries — 2026-12-07
 
 Probed 48 model(s) marked missing against 38 provider URL pattern(s); 71 URL(s) fetched.
 
