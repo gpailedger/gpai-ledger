@@ -1,4 +1,4 @@
-# Live-vs-archive drift — 2026-12-06
+# Live-vs-archive drift — 2026-12-07
 
 | Model | Verdict | Similarity / note | Newest vs previous version |
 |---|---|---|---|

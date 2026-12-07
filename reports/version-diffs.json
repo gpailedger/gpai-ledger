@@ -30823,6 +30823,53 @@
       }
     ]
   },
+  "cohere/command-a-plus::provider-page-4b5fc50d::captures/cohere__command-a-plus/provider-page-4b5fc50d/20261125T161645Z>captures/cohere__command-a-plus/provider-page-4b5fc50d/20261207T174526Z": {
+    "verdict": "changed",
+    "similarity": 0.9908,
+    "word_delta": 26,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser) — like for like: compared with the newest earlier capture made with the same method, not the immediately previous one",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "page. Rerank 5 is here: sharper search, fewer tokens. Now with Context Focus. Learn",
+        "new": "page. Meet Cohere Transcribe 2: our most accurate open-weight speech recognition yet, now with word-level timestamps and a 450M Nano model. Learn"
+      },
+      {
+        "op": "insert",
+        "old": "Encrypted Vault Model Vault",
+        "new": "Vault Text Watermarking Model"
+      },
+      {
+        "op": "insert",
+        "old": "Compliance FAQ Model Vault",
+        "new": "FAQ Text Watermarking Model"
+      },
+      {
+        "op": "delete",
+        "old": "Cohere Transcribe Cohere Transcribe Arabic Aya Aya",
+        "new": "Cohere Transcribe Aya Aya"
+      }
+    ],
+    "same_method_pair": {
+      "from_dir": "captures/cohere__command-a-plus/provider-page-4b5fc50d/20261104T132747Z",
+      "verdict": "changed",
+      "similarity": 0.9908,
+      "word_delta": 26,
+      "moved_words": 0,
+      "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)"
+    },
+    "compared_with": "captures/cohere__command-a-plus/provider-page-4b5fc50d/20261104T132747Z",
+    "source": "cohere/command-a-plus",
+    "target": "provider-page-4b5fc50d",
+    "from_dir": "captures/cohere__command-a-plus/provider-page-4b5fc50d/20261125T161645Z",
+    "to_dir": "captures/cohere__command-a-plus/provider-page-4b5fc50d/20261207T174526Z",
+    "from_sha256": "68593253842074fbe4b58eb1b33e0f512c55d67d8add0591cf951b6726737b86",
+    "to_sha256": "32f9f22539a14d8325a21c8a784de0f7d168ff32d555938cf596a5aa1a577bcd",
+    "computed_at": "2026-12-07T18:07:17Z"
+  },
   "cohere/model-catalog::watch-page-e9526454::captures/cohere__model-catalog/watch-page-e9526454/20260819T150449Z>captures/cohere__model-catalog/watch-page-e9526454/20260828T083325Z": {
     "verdict": "changed",
     "similarity": 0.9791,
@@ -31639,6 +31686,79 @@
         "computed_at": "2026-11-25T16:40:54Z"
       }
     ]
+  },
+  "cohere/model-catalog::watch-page-e9526454::captures/cohere__model-catalog/watch-page-e9526454/20261125T163435Z>captures/cohere__model-catalog/watch-page-e9526454/20261207T180048Z": {
+    "verdict": "changed",
+    "similarity": 0.9764,
+    "word_delta": 148,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Cohere s dedicated audio",
+        "new": "s family of dedicated"
+      },
+      {
+        "op": "insert",
+        "old": "transcription model for automatic",
+        "new": "transcription models for"
+      },
+      {
+        "op": "insert",
+        "old": ". It powers",
+        "new": ". Cohere Transcribe 2, available in a 2B model and a 450M Nano model, is our latest generation and adds word-level timestamps, automatic language detection, and verbatim or clean transcripts. It"
+      },
+      {
+        "op": "delete",
+        "old": "endpoint. Cohere Transcribe Arabic is a version of the model optimized for Arabic-language audio. The",
+        "new": "Transcriptions endpoint. The Aya"
+      },
+      {
+        "op": "replace",
+        "old": "Transcribe is our dedicated model for audio-in,",
+        "new": "Transcribe models are our dedicated models for"
+      },
+      {
+        "op": "replace",
+        "old": "workloads. For Arabic-language transcription, use Cohere Transcribe Arabic for best-in-class performance. Model",
+        "new": "ASR workloads. Transcribe 2 is our most accurate model across all 14 supported languages, including Arabic. Transcribe 2 Nano brings Transcribe 2 features to edge devices and high-volume workloads. Model"
+      },
+      {
+        "op": "replace",
+        "old": "Endpoints cohere-transcribe-03-2026 Live Open source model focused on high-accuracy, multilingual",
+        "new": "Endpoints cohere-transcribe-2.0 Live Open-weight 2B model, our most accurate for multilingual speech transcription. Supports word-level timestamps, automatic language detection, and verbatim or clean transcripts. 25MB Audio Transcriptions cohere-transcribe-2.0-nano Live Open-weight 450M version of T"
+      },
+      {
+        "op": "insert",
+        "old": "Finetune optimized for",
+        "new": "Fine-tune of cohere-transcribe-03-2026 optimized for"
+      },
+      {
+        "op": "insert",
+        "old": "Different Platforms Cohere Transcribe is available",
+        "new": "Platforms Transcribe 2 and Transcribe 2 Nano are coming soon to OpenRouter. Cohere Transcribe cohere-transcribe-03-2026 is"
+      },
+      {
+        "op": "insert",
+        "old": "Cohere Transcribe Next Built",
+        "new": "Transcribe Speech Recognition Models Next"
+      },
+      {
+        "op": "delete",
+        "old": "Cohere Transcribe Cohere Transcribe Arabic Aya Aya",
+        "new": "Cohere Transcribe Aya Aya"
+      }
+    ],
+    "source": "cohere/model-catalog",
+    "target": "watch-page-e9526454",
+    "from_dir": "captures/cohere__model-catalog/watch-page-e9526454/20261125T163435Z",
+    "to_dir": "captures/cohere__model-catalog/watch-page-e9526454/20261207T180048Z",
+    "from_sha256": "9b42708fe1ad36656044310c8c24e8f6a956cf607ac4af6b886a8ced27dc9317",
+    "to_sha256": "5f4fa1276c4b76d1285296f5359108696394a8e7f260693c3dc6b3bf9ac5481d",
+    "computed_at": "2026-12-07T18:07:17Z"
   },
   "cohere/north-mini-code::aial-eval-page-4cd6b811::captures/cohere__north-mini-code/aial-eval-page-4cd6b811/20260831T102735Z>captures/cohere__north-mini-code/aial-eval-page-4cd6b811/20260831T104639Z": {
     "verdict": "changed",
@@ -33258,6 +33378,39 @@
         "computed_at": "2026-11-25T16:40:54Z"
       }
     ]
+  },
+  "eu-commission/gpai-code-of-practice::watch-page-d5c1e904::captures/eu-commission__gpai-code-of-practice/watch-page-d5c1e904/20261125T163513Z>captures/eu-commission__gpai-code-of-practice/watch-page-d5c1e904/20261207T180128Z": {
+    "verdict": "changed",
+    "similarity": 0.9963,
+    "word_delta": 5,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "delete",
+        "old": "Mistral AI Open",
+        "new": "Microsoft Mistral Open Hippo"
+      },
+      {
+        "op": "delete",
+        "old": "Reflection AI, Inc. ServiceNow",
+        "new": "Pleias Reflection ServiceNow WRITER"
+      },
+      {
+        "op": "replace",
+        "old": "update 25 November 2026",
+        "new": "update 7 December 2026"
+      }
+    ],
+    "source": "eu-commission/gpai-code-of-practice",
+    "target": "watch-page-d5c1e904",
+    "from_dir": "captures/eu-commission__gpai-code-of-practice/watch-page-d5c1e904/20261125T163513Z",
+    "to_dir": "captures/eu-commission__gpai-code-of-practice/watch-page-d5c1e904/20261207T180128Z",
+    "from_sha256": "6ced2a2fe9eb17c7c9e3cc4ac4d6e6ccf3b99247fdf1a7fc9569ea903d451750",
+    "to_sha256": "d3f809ed22e767f448799113610877c3dae08d8dce707a2fab8c19784656a65b",
+    "computed_at": "2026-12-07T18:07:17Z"
   },
   "fastweb/fastwebmiia::aial-eval-history-aabc5d4a::captures/fastweb__fastwebmiia/aial-eval-history-aabc5d4a/20260829T183813Z>captures/fastweb__fastwebmiia/aial-eval-history-aabc5d4a/20260829T183836Z": {
     "verdict": "changed",

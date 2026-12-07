@@ -1,0 +1,47 @@
+{
+  "source_id": "cohere/model-catalog",
+  "provider": "Cohere",
+  "model": "Model catalog (developer docs)",
+  "target_kind": "watch-page",
+  "sha256": "5f4fa1276c4b76d1285296f5359108696394a8e7f260693c3dc6b3bf9ac5481d",
+  "size_bytes": 277821,
+  "stored_as": "raw.html",
+  "text_sha256": "b38ed05225d6e7b25f20b410e68b7045339c007f75f042e89eaf2be7fe31d7b1",
+  "doc_links_sha256": "715146191a49cbc4c7a0e2aec3ccb2376e0705b141b668bb444277e511f1cef7",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://docs.cohere.com/docs/models",
+    "final_url": "https://docs.cohere.com/docs/models",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": "W/\"a1ptopcb4t003r\"",
+    "last_modified": "Mon, 07 Dec 2026 14:30:46 GMT",
+    "content_length": null,
+    "fetched_at": "2026-12-07T18:00:48Z"
+  },
+  "prior_sha256": "9b42708fe1ad36656044310c8c24e8f6a956cf607ac4af6b886a8ced27dc9317",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261207180057/https://docs.cohere.com/docs/models",
+    "snapshot_ts": "20261207180057",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-b921c6ed4ac694cff40718b75a0aaee66ec2d7fa",
+    "via": "spn2",
+    "requested_at": "2026-12-07T18:00:48Z",
+    "at": "2026-12-07T18:01:12Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-07T18:01:17Z"
+  }
+}
