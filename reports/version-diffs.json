@@ -22395,6 +22395,22 @@
     "to_sha256": "442ebe20dc3d0b4aa35b01f90722dc030b5f6a4880f81d0e644d8668e85517fb",
     "computed_at": "2026-12-04T07:02:33Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261204T064853Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261208T174006Z": {
+    "verdict": "identical-text",
+    "similarity": 1.0,
+    "word_delta": 0,
+    "moved_words": 0,
+    "same_tool": false,
+    "compared_via": "stored extracts",
+    "rule": "identity-v5",
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261204T064853Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261208T174006Z",
+    "from_sha256": "442ebe20dc3d0b4aa35b01f90722dc030b5f6a4880f81d0e644d8668e85517fb",
+    "to_sha256": "491cdb8b0b17bfcfba20422cf08bdcfb730b3aa3c21f72b6772333e8ea1e5f4b",
+    "computed_at": "2026-12-08T17:52:50Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -64802,6 +64818,29 @@
     "to_sha256": "e7909cd0d82709a42287ecf5cf5e55f4d01fb4fc70dcd6a12a2accb6bdd71ddf",
     "computed_at": "2026-12-05T15:19:04Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261205T150808Z>captures/openai__model-catalog/watch-page-0e5ba652/20261208T173925Z": {
+    "verdict": "changed",
+    "similarity": 0.9998,
+    "word_delta": 1,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Advanced deployment Amazon Bedrock",
+        "new": "deployment Overview Amazon"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261205T150808Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261208T173925Z",
+    "from_sha256": "e7909cd0d82709a42287ecf5cf5e55f4d01fb4fc70dcd6a12a2accb6bdd71ddf",
+    "to_sha256": "05091e001dac8a2f99e269efd0280d1d9c565cc7292b85849b3a7f358bcefd7c",
+    "computed_at": "2026-12-08T17:52:50Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,
@@ -74711,5 +74750,43 @@
     "from_sha256": "beaff55d7e62d1957fe7e3bfd8f4d2f29f71f740611c98fdd23357ee0684cc0d",
     "to_sha256": "216f104802bc9d73822ca6e6b3c55ccb4428b1ebe97047e47069d17a77d892c8",
     "computed_at": "2026-12-02T00:55:32Z"
+  },
+  "xai/model-catalog::watch-page-905d5d7a::captures/xai__model-catalog/watch-page-905d5d7a/20261202T004751Z>captures/xai__model-catalog/watch-page-905d5d7a/20261208T174042Z": {
+    "verdict": "changed",
+    "similarity": 0.9794,
+    "word_delta": 33,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "API Admin Ent Models pricing",
+        "new": "API Teams Enterprise Models"
+      },
+      {
+        "op": "replace",
+        "old": ", grok-4.7 always returns reasoning.encrypted_content",
+        "new": ", Grok reasoning models always return reasoning.encrypted_content ,"
+      },
+      {
+        "op": "insert",
+        "old": "list it. See",
+        "new": "list it. Non-reasoning models do not return encrypted_content . Even though encrypted_content is enabled by default, it is still recommended to explicitly add reasoning.encrypted_content to the include list. See"
+      },
+      {
+        "op": "replace",
+        "old": "updated: November 26, 2026",
+        "new": "updated: December 7, 2026"
+      }
+    ],
+    "source": "xai/model-catalog",
+    "target": "watch-page-905d5d7a",
+    "from_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261202T004751Z",
+    "to_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261208T174042Z",
+    "from_sha256": "216f104802bc9d73822ca6e6b3c55ccb4428b1ebe97047e47069d17a77d892c8",
+    "to_sha256": "88ffbe8b6b081f8de8cca8bb4f4d4800398a3d89d698babf4b6554d01fd6adc8",
+    "computed_at": "2026-12-08T17:52:50Z"
   }
 }
