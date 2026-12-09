@@ -11617,6 +11617,54 @@
     "changes": [],
     "changes_withheld": true
   },
+  "anthropic/claude-haiku-5-5::provider-live-e8cea877::captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261128T190728Z>captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261209T193047Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-haiku-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261128T190728Z",
+    "to_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261209T193047Z",
+    "from_sha256": "71393e99e222860c0874e07af6cc53491dd594808dee06d8f9b52e9330ff984b",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:51Z"
+  },
   "anthropic/claude-mythos-5-fable-5::aial-eval-a92f063d::captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20260916T072549Z>captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20261102T135353Z": {
     "verdict": "changed",
     "similarity": 0.9982,
@@ -13030,6 +13078,54 @@
         "computed_at": "2026-11-24T17:20:52Z"
       }
     ]
+  },
+  "anthropic/claude-mythos-5-fable-5::provider-live-e8cea877::captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261124T163143Z>captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261209T193124Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-mythos-5-fable-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261124T163143Z",
+    "to_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261209T193124Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:49Z"
   },
   "anthropic/claude-mythos-preview::aial-eval-66991146::captures/anthropic__claude-mythos-preview/aial-eval-66991146/20260916T072605Z>captures/anthropic__claude-mythos-preview/aial-eval-66991146/20261102T135410Z": {
     "verdict": "changed",
@@ -14472,6 +14568,54 @@
         "computed_at": "2026-11-24T17:20:52Z"
       }
     ]
+  },
+  "anthropic/claude-mythos-preview::provider-live-e8cea877::captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261124T163310Z>captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261209T193150Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-mythos-preview",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261124T163310Z",
+    "to_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261209T193150Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:50Z"
   },
   "anthropic/claude-opus-4-1::aial-eval-page-d8efef16::captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T103131Z>captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T111139Z": {
     "verdict": "identical-text",
@@ -16167,6 +16311,54 @@
       }
     ]
   },
+  "anthropic/claude-opus-4-7::provider-live-e8cea877::captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261124T163404Z>captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261209T193227Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-7",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261124T163404Z",
+    "to_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261209T193227Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:50Z"
+  },
   "anthropic/claude-opus-4-8::aial-eval-ccf24ea3::captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20260916T072714Z>captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20261102T135449Z": {
     "verdict": "changed",
     "similarity": 0.9964,
@@ -17693,6 +17885,102 @@
       }
     ]
   },
+  "anthropic/claude-opus-4-8::provider-live-e8cea877::captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261124T163625Z>captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261209T193253Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-8",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261124T163625Z",
+    "to_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261209T193253Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:50Z"
+  },
+  "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261128T190955Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261209T193319Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-opus-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261128T190955Z",
+    "to_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261209T193319Z",
+    "from_sha256": "71393e99e222860c0874e07af6cc53491dd594808dee06d8f9b52e9330ff984b",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:51Z"
+  },
   "anthropic/claude-opus-5::aial-eval-5dbb196d::captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20260916T072732Z>captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20261102T135508Z": {
     "verdict": "changed",
     "similarity": 0.9964,
@@ -19218,6 +19506,54 @@
         "computed_at": "2026-11-24T17:20:53Z"
       }
     ]
+  },
+  "anthropic/claude-opus-5::provider-live-e8cea877::captures/anthropic__claude-opus-5/provider-live-e8cea877/20261124T163851Z>captures/anthropic__claude-opus-5/provider-live-e8cea877/20261209T193346Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-opus-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261124T163851Z",
+    "to_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261209T193346Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:50Z"
   },
   "anthropic/claude-sonnet-4-5::aial-eval-page-f97f1e34::captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T103210Z>captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T111221Z": {
     "verdict": "identical-text",
@@ -20857,6 +21193,54 @@
       }
     ]
   },
+  "anthropic/claude-sonnet-5::provider-live-e8cea877::captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261124T163931Z>captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261209T193418Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/claude-sonnet-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261124T163931Z",
+    "to_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261209T193418Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:50Z"
+  },
   "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20260819T150334Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20260821T111045Z": {
     "verdict": "changed",
     "similarity": 0.9823,
@@ -22411,6 +22795,34 @@
     "to_sha256": "491cdb8b0b17bfcfba20422cf08bdcfb730b3aa3c21f72b6772333e8ea1e5f4b",
     "computed_at": "2026-12-08T17:52:50Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261208T174006Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261209T195402Z": {
+    "verdict": "changed",
+    "similarity": 0.9988,
+    "word_delta": 3,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": ": ModelCapabilities batch ,",
+        "new": "ModelCapabilities async_tools ,"
+      },
+      {
+        "op": "replace",
+        "old": ", code_execution , 7 more",
+        "new": ", 8 more"
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261208T174006Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261209T195402Z",
+    "from_sha256": "491cdb8b0b17bfcfba20422cf08bdcfb730b3aa3c21f72b6772333e8ea1e5f4b",
+    "to_sha256": "cce37a3339e94facfd3aae6e8ad8585df8ec8d5d4d78ef994772a97ce07f2121",
+    "computed_at": "2026-12-09T19:59:51Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -23369,6 +23781,54 @@
         "computed_at": "2026-11-24T17:20:54Z"
       }
     ]
+  },
+  "anthropic/mythos5-1::provider-live-e8cea877::captures/anthropic__mythos5-1/provider-live-e8cea877/20261124T164001Z>captures/anthropic__mythos5-1/provider-live-e8cea877/20261209T193445Z": {
+    "verdict": "changed",
+    "similarity": 0.9669,
+    "word_delta": 169,
+    "moved_words": 8,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "2 and CSA STAR L2",
+        "new": "2 and CSA STAR L2"
+      },
+      {
+        "op": "moved",
+        "old": "2026 SOC 2",
+        "new": "2026 SOC 2"
+      },
+      {
+        "op": "delete",
+        "old": "Anthropic 2025 Type 2 SOC 2 and",
+        "new": "2 Anthropic Type 2 and"
+      },
+      {
+        "op": "delete",
+        "old": "L2 Report.pdf Copy link for Anthropic 2025 Type 2 SOC Report.pdf Request access Anthropic 2025 Type 2 SOC 2 and CSA STAR L2 Report.pdf Anthropic 2025 Type 2 SOC 3 Report.pdf Copy link for Anthropic 2025 Type 2 SOC 3 Report.pdf View Anthropic 2025 Type 2 SOC 3 Report.pdf Anthropic Bridge Letter Aug 2",
+        "new": "L2 Report Copy link"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Request",
+        "new": "2 Type Report Request access"
+      },
+      {
+        "op": "replace",
+        "old": "2 Bridge Letter Aug 2026 .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Copy link for Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Request access Anthropic 2026 SOC 2 Bridge Letter Oct 2026 Update .pdf Anthropic 2026 SOC 2 Bridge Letter Oct 2026 New .pdf Copy link for Anthro",
+        "new": "2 Type 2 and CSA STAR L2 Report ISO Anthropic"
+      }
+    ],
+    "source": "anthropic/mythos5-1",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261124T164001Z",
+    "to_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261209T193445Z",
+    "from_sha256": "503a08f5eed9a0528593c5729dbe06434c4e197a4ff4661823a69aa6ebc808c3",
+    "to_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+    "computed_at": "2026-12-09T19:59:51Z"
   },
   "anthropic/trust-center-bundle::provider-live-9af5dc02::captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260819T202531Z>captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260902T061659Z": {
     "verdict": "changed",
@@ -24867,6 +25327,39 @@
     "from_sha256": "23b738a0c99393d53f42af16625479a6706a6db7049fc8259ad725955eeb6442",
     "to_sha256": "efa3c74bb4229b3b2f9ae4c72aff8fc92a127d7699cf4cb8b1e5aa7563fc05cb",
     "computed_at": "2026-11-28T20:18:09Z"
+  },
+  "black-forest-labs/flux-3::provider-live-83752ad3::captures/black-forest-labs__flux-3/provider-live-83752ad3/20261128T195421Z>captures/black-forest-labs__flux-3/provider-live-83752ad3/20261209T193554Z": {
+    "verdict": "changed",
+    "similarity": 0.9055,
+    "word_delta": 68,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Resources Resources Contact Sales",
+        "new": "Resources Resources Resources Blog News, launches and deep dives Creator program Make things with us Dashboard Keys, usage and billing Help desk Support and answers Company About us Who we are Careers Join our team Trust and security Our security practices Contact us Get in touch Program Creators Cr"
+      },
+      {
+        "op": "replace",
+        "old": "2026 Hide PDF FLUX",
+        "new": "2026 View PDF"
+      },
+      {
+        "op": "replace",
+        "old": "FLUX 3 Max FLUX 3 Video FLUX 3 Image FLUX 3",
+        "new": "FLUX 3.1 Video FLUX 3.1 Image FLUX 3 Max FLUX 3"
+      }
+    ],
+    "source": "black-forest-labs/flux-3",
+    "target": "provider-live-83752ad3",
+    "from_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261128T195421Z",
+    "to_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261209T193554Z",
+    "from_sha256": "efa3c74bb4229b3b2f9ae4c72aff8fc92a127d7699cf4cb8b1e5aa7563fc05cb",
+    "to_sha256": "f747e68077952054d26cabf778ccfe902f7877143ca20f6f14f0ffaf79ac7273",
+    "computed_at": "2026-12-09T19:59:50Z"
   },
   "bria-ai/bria::aial-eval-61fc240e::captures/bria-ai__bria/aial-eval-61fc240e/20260916T073106Z>captures/bria-ai__bria/aial-eval-61fc240e/20260930T113209Z": {
     "verdict": "changed",
@@ -64841,6 +65334,29 @@
     "to_sha256": "05091e001dac8a2f99e269efd0280d1d9c565cc7292b85849b3a7f358bcefd7c",
     "computed_at": "2026-12-08T17:52:50Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261208T173925Z>captures/openai__model-catalog/watch-page-0e5ba652/20261209T195304Z": {
+    "verdict": "changed",
+    "similarity": 0.9996,
+    "word_delta": 2,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Git worktrees Codex Cloud",
+        "new": "worktrees Dev box Codex"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261208T173925Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261209T195304Z",
+    "from_sha256": "05091e001dac8a2f99e269efd0280d1d9c565cc7292b85849b3a7f358bcefd7c",
+    "to_sha256": "6b1048f071935af7fb515d9c9e5d611e0688f68675c6a00cdddb6dc24fa22705",
+    "computed_at": "2026-12-09T19:59:51Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,
@@ -70547,6 +71063,29 @@
         "computed_at": "2026-11-25T16:40:54Z"
       }
     ]
+  },
+  "thinking-machines/inkling-small::provider-live-2deffce3::captures/thinking-machines__inkling-small/provider-live-2deffce3/20261125T163250Z>captures/thinking-machines__inkling-small/provider-live-2deffce3/20261209T195141Z": {
+    "verdict": "changed",
+    "similarity": 0.997,
+    "word_delta": 3,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Privacy notice Security Disclosure",
+        "new": "notice Tinker Serving addendum Security"
+      }
+    ],
+    "source": "thinking-machines/inkling-small",
+    "target": "provider-live-2deffce3",
+    "from_dir": "captures/thinking-machines__inkling-small/provider-live-2deffce3/20261125T163250Z",
+    "to_dir": "captures/thinking-machines__inkling-small/provider-live-2deffce3/20261209T195141Z",
+    "from_sha256": "57f9ad8e897b5553f011f41d497059169335fa2cd8d0d2a93fe546bda04887fb",
+    "to_sha256": "3d5835c1897d656144f4fcb4cecbc65f5e0be2da7e1e737efa419e15e9306b75",
+    "computed_at": "2026-12-09T19:59:50Z"
   },
   "thinking-machines/inkling::aial-eval-b530c012::captures/thinking-machines__inkling/aial-eval-b530c012/20260916T075843Z>captures/thinking-machines__inkling/aial-eval-b530c012/20261102T142451Z": {
     "verdict": "changed",
