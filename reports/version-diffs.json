@@ -22823,6 +22823,29 @@
     "to_sha256": "cce37a3339e94facfd3aae6e8ad8585df8ec8d5d4d78ef994772a97ce07f2121",
     "computed_at": "2026-12-09T19:59:51Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261209T195402Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261210T214510Z": {
+    "verdict": "changed",
+    "similarity": 0.9826,
+    "word_delta": 87,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": ". The API",
+        "new": ". Each model s capabilities object also includes async_tools , which reports whether the model supports async tools . With async tools, you answer a slow tool call right away and send its result later. When async_tools.supported is false , a request returns a 400 error if it has the wait_20261101 to"
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261209T195402Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261210T214510Z",
+    "from_sha256": "cce37a3339e94facfd3aae6e8ad8585df8ec8d5d4d78ef994772a97ce07f2121",
+    "to_sha256": "8985d7840229e40e1ffd1107a2fdbcb43e065e5b683be9c672cd6b29e516a4ef",
+    "computed_at": "2026-12-10T21:51:31Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -25360,6 +25383,29 @@
     "from_sha256": "efa3c74bb4229b3b2f9ae4c72aff8fc92a127d7699cf4cb8b1e5aa7563fc05cb",
     "to_sha256": "f747e68077952054d26cabf778ccfe902f7877143ca20f6f14f0ffaf79ac7273",
     "computed_at": "2026-12-09T19:59:50Z"
+  },
+  "black-forest-labs/flux-3::provider-live-83752ad3::captures/black-forest-labs__flux-3/provider-live-83752ad3/20261209T193554Z>captures/black-forest-labs__flux-3/provider-live-83752ad3/20261210T212928Z": {
+    "verdict": "changed",
+    "similarity": 0.9973,
+    "word_delta": 3,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Forest Labs Research",
+        "new": "Forest Labs Robotics Robotics Research"
+      }
+    ],
+    "source": "black-forest-labs/flux-3",
+    "target": "provider-live-83752ad3",
+    "from_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261209T193554Z",
+    "to_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261210T212928Z",
+    "from_sha256": "f747e68077952054d26cabf778ccfe902f7877143ca20f6f14f0ffaf79ac7273",
+    "to_sha256": "62071de34ae915b925e85fe166e1a5a50bf2c547474f54f702d268b266bfbdcd",
+    "computed_at": "2026-12-10T21:51:30Z"
   },
   "bria-ai/bria::aial-eval-61fc240e::captures/bria-ai__bria/aial-eval-61fc240e/20260916T073106Z>captures/bria-ai__bria/aial-eval-61fc240e/20260930T113209Z": {
     "verdict": "changed",
@@ -75327,5 +75373,48 @@
     "from_sha256": "216f104802bc9d73822ca6e6b3c55ccb4428b1ebe97047e47069d17a77d892c8",
     "to_sha256": "88ffbe8b6b081f8de8cca8bb4f4d4800398a3d89d698babf4b6554d01fd6adc8",
     "computed_at": "2026-12-08T17:52:50Z"
+  },
+  "xai/model-catalog::watch-page-905d5d7a::captures/xai__model-catalog/watch-page-905d5d7a/20261208T174042Z>captures/xai__model-catalog/watch-page-905d5d7a/20261210T214543Z": {
+    "verdict": "changed",
+    "similarity": 0.6974,
+    "word_delta": 425,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Grok X Subscription Search K API Console Products Grok Grok Bot Grok Build Status Loading... Resources llms.txt Discord Email support Terms and Policies Get Started Overview Quickstart Grok 4.7",
+        "new": "Bot Grok Search docs K API Console API Console Guides Get started Overview Quickstart Models Grok"
+      },
+      {
+        "op": "replace",
+        "old": "Latest Models Pricing Release Notes Text Text Generation Streaming Reasoning Structured Outputs Image Understanding Multi Agent Best Practices Guide Image Video Overview Image Generation Image Editing Multi-Image Editing Image Prompting Guide Video Generation Video Overview New Image-to-Video Refere",
+        "new": "4.7 Latest Pricing Release notes Text and reasoning Images and video Voice Tools Files and collections Run in production SDKs and integrations Account and help API reference Inference API Collections API Management API Key Information Get started Models"
+      },
+      {
+        "op": "delete",
+        "old": "models grok-4.20 and",
+        "new": "models grok-4. 20 and"
+      },
+      {
+        "op": "insert",
+        "old": "features automatically. Last updated:",
+        "new": "automatically. Previous Quickstart Next Grok 4.7 Was this page helpful Yes No Last"
+      },
+      {
+        "op": "insert",
+        "old": "7, 2026",
+        "new": "2026 Copy for LLM View as Markdown Was this page helpful Yes No"
+      }
+    ],
+    "source": "xai/model-catalog",
+    "target": "watch-page-905d5d7a",
+    "from_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261208T174042Z",
+    "to_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261210T214543Z",
+    "from_sha256": "88ffbe8b6b081f8de8cca8bb4f4d4800398a3d89d698babf4b6554d01fd6adc8",
+    "to_sha256": "a770934462b6ce84fd4cc1e6e44ebfe9d47297e68c048d3f4addd3027de35d73",
+    "computed_at": "2026-12-10T21:51:31Z"
   }
 }

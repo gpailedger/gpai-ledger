@@ -5,11 +5,11 @@
     "aial_head": "5e352608612af45894b4671f99f83f4b51378694"
   },
   "counts": {
-    "published": 81,
+    "published": 82,
     "missing": 49,
     "watch": 12,
     "regulatory": 1,
-    "total": 143
+    "total": 144
   },
   "sources": [
     {
@@ -4504,6 +4504,19 @@
         "left_registry": "2026-11-28"
       },
       "retired": "retired 2026-09-29: the AI Accountability Lab removed its evaluation of the FLUX.2 family entry that day (the file was reused for another model); the four FLUX.2 variants it lists separately stay tracked, and no document of this entry's own had been located"
+    },
+    {
+      "id": "meta/new-model",
+      "provider": "Meta",
+      "model": "New Model",
+      "status": "published",
+      "targets": [],
+      "hub": {
+        "series": "EU AI Act Transparency Reports",
+        "edition": "2026- New Model",
+        "registered": "2026-12-10"
+      },
+      "note": "Meta's transparency hub lists this document as the edition '2026- New Model' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-10). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
     }
   ]
 }

@@ -900,11 +900,15 @@
       {
         "sha256": "f747e68077952054d26cabf778ccfe902f7877143ca20f6f14f0ffaf79ac7273",
         "dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261209T193554Z"
+      },
+      {
+        "sha256": "62071de34ae915b925e85fe166e1a5a50bf2c547474f54f702d268b266bfbdcd",
+        "dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261210T212928Z"
       }
     ],
-    "last_sha256": "f747e68077952054d26cabf778ccfe902f7877143ca20f6f14f0ffaf79ac7273",
-    "last_capture": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261209T193554Z",
-    "last_text_sha256": "dd8993e2c409488915b9c9cb90a670879294b037780638a2657e59904b529284"
+    "last_sha256": "62071de34ae915b925e85fe166e1a5a50bf2c547474f54f702d268b266bfbdcd",
+    "last_capture": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261210T212928Z",
+    "last_text_sha256": "7c07ee56f2ac7d537ff5e119adb9d4ebc3ba4b6d007a2dc474a23af6f772fac3"
   },
   "black-forest-labs/flux-3::aial-archive-f5f612cf": {
     "versions": [
@@ -2681,11 +2685,15 @@
       {
         "sha256": "cce37a3339e94facfd3aae6e8ad8585df8ec8d5d4d78ef994772a97ce07f2121",
         "dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261209T195402Z"
+      },
+      {
+        "sha256": "8985d7840229e40e1ffd1107a2fdbcb43e065e5b683be9c672cd6b29e516a4ef",
+        "dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261210T214510Z"
       }
     ],
-    "last_sha256": "cce37a3339e94facfd3aae6e8ad8585df8ec8d5d4d78ef994772a97ce07f2121",
-    "last_text_sha256": "0a8225555d2c809cb7aa7d526365024d04107d88058910e24d7595ff6f6af51c",
-    "last_capture": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261209T195402Z"
+    "last_sha256": "8985d7840229e40e1ffd1107a2fdbcb43e065e5b683be9c672cd6b29e516a4ef",
+    "last_text_sha256": "221a25921c83de52d1756916a0eda179fb59263ad08d8c2a8ca52fbcb62710d8",
+    "last_capture": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261210T214510Z"
   },
   "mistral-ai/model-catalog::watch-page-de362d33": {
     "versions": [
@@ -2898,11 +2906,15 @@
       {
         "sha256": "88ffbe8b6b081f8de8cca8bb4f4d4800398a3d89d698babf4b6554d01fd6adc8",
         "dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261208T174042Z"
+      },
+      {
+        "sha256": "a770934462b6ce84fd4cc1e6e44ebfe9d47297e68c048d3f4addd3027de35d73",
+        "dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261210T214543Z"
       }
     ],
-    "last_sha256": "88ffbe8b6b081f8de8cca8bb4f4d4800398a3d89d698babf4b6554d01fd6adc8",
-    "last_text_sha256": "f1936c2bf08a54fe1eca546837d31a151a6d10ea6294e2f075840162eeca85a5",
-    "last_capture": "captures/xai__model-catalog/watch-page-905d5d7a/20261208T174042Z"
+    "last_sha256": "a770934462b6ce84fd4cc1e6e44ebfe9d47297e68c048d3f4addd3027de35d73",
+    "last_text_sha256": "3710985f3ce88f3bf2f6129a9bf78e6bd28a8ba43bdc0db4e6969f7cf9084415",
+    "last_capture": "captures/xai__model-catalog/watch-page-905d5d7a/20261210T214543Z"
   },
   "microsoft/model-catalog::watch-page-72b310dd": {
     "versions": [
@@ -25175,5 +25187,17 @@
     "last_sha256": "72bb3a0f0f2ba92a8e47a090c36a3e2a788eccc4d4c0abf97ae94323ad584c41",
     "last_text_sha256": "8757d7a3117c8403304f22cbc58bab06c5550116ba5c6629712407a32abe6e61",
     "last_capture": "captures/swiss-ai-initiative__apertus-1-5/aial-archive-78f176df/20261128T193302Z"
+  },
+  "meta/new-model::provider-live-88cfebc7": {
+    "versions": [
+      {
+        "sha256": "6297bb468adfe00b2e06ba3b360fb0411f3d2e375438837d4bd2065e0ea54fee",
+        "dir": "captures/meta__new-model/provider-live-88cfebc7/20261210T214644Z"
+      }
+    ],
+    "last_sha256": "6297bb468adfe00b2e06ba3b360fb0411f3d2e375438837d4bd2065e0ea54fee",
+    "last_text_sha256": "fcf71dc9ffb25573a0aa0901d3ec5cfc909d60fbe601af9fe2f8f118fa5cbef5",
+    "managed": "meta_hub",
+    "last_capture": "captures/meta__new-model/provider-live-88cfebc7/20261210T214644Z"
   }
 }

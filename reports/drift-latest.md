@@ -1,4 +1,4 @@
-# Live-vs-archive drift — 2026-12-09
+# Live-vs-archive drift — 2026-12-10
 
 | Model | Verdict | Similarity / note | Newest vs previous version |
 |---|---|---|---|
@@ -25,6 +25,7 @@
 | Pleias 1.0 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Muse Ember | incomplete | live=1 archive=n | — |
 | Muse Wonder | incomplete | live=1 archive=n | — |
+| New Model | incomplete | live=1 archive=n | — |
 | Phi-4 Multimodal Instruct | incomplete | live=1 archive=n | — |
 | Phi 4 Reasoning Vision 15B | incomplete | live=1 archive=n | — |
 | Midjourney Image and Video family of models | incomplete | live=0 archive=y | — |
