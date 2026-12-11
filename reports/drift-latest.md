@@ -1,9 +1,10 @@
-# Live-vs-archive drift — 2026-12-10
+# Live-vs-archive drift — 2026-12-11
 
 | Model | Verdict | Similarity / note | Newest vs previous version |
 |---|---|---|---|
 | Adobe Firefly | DRIFT-CANDIDATE | 0.9604 | changed (67 word(s)) |
 | Command A+ | DRIFT-CANDIDATE | 0.9581 | single version |
+| Domyn Large | DRIFT-CANDIDATE | in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy) | changed (21 word(s)) |
 | FastwebMIIA | DRIFT-CANDIDATE | 0.6103 | single version |
 | Muse Image | DRIFT-CANDIDATE | 0.9934 | changed (3 word(s), 5 moved) |
 | Muse Spark | DRIFT-CANDIDATE | 0.9902 | changed (10 word(s)) |
@@ -37,7 +38,6 @@
 | Hy3 | incomplete | live=0 archive=y | — |
 | Nova 2 Lite | same-content | 1.0 | single version |
 | Inkling | same-content | 1.0 | single version |
-| Domyn Large | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
 | SmolLM3-3B | capture-method-change | compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit | capture method changed (not comparable) |
 | Claude Haiku 5.5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |
 | Claude Mythos 5 / Claude Fable 5 | bundle-covered | document tracked at file level inside the anthropic/trust-center-bundle capture (inner per-file SHA-256s); the portal watch covers listing changes | — |

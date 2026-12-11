@@ -1,0 +1,55 @@
+{
+  "source_id": "domyn/domyn",
+  "provider": "Domyn",
+  "model": "Domyn Large",
+  "target_kind": "provider-live",
+  "sha256": "e1a03c7ec22e216a31a91bf32f3ab85432ba6ca981a9e8e329331a45f43e56f0",
+  "size_bytes": 177769,
+  "stored_as": "raw.html",
+  "text_sha256": "d2e5c8b4618295b20f3753a1bf1e32afb9d5de7670f08a94d5b869bce15b9e24",
+  "doc_links_sha256": null,
+  "extraction_notes": [
+    "in-page summary: the page's header, navigation and footer are not part of the extracted text"
+  ],
+  "http": {
+    "url": "https://www.domyn.com/summary-of-training-data/domyn-large",
+    "final_url": "https://www.domyn.com/summary-of-training-data/domyn-large",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": "Fri, 11 Dec 2026 22:37:25 GMT",
+    "content_length": "177769",
+    "fetched_at": "2026-12-11T22:37:33Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 3,
+    "consent_dismissed": "Decline",
+    "consent_nodes_removed": 1,
+    "frames_captured": []
+  },
+  "prior_sha256": "2a9c8cbb812369ee0ba8f46d17114404b1bc43f2f4a0b2b7acd0639f4b6e045c",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261211223738/https://www.domyn.com/summary-of-training-data/domyn-large",
+    "snapshot_ts": "20261211223738",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-9f3b03f6690c5152cf5ac250d253350d4034c4bf",
+    "via": "spn2",
+    "requested_at": "2026-12-11T22:37:33Z",
+    "at": "2026-12-11T22:37:50Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-11T22:37:55Z"
+  }
+}

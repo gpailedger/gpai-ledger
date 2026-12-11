@@ -445,29 +445,68 @@
   {
     "id": "domyn/domyn",
     "model": "Domyn Large",
-    "verdict": "capture-method-change",
-    "similarity": 0.9864,
+    "verdict": "DRIFT-CANDIDATE",
+    "similarity": 0.9912,
     "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
     "same_tool": true,
     "basis": "self-history",
-    "note": "compared captures were made with different capture methods (rendering/frame/consent handling changed between them) — not evidence of a provider edit",
+    "note": "in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy)",
     "self_history": {
-      "verdict": "method-changed",
-      "similarity": 0.9864,
-      "word_delta": 44,
+      "verdict": "changed",
+      "similarity": 0.9912,
+      "word_delta": 21,
       "moved_words": 0,
       "changes": [
         {
+          "op": "replace",
+          "old": "Domyn Large Domyn Large launches on Microsoft Foundry Read more Summary of",
+          "new": "Large Skip to main content Domyn Edge, the best-performing fully open 4B model. Read the announcement Summary"
+        },
+        {
+          "op": "replace",
+          "old": "respected. 2025 Domyn",
+          "new": "respected. 2026 Domyn"
+        },
+        {
+          "op": "replace",
+          "old": "English Products Agents Platform AI Sentinel Technology Models Supercomputer Legal Terms",
+          "new": "English Operating System Agents Platform Models Supercomputer Governance Research Research Papers Legal"
+        },
+        {
           "op": "delete",
-          "old": "it English Italian This website uses cookies This website uses cookies to improve user experience. By using our website you consent to all cookies in accordance with our Cookie Policy. Read more Strictly necessary Performance Targeting Functionality Accept all Decline all Show details Hide details",
-          "new": "Notes it"
+          "old": "News Research Media",
+          "new": "Blog News Media Kit"
         }
       ],
       "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
       "same_tool": true,
-      "from_dir": "captures/domyn__domyn/provider-live-81f159b9/20260817T082545Z",
-      "to_dir": "captures/domyn__domyn/provider-live-81f159b9/20260818T170156Z"
-    }
+      "from_dir": "captures/domyn__domyn/provider-live-81f159b9/20260818T170156Z",
+      "to_dir": "captures/domyn__domyn/provider-live-81f159b9/20261211T223733Z"
+    },
+    "word_delta": 21,
+    "moved_words": 0,
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Domyn Large Domyn Large launches on Microsoft Foundry Read more Summary of",
+        "new": "Large Skip to main content Domyn Edge, the best-performing fully open 4B model. Read the announcement Summary"
+      },
+      {
+        "op": "replace",
+        "old": "respected. 2025 Domyn",
+        "new": "respected. 2026 Domyn"
+      },
+      {
+        "op": "replace",
+        "old": "English Products Agents Platform AI Sentinel Technology Models Supercomputer Legal Terms",
+        "new": "English Operating System Agents Platform Models Supercomputer Governance Research Research Papers Legal"
+      },
+      {
+        "op": "delete",
+        "old": "News Research Media",
+        "new": "Blog News Media Kit"
+      }
+    ]
   },
   {
     "id": "fastweb/fastwebmiia",
