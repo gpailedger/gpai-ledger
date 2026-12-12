@@ -1,0 +1,47 @@
+{
+  "source_id": "anthropic/claude-sonnet-5",
+  "provider": "Anthropic",
+  "model": "Claude Sonnet 5",
+  "target_kind": "provider-live",
+  "sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+  "size_bytes": 294316,
+  "stored_as": "raw.html",
+  "text_sha256": "2eb86f7ebc1b68a27315ebd2aecb1018902fa3988acbefd17bcd491881990f0d",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://trust.anthropic.com/resources",
+    "final_url": "https://trust.anthropic.com/resources",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "294316",
+    "fetched_at": "2026-12-12T21:21:28Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
+  "wayback": {
+    "ok": false,
+    "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
+    "via": "spn2",
+    "requested_at": "2026-12-12T21:26:15Z",
+    "at": "2026-12-12T21:28:15Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-12T21:28:20Z"
+  }
+}

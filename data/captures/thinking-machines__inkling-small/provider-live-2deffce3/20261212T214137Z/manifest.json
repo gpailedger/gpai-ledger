@@ -1,0 +1,47 @@
+{
+  "source_id": "thinking-machines/inkling-small",
+  "provider": "Thinking Machines",
+  "model": "Inkling Small",
+  "target_kind": "provider-live",
+  "sha256": "c9d4cae7f2d6e74f2c75a36f4e2cd162948f8a0996ab36a25ef4c39ff4246b12",
+  "size_bytes": 89135,
+  "stored_as": "raw.html",
+  "text_sha256": "231c0babf5390c6eb1100c3ce57791d77928df63ff46ec1169c335d8c9fad899",
+  "doc_links_sha256": "79cbf1c92e6b919a3ac2a0cdec6960ccb045c2c0238870bd48901526475c6056",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://thinkingmachines.ai/training-data-documentation/",
+    "final_url": "https://thinkingmachines.ai/training-data-documentation/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "89135",
+    "fetched_at": "2026-12-12T21:41:37Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "3d5835c1897d656144f4fcb4cecbc65f5e0be2da7e1e737efa419e15e9306b75",
+  "wayback": {
+    "ok": false,
+    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f7e4a7aea20>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+    "via": "spn2",
+    "requested_at": "2026-12-12T21:41:37Z",
+    "at": "2026-12-12T21:43:37Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-12T21:43:41Z"
+  }
+}

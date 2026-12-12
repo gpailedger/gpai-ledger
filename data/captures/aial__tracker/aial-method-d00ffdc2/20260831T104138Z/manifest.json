@@ -35,5 +35,12 @@
     ],
     "errors": [],
     "at": "2026-08-31T10:41:43Z"
+  },
+  "wayback": {
+    "ok": false,
+    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f91f16cb0e0>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+    "via": "spn2",
+    "requested_at": "2026-12-12T22:17:50Z",
+    "at": "2026-12-12T22:19:50Z"
   }
 }
