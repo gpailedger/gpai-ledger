@@ -38,9 +38,21 @@
   },
   "wayback": {
     "ok": false,
-    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f91f16b6ed0>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+    "status_code": 200,
+    "spn_status": 200,
+    "error": "Please try again in ~1 min. Crawling this host is paused because they notified us that they are overloaded right now.",
+    "answered": true,
     "via": "spn2",
-    "requested_at": "2026-12-12T22:13:02Z",
-    "at": "2026-12-12T22:15:02Z"
-  }
+    "requested_at": "2026-12-13T21:26:10Z",
+    "at": "2026-12-13T21:26:15Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /save (Caused by ConnectTimeoutError(<HTTPSConnection(host='web.archive.org', port=443) at 0x7f91f16b6ed0>, 'Connection to web.archive.org timed out. (connect timeout=120)'))\"))",
+      "via": "spn2",
+      "requested_at": "2026-12-12T22:13:02Z",
+      "at": "2026-12-12T22:15:02Z"
+    }
+  ]
 }
