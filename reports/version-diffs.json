@@ -11738,6 +11738,39 @@
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:14Z"
   },
+  "anthropic/claude-haiku-5-5::provider-live-e8cea877::captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261212T212129Z>captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261214T234806Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-haiku-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261212T212129Z",
+    "to_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261214T234806Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:23Z"
+  },
   "anthropic/claude-mythos-5-fable-5::aial-eval-a92f063d::captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20260916T072549Z>captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20261102T135353Z": {
     "verdict": "changed",
     "similarity": 0.9982,
@@ -13272,6 +13305,39 @@
     "from_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:12Z"
+  },
+  "anthropic/claude-mythos-5-fable-5::provider-live-e8cea877::captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261212T212200Z>captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261214T234841Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-mythos-5-fable-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261212T212200Z",
+    "to_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261214T234841Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:22Z"
   },
   "anthropic/claude-mythos-preview::aial-eval-66991146::captures/anthropic__claude-mythos-preview/aial-eval-66991146/20260916T072605Z>captures/anthropic__claude-mythos-preview/aial-eval-66991146/20261102T135410Z": {
     "verdict": "changed",
@@ -14835,6 +14901,39 @@
     "from_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:12Z"
+  },
+  "anthropic/claude-mythos-preview::provider-live-e8cea877::captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261212T212220Z>captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261214T234904Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-mythos-preview",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261212T212220Z",
+    "to_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261214T234904Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:22Z"
   },
   "anthropic/claude-opus-4-1::aial-eval-page-d8efef16::captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T103131Z>captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T111139Z": {
     "verdict": "identical-text",
@@ -16651,6 +16750,39 @@
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:13Z"
   },
+  "anthropic/claude-opus-4-7::provider-live-e8cea877::captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261212T212245Z>captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261214T234933Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-7",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261212T212245Z",
+    "to_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261214T234933Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:22Z"
+  },
   "anthropic/claude-opus-4-8::aial-eval-ccf24ea3::captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20260916T072714Z>captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20261102T135449Z": {
     "verdict": "changed",
     "similarity": 0.9964,
@@ -18298,6 +18430,39 @@
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:13Z"
   },
+  "anthropic/claude-opus-4-8::provider-live-e8cea877::captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261212T212305Z>captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261214T234956Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-8",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261212T212305Z",
+    "to_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261214T234956Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:22Z"
+  },
   "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261128T190955Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261209T193319Z": {
     "verdict": "changed",
     "similarity": 0.9669,
@@ -18418,6 +18583,39 @@
     "from_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:14Z"
+  },
+  "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261212T212326Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261214T235020Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-opus-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261212T212326Z",
+    "to_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261214T235020Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:23Z"
   },
   "anthropic/claude-opus-5::aial-eval-5dbb196d::captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20260916T072732Z>captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20261102T135508Z": {
     "verdict": "changed",
@@ -20065,6 +20263,39 @@
     "from_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:13Z"
+  },
+  "anthropic/claude-opus-5::provider-live-e8cea877::captures/anthropic__claude-opus-5/provider-live-e8cea877/20261212T212351Z>captures/anthropic__claude-opus-5/provider-live-e8cea877/20261214T235044Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-opus-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261212T212351Z",
+    "to_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261214T235044Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:23Z"
   },
   "anthropic/claude-sonnet-4-5::aial-eval-page-f97f1e34::captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T103210Z>captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T111221Z": {
     "verdict": "identical-text",
@@ -21824,6 +22055,39 @@
     "from_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:13Z"
+  },
+  "anthropic/claude-sonnet-5::provider-live-e8cea877::captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261212T212615Z>captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261214T235111Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/claude-sonnet-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261212T212615Z",
+    "to_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261214T235111Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:23Z"
   },
   "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20260819T150334Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20260821T111045Z": {
     "verdict": "changed",
@@ -24509,6 +24773,39 @@
     "from_sha256": "d8682a644040655086e5bfd05dd9e7fcc066012245c4d54e756d5013d4270f81",
     "to_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "computed_at": "2026-12-12T22:22:14Z"
+  },
+  "anthropic/mythos5-1::provider-live-e8cea877::captures/anthropic__mythos5-1/provider-live-e8cea877/20261212T212830Z>captures/anthropic__mythos5-1/provider-live-e8cea877/20261214T235141Z": {
+    "verdict": "changed",
+    "similarity": 0.9977,
+    "word_delta": 10,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources Subprocessors FAQ Updates SOC",
+        "new": "Resources 72 SOC"
+      },
+      {
+        "op": "insert",
+        "old": "Documents SOC 2",
+        "new": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2"
+      }
+    ],
+    "source": "anthropic/mythos5-1",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261212T212830Z",
+    "to_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261214T235141Z",
+    "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
+    "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "computed_at": "2026-12-15T00:42:23Z"
   },
   "anthropic/trust-center-bundle::provider-live-9af5dc02::captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260819T202531Z>captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260902T061659Z": {
     "verdict": "changed",
@@ -66199,6 +66496,64 @@
     "to_sha256": "4a53ce1b9206ef94f6de28c7331ab38f5ceb91ecce8def1faf740f70a18a6be3",
     "computed_at": "2026-12-11T23:04:36Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261211T225641Z>captures/openai__model-catalog/watch-page-0e5ba652/20261215T000359Z": {
+    "verdict": "changed",
+    "similarity": 0.9921,
+    "word_delta": 43,
+    "moved_words": 2,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Use ChatGPT",
+        "new": "Use ChatGPT"
+      },
+      {
+        "op": "insert",
+        "old": "Primary navigation API ChatGPT",
+        "new": "navigation Home API"
+      },
+      {
+        "op": "replace",
+        "old": "with Work Meet",
+        "new": "with ChatGPT for work Meet"
+      },
+      {
+        "op": "insert",
+        "old": "Computer use Voice",
+        "new": "Computer use Skydive Voice"
+      },
+      {
+        "op": "delete",
+        "old": "ChatGPT Work Overview",
+        "new": "setup ChatGPT Overview Cloud"
+      },
+      {
+        "op": "insert",
+        "old": "Education Home Videos",
+        "new": "Education Home Courses Walkthroughs Training by role Business users Builders Admins Training by product ChatGPT Codex Dots Sites API Platform Home"
+      },
+      {
+        "op": "insert",
+        "old": "posts Recent Evaluating and",
+        "new": "Recent Building a photorealistic browser game with GPT-6.3 Astra Evaluating"
+      },
+      {
+        "op": "delete",
+        "old": "Ultrafast Time awareness and async input for personal agents Topics General",
+        "new": "Ultrafast Topics General"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261211T225641Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261215T000359Z",
+    "from_sha256": "4a53ce1b9206ef94f6de28c7331ab38f5ceb91ecce8def1faf740f70a18a6be3",
+    "to_sha256": "251f63dd3657451440b35aaef07b316f6a9805bda97d1fc1ef32b105c4b1f238",
+    "computed_at": "2026-12-15T00:42:23Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,
@@ -66840,6 +67195,39 @@
     ],
     "changes_withheld": true
   },
+  "pleias/baguettotron::provider-live-b118efc2::captures/pleias__baguettotron/provider-live-b118efc2/20260913T124928Z>captures/pleias__baguettotron/provider-live-b118efc2/20261215T000115Z": {
+    "verdict": "changed",
+    "similarity": 0.3543,
+    "word_delta": 87,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Pleias Products Blog Research About Careers Book a demo Products Common Corpus Synth Stratum Blog Research About Careers Book a demo All",
+        "new": "Pleias For Enterprises For AI Labs Research Blog Research papers Blog About Contact Us Home For Enterprises For AI Labs Research Blog Research papers Blog About Careers Contact Contact Us Explore on HuggingFace All summaries"
+      },
+      {
+        "op": "replace",
+        "old": "and Monad Contact Station F, 5 Parv. Alan Turing 75013, Paris contact@pleias.fr LinkedIn GitHub HuggingFace 2026 Pleias. All rights reserved products Stratum Synth Common Corpus research HuggingFace Github Datasets Papers company Contact Partners Use Cases Blog / News Team About legal GDPR Notice Co",
+        "new": "Monad For Enterprises Synth platform Use cases Book a demo For AI Labs Licensed data Synthetic environments Ask for samples Research Blog Papers Blog Open releases Company About Team Careers Contact contact@pleias.fr 104 Boulevard de Sébastopol 75003 Paris, France 2026 Pleias."
+      },
+      {
+        "op": "insert",
+        "old": "GitHub HuggingFace",
+        "new": "Face Legal"
+      }
+    ],
+    "source": "pleias/baguettotron",
+    "target": "provider-live-b118efc2",
+    "from_dir": "captures/pleias__baguettotron/provider-live-b118efc2/20260913T124928Z",
+    "to_dir": "captures/pleias__baguettotron/provider-live-b118efc2/20261215T000115Z",
+    "from_sha256": "97b0bdbfd78b51a299ec30d37e59938c891d9ee7922133e861ed715b55d96583",
+    "to_sha256": "17ce2f58b9cd60783f6cec690c85b7ad2e7a605de1519983bfc275c3b198fa3c",
+    "computed_at": "2026-12-15T00:42:23Z"
+  },
   "pleias/pleias::aial-eval-045b7d15::captures/pleias__pleias/aial-eval-045b7d15/20260913T125153Z>captures/pleias__pleias/aial-eval-045b7d15/20261102T142152Z": {
     "verdict": "changed",
     "similarity": 0.9135,
@@ -66923,6 +67311,39 @@
       }
     ],
     "changes_withheld": true
+  },
+  "pleias/pleias::provider-live-ab7e758d::captures/pleias__pleias/provider-live-ab7e758d/20260913T125030Z>captures/pleias__pleias/provider-live-ab7e758d/20261215T000155Z": {
+    "verdict": "changed",
+    "similarity": 0.3415,
+    "word_delta": 87,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Pleias Products Blog Research About Careers Book a demo Products Common Corpus Synth Stratum Blog Research About Careers Book a demo All",
+        "new": "Pleias For Enterprises For AI Labs Research Blog Research papers Blog About Contact Us Home For Enterprises For AI Labs Research Blog Research papers Blog About Careers Contact Contact Us Explore on HuggingFace All summaries"
+      },
+      {
+        "op": "replace",
+        "old": "and Monad Contact Station F, 5 Parv. Alan Turing 75013, Paris contact@pleias.fr LinkedIn GitHub HuggingFace 2026 Pleias. All rights reserved products Stratum Synth Common Corpus research HuggingFace Github Datasets Papers company Contact Partners Use Cases Blog / News Team About legal GDPR Notice Co",
+        "new": "Monad For Enterprises Synth platform Use cases Book a demo For AI Labs Licensed data Synthetic environments Ask for samples Research Blog Papers Blog Open releases Company About Team Careers Contact contact@pleias.fr 104 Boulevard de Sébastopol 75003 Paris, France 2026 Pleias."
+      },
+      {
+        "op": "insert",
+        "old": "GitHub HuggingFace",
+        "new": "Face Legal"
+      }
+    ],
+    "source": "pleias/pleias",
+    "target": "provider-live-ab7e758d",
+    "from_dir": "captures/pleias__pleias/provider-live-ab7e758d/20260913T125030Z",
+    "to_dir": "captures/pleias__pleias/provider-live-ab7e758d/20261215T000155Z",
+    "from_sha256": "0a8729c80456027228950647b5ef863dc4372627e5de01e06675b068fd51dda3",
+    "to_sha256": "8bdf9cfcd32b39ddce1c0688adbb7e8dd5f30c6b302be802284fb07f7561493c",
+    "computed_at": "2026-12-15T00:42:23Z"
   },
   "servicenow/apriel-1-5::aial-eval-history-b13b7a17::captures/servicenow__apriel-1-5/aial-eval-history-b13b7a17/20260829T183941Z>captures/servicenow__apriel-1-5/aial-eval-history-b13b7a17/20260829T184241Z": {
     "verdict": "changed",

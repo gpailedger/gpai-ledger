@@ -37,10 +37,25 @@
     "at": "2026-08-31T10:52:12Z"
   },
   "wayback": {
-    "ok": false,
-    "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261215003252/https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/88b2003e52dacea4e9db498aea8854067d870021/public/detailed-overview.html",
+    "snapshot_ts": "20261215003252",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-606758fc75eae37f474c1dab8044a498d15570e0",
     "via": "spn2",
-    "requested_at": "2026-12-13T21:30:51Z",
-    "at": "2026-12-13T21:32:51Z"
-  }
+    "requested_at": "2026-12-15T00:32:47Z",
+    "at": "2026-12-15T00:32:58Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
+      "via": "spn2",
+      "requested_at": "2026-12-13T21:30:51Z",
+      "at": "2026-12-13T21:32:51Z"
+    }
+  ]
 }

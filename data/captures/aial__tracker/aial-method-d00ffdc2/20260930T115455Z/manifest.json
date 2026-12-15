@@ -35,5 +35,13 @@
     ],
     "errors": [],
     "at": "2026-09-30T11:55:00Z"
+  },
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save/status/spn2-ca010b8d46dd93069d17e97e745a46615e903ab0 (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "job_id": "spn2-ca010b8d46dd93069d17e97e745a46615e903ab0",
+    "via": "spn2",
+    "requested_at": "2026-12-15T00:39:13Z",
+    "at": "2026-12-15T00:40:02Z"
   }
 }
