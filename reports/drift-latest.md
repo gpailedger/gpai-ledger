@@ -1,4 +1,4 @@
-# Live-vs-archive drift — 2026-12-15
+# Live-vs-archive drift — 2026-12-16
 
 | Model | Verdict | Similarity / note | Newest vs previous version |
 |---|---|---|---|
@@ -6,7 +6,7 @@
 | Command A+ | DRIFT-CANDIDATE | 0.9581 | single version |
 | Domyn Large | DRIFT-CANDIDATE | in-page document: compared to its own previous capture (cross-format archive comparison is structurally noisy) | changed (21 word(s)) |
 | FastwebMIIA | DRIFT-CANDIDATE | 0.6103 | single version |
-| Muse Image | DRIFT-CANDIDATE | 0.9934 | changed (3 word(s), 5 moved) |
+| Muse Image | DRIFT-CANDIDATE | 0.9759 | changed (49 word(s), 5 moved) |
 | Muse Spark | DRIFT-CANDIDATE | 0.9902 | changed (10 word(s)) |
 | Kolibri-1 | near-identical | 0.9992 — 7 word(s) differ | changed (7 word(s)) |
 | Muse Glimmer | near-identical | 0.9968 — 12 word(s) differ, 2 moved | changed (12 word(s), 2 moved) |

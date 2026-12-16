@@ -1,0 +1,51 @@
+{
+  "source_id": "meta/muse-image",
+  "provider": "Meta",
+  "model": "Muse Image",
+  "target_kind": "provider-live",
+  "sha256": "44bd686c95dab1f2d730ad9f71bf99e1af87dd6b2f3a51aad4b71d3138b6eea8",
+  "size_bytes": 204453,
+  "stored_as": "raw.pdf",
+  "text_sha256": "20db757832fb2c45a271be0fba0dbf46d7fa8148e06fd259626b051beb69fba7",
+  "extraction_notes": [
+    "fetched via signed CDN URL embedded in transparency hub JSON; stable key = hub edition label (CDN path rotates per re-issue)",
+    {
+      "stable_base": "/m1/v/t0.84174-6/AQNg42KXjdGn8vALVvts1io_yVZxIwhHd13tVHzCrWRcNRFIEfLPEUXAMytK4zv25oqjkdQ1jZYyq3RSXvnDVi31ZuSSpUOACCLq9Fof-nJ6kATc04x7IVqGYLKHEYPVBG3NoigKyEzbUvxuEhbLax57HN_LJjCua75S-nlrNA",
+      "hub_period": "2026 - Muse Image",
+      "edition_key": "meta-hub:2026 - Muse Image"
+    }
+  ],
+  "http": {
+    "url": "https://scontent-sea5-1.xx.fbcdn.net/m1/v/t0.84174-6/AQNg42KXjdGn8vALVvts1io_yVZxIwhHd13tVHzCrWRcNRFIEfLPEUXAMytK4zv25oqjkdQ1jZYyq3RSXvnDVi31ZuSSpUOACCLq9Fof-nJ6kATc04x7IVqGYLKHEYPVBG3NoigKyEzbUvxuEhbLax57HN_LJjCua75S-nlrNA?_nc_gid=2eOGkGOT9GuB8UeEBU16Kw&_nc_oc=AdoLA0jeifuH_Ar8bBhsJmWCCb2spR0IFrM9KNtr2rqmJN4d8PnF7E9ccl5Wkte5Zmk&ccb=10-5&oh=00_AQWJh5615fMMVfA7261BsMo4FGp-qK_lkBhJTZ_F3jhuUA&oe=6B23C035&_nc_sid=68f2c3",
+    "final_url": "https://scontent-sea5-1.xx.fbcdn.net/m1/v/t0.84174-6/AQNg42KXjdGn8vALVvts1io_yVZxIwhHd13tVHzCrWRcNRFIEfLPEUXAMytK4zv25oqjkdQ1jZYyq3RSXvnDVi31ZuSSpUOACCLq9Fof-nJ6kATc04x7IVqGYLKHEYPVBG3NoigKyEzbUvxuEhbLax57HN_LJjCua75S-nlrNA?_nc_gid=2eOGkGOT9GuB8UeEBU16Kw&_nc_oc=AdoLA0jeifuH_Ar8bBhsJmWCCb2spR0IFrM9KNtr2rqmJN4d8PnF7E9ccl5Wkte5Zmk&ccb=10-5&oh=00_AQWJh5615fMMVfA7261BsMo4FGp-qK_lkBhJTZ_F3jhuUA&oe=6B23C035&_nc_sid=68f2c3",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "-8267615928546970533",
+    "last_modified": null,
+    "content_length": "204453",
+    "fetched_at": "2026-12-16T02:11:27Z"
+  },
+  "prior_sha256": "b92bd1861b8ffc998a63c9610494231693676cffa57b5a2ff241fd89acad864d",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 302,
+    "snapshot": "https://web.archive.org/web/20261216021128/https://scontent-sea5-1.xx.fbcdn.net/m1/v/t0.84174-6/AQNg42KXjdGn8vALVvts1io_yVZxIwhHd13tVHzCrWRcNRFIEfLPEUXAMytK4zv25oqjkdQ1jZYyq3RSXvnDVi31ZuSSpUOACCLq9Fof-nJ6kATc04x7IVqGYLKHEYPVBG3NoigKyEzbUvxuEhbLax57HN_LJjCua75S-nlrNA?_nc_gid=2eOGkGOT9GuB8UeEBU16Kw&_nc_oc=AdoLA0jeifuH_Ar8bBhsJmWCCb2spR0IFrM9KNtr2rqmJN4d8PnF7E9ccl5Wkte5Zmk&ccb=10-5&oh=00_AQWJh5615fMMVfA7261BsMo4FGp-qK_lkBhJTZ_F3jhuUA&oe=6B23C035&_nc_sid=68f2c3",
+    "requested_at": "2026-12-16T02:11:28Z",
+    "at": "2026-12-16T02:11:42Z",
+    "fresh": true,
+    "snapshot_ts": "20261216021128",
+    "same_url": true
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-16T02:11:47Z"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "source_id": "pleias/pleias",
+  "provider": "Pleias",
+  "model": "Pleias 1.0",
+  "target_kind": "provider-live",
+  "sha256": "50054347f2da4edb4676009f180ed3dccfe3466eb95e4aa9c3548432cdd704cc",
+  "size_bytes": 12416,
+  "stored_as": "raw.html",
+  "text_sha256": "26dea5b05b004462c5c4a704d735714d4b3739b894ecf8ba50d798116232fac7",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://pleias.ai/training-content/pleias-1",
+    "final_url": "https://pleias.ai/training-content/pleias-1",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-12-16T02:05:59Z"
+  },
+  "prior_sha256": "8bdf9cfcd32b39ddce1c0688adbb7e8dd5f30c6b302be802284fb07f7561493c",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261216020609/https://pleias.ai/training-content/pleias-1",
+    "snapshot_ts": "20261216020609",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-335db5325e150fe40fdb21711acb04bbecdac0e8",
+    "via": "spn2",
+    "requested_at": "2026-12-16T02:06:00Z",
+    "at": "2026-12-16T02:06:26Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-16T02:06:30Z"
+  }
+}
