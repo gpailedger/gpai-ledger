@@ -1,0 +1,47 @@
+{
+  "source_id": "anthropic/model-catalog",
+  "provider": "Anthropic",
+  "model": "Model catalog (developer docs)",
+  "target_kind": "watch-page",
+  "sha256": "6472520e103d9a59483ab0d04b10f84119f47ea935a177d26c9c97b551162b2e",
+  "size_bytes": 658516,
+  "stored_as": "raw.html",
+  "text_sha256": "e9a79d185e4408e119ade0146bfacf0e3479e6330c79b99817446980995e0752",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "final_url": "https://platform.claude.com/docs/en/models/overview",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2026-12-17T12:30:37Z"
+  },
+  "prior_sha256": "8985d7840229e40e1ffd1107a2fdbcb43e065e5b683be9c672cd6b29e516a4ef",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261217123046/https://platform.claude.com/docs/en/models/overview",
+    "snapshot_ts": "20261217123046",
+    "fresh": true,
+    "same_url": false,
+    "job_id": "spn2-1779fb13f4a2c9ab84229e7a3aa9cba1b1b11340",
+    "via": "spn2",
+    "requested_at": "2026-12-17T12:30:37Z",
+    "at": "2026-12-17T12:30:59Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-17T12:31:05Z"
+  }
+}

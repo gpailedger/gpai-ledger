@@ -1,0 +1,53 @@
+{
+  "source_id": "anthropic/claude-mythos-preview",
+  "provider": "Anthropic",
+  "model": "Claude Mythos Preview",
+  "target_kind": "provider-live",
+  "sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+  "size_bytes": 299356,
+  "stored_as": "raw.html",
+  "text_sha256": "fc7797ff51fb6120805e8ac50df50591d42e4344a73c4aa42fc5bc3e7d06a753",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://trust.anthropic.com/resources",
+    "final_url": "https://trust.anthropic.com/resources",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "299356",
+    "fetched_at": "2026-12-17T12:12:49Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261217121314/https://trust.anthropic.com/resources",
+    "snapshot_ts": "20261217121314",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-860dce7cff4f5e89188c16a41828ee4f2ff40665",
+    "via": "spn2",
+    "requested_at": "2026-12-17T12:14:09Z",
+    "at": "2026-12-17T12:14:19Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-17T12:14:25Z"
+  }
+}

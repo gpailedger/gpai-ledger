@@ -37,11 +37,17 @@
     "at": "2026-11-04T13:55:57Z"
   },
   "wayback": {
-    "ok": false,
-    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261217130318/https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/bcfe12438ea3a9e900876c323cfff13a5c5f8d1c/public/detailed-overview.html",
+    "snapshot_ts": "20261217130318",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-5faef047756445671e5b6c18ad088a3b0b0b1543",
     "via": "spn2",
-    "requested_at": "2026-12-16T17:17:25Z",
-    "at": "2026-12-16T17:17:50Z"
+    "requested_at": "2026-12-17T13:03:13Z",
+    "at": "2026-12-17T13:03:23Z"
   },
   "wayback_attempts": [
     {
@@ -51,6 +57,13 @@
       "via": "spn2",
       "requested_at": "2026-12-16T02:19:26Z",
       "at": "2026-12-16T02:21:37Z"
+    },
+    {
+      "ok": false,
+      "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+      "via": "spn2",
+      "requested_at": "2026-12-16T17:17:25Z",
+      "at": "2026-12-16T17:17:50Z"
     }
   ]
 }

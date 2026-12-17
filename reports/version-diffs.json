@@ -11771,6 +11771,49 @@
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:23Z"
   },
+  "anthropic/claude-haiku-5-5::provider-live-e8cea877::captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261214T234806Z>captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261217T121249Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-haiku-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261214T234806Z",
+    "to_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261217T121249Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:33Z"
+  },
   "anthropic/claude-mythos-5-fable-5::aial-eval-a92f063d::captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20260916T072549Z>captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20261102T135353Z": {
     "verdict": "changed",
     "similarity": 0.9982,
@@ -13338,6 +13381,49 @@
     "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:22Z"
+  },
+  "anthropic/claude-mythos-5-fable-5::provider-live-e8cea877::captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261214T234841Z>captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261217T121344Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-mythos-5-fable-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261214T234841Z",
+    "to_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261217T121344Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:30Z"
   },
   "anthropic/claude-mythos-preview::aial-eval-66991146::captures/anthropic__claude-mythos-preview/aial-eval-66991146/20260916T072605Z>captures/anthropic__claude-mythos-preview/aial-eval-66991146/20261102T135410Z": {
     "verdict": "changed",
@@ -14934,6 +15020,49 @@
     "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:22Z"
+  },
+  "anthropic/claude-mythos-preview::provider-live-e8cea877::captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261214T234904Z>captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261217T121409Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-mythos-preview",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261214T234904Z",
+    "to_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261217T121409Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:31Z"
   },
   "anthropic/claude-opus-4-1::aial-eval-page-d8efef16::captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T103131Z>captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T111139Z": {
     "verdict": "identical-text",
@@ -16783,6 +16912,49 @@
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:22Z"
   },
+  "anthropic/claude-opus-4-7::provider-live-e8cea877::captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261214T234933Z>captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261217T121439Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-7",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261214T234933Z",
+    "to_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261217T121439Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:31Z"
+  },
   "anthropic/claude-opus-4-8::aial-eval-ccf24ea3::captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20260916T072714Z>captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20261102T135449Z": {
     "verdict": "changed",
     "similarity": 0.9964,
@@ -18463,6 +18635,49 @@
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:22Z"
   },
+  "anthropic/claude-opus-4-8::provider-live-e8cea877::captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261214T234956Z>captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261217T121504Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-8",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261214T234956Z",
+    "to_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261217T121504Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:31Z"
+  },
   "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261128T190955Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261209T193319Z": {
     "verdict": "changed",
     "similarity": 0.9669,
@@ -18616,6 +18831,49 @@
     "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:23Z"
+  },
+  "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261214T235020Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261217T121553Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-opus-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261214T235020Z",
+    "to_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261217T121553Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:33Z"
   },
   "anthropic/claude-opus-5::aial-eval-5dbb196d::captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20260916T072732Z>captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20261102T135508Z": {
     "verdict": "changed",
@@ -20296,6 +20554,49 @@
     "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:23Z"
+  },
+  "anthropic/claude-opus-5::provider-live-e8cea877::captures/anthropic__claude-opus-5/provider-live-e8cea877/20261214T235044Z>captures/anthropic__claude-opus-5/provider-live-e8cea877/20261217T121631Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-opus-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261214T235044Z",
+    "to_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261217T121631Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:31Z"
   },
   "anthropic/claude-sonnet-4-5::aial-eval-page-f97f1e34::captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T103210Z>captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T111221Z": {
     "verdict": "identical-text",
@@ -22089,6 +22390,49 @@
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:23Z"
   },
+  "anthropic/claude-sonnet-5::provider-live-e8cea877::captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261214T235111Z>captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261217T121713Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/claude-sonnet-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261214T235111Z",
+    "to_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261217T121713Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:31Z"
+  },
   "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20260819T150334Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20260821T111045Z": {
     "verdict": "changed",
     "similarity": 0.9823,
@@ -23694,6 +24038,29 @@
     "to_sha256": "8985d7840229e40e1ffd1107a2fdbcb43e065e5b683be9c672cd6b29e516a4ef",
     "computed_at": "2026-12-10T21:51:31Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261210T214510Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261217T123037Z": {
+    "verdict": "changed",
+    "similarity": 0.9996,
+    "word_delta": 3,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "delete",
+        "old": "overview Copy page Claude is",
+        "new": "overview Claude is"
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261210T214510Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261217T123037Z",
+    "from_sha256": "8985d7840229e40e1ffd1107a2fdbcb43e065e5b683be9c672cd6b29e516a4ef",
+    "to_sha256": "6472520e103d9a59483ab0d04b10f84119f47ea935a177d26c9c97b551162b2e",
+    "computed_at": "2026-12-17T13:06:32Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -24806,6 +25173,49 @@
     "from_sha256": "42ad031e56f9a9cdfaacaf44d106630d730bf63ac581ddd6407cedcc14837ad9",
     "to_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "computed_at": "2026-12-15T00:42:23Z"
+  },
+  "anthropic/mythos5-1::provider-live-e8cea877::captures/anthropic__mythos5-1/provider-live-e8cea877/20261214T235141Z>captures/anthropic__mythos5-1/provider-live-e8cea877/20261217T121739Z": {
+    "verdict": "changed",
+    "similarity": 0.9914,
+    "word_delta": 32,
+    "moved_words": 7,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Resources Bulk download Opens in new tab",
+        "new": "Resources Bulk download Opens in new tab"
+      },
+      {
+        "op": "replace",
+        "old": "Resources 72 SOC",
+        "new": "Resources Subprocessors FAQ Updates SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Documents Subprocessors 22 FAQ 30 Updates 25 SOC 2",
+        "new": "Documents SOC 2"
+      },
+      {
+        "op": "replace",
+        "old": "platforms V3.0 View",
+        "new": "platforms V3.1 View"
+      },
+      {
+        "op": "insert",
+        "old": "- 2026-2027 Opens in",
+        "new": "2026-2027 Anthropic Transfer Impact Assessment Overview Copy link for Anthropic Transfer Impact Assessment Overview v1.3 Request access Anthropic Transfer Impact Assessment Overview Opens"
+      }
+    ],
+    "source": "anthropic/mythos5-1",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261214T235141Z",
+    "to_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261217T121739Z",
+    "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
+    "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "computed_at": "2026-12-17T13:06:32Z"
   },
   "anthropic/trust-center-bundle::provider-live-9af5dc02::captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260819T202531Z>captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260902T061659Z": {
     "verdict": "changed",
@@ -32435,6 +32845,29 @@
     "to_sha256": "32f9f22539a14d8325a21c8a784de0f7d168ff32d555938cf596a5aa1a577bcd",
     "computed_at": "2026-12-07T18:07:17Z"
   },
+  "cohere/command-a-plus::provider-page-4b5fc50d::captures/cohere__command-a-plus/provider-page-4b5fc50d/20261207T174526Z>captures/cohere__command-a-plus/provider-page-4b5fc50d/20261217T121950Z": {
+    "verdict": "changed",
+    "similarity": 0.9918,
+    "word_delta": 18,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Meet Cohere Transcribe 2: our most accurate open-weight speech recognition yet, now with word-level timestamps and a 450M Nano model. Learn",
+        "new": "Meet Parse 5.1: leading document parsing accuracy in 80 languages, with nearly 4x the throughput of Parse 5.0. Learn more"
+      }
+    ],
+    "source": "cohere/command-a-plus",
+    "target": "provider-page-4b5fc50d",
+    "from_dir": "captures/cohere__command-a-plus/provider-page-4b5fc50d/20261207T174526Z",
+    "to_dir": "captures/cohere__command-a-plus/provider-page-4b5fc50d/20261217T121950Z",
+    "from_sha256": "32f9f22539a14d8325a21c8a784de0f7d168ff32d555938cf596a5aa1a577bcd",
+    "to_sha256": "dc9d11fbc564d64134135028bc71f85b2d19f59074ee2e06522105f0c1eaa25f",
+    "computed_at": "2026-12-17T13:06:31Z"
+  },
   "cohere/model-catalog::watch-page-e9526454::captures/cohere__model-catalog/watch-page-e9526454/20260819T150449Z>captures/cohere__model-catalog/watch-page-e9526454/20260828T083325Z": {
     "verdict": "changed",
     "similarity": 0.9791,
@@ -33324,6 +33757,49 @@
     "from_sha256": "9b42708fe1ad36656044310c8c24e8f6a956cf607ac4af6b886a8ced27dc9317",
     "to_sha256": "5f4fa1276c4b76d1285296f5359108696394a8e7f260693c3dc6b3bf9ac5481d",
     "computed_at": "2026-12-07T18:07:17Z"
+  },
+  "cohere/model-catalog::watch-page-e9526454::captures/cohere__model-catalog/watch-page-e9526454/20261207T180048Z>captures/cohere__model-catalog/watch-page-e9526454/20261217T123115Z": {
+    "verdict": "changed",
+    "similarity": 0.9933,
+    "word_delta": 52,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Parse Parse is our vision",
+        "new": "Parse 5.1 is the latest version of our"
+      },
+      {
+        "op": "insert",
+        "old": "agentic applications. Model Name",
+        "new": "applications. It s a drop-in upgrade to Parse 5.0 with higher accuracy, support for 80 languages, and nearly four times the throughput. Model"
+      },
+      {
+        "op": "replace",
+        "old": "Endpoints parse-v5.0 Live",
+        "new": "Endpoints parse-v5.1 Live"
+      },
+      {
+        "op": "insert",
+        "old": "high-volume parsing Parse Using",
+        "new": "parsing. Supports 80 languages. Parse parse-v5.0 Deprecated Feb 15, 2027 Previous generation. Requests return a deprecation notice. Use parse-v5.1 instead. Parse Using"
+      },
+      {
+        "op": "insert",
+        "old": "Foundry parse-v5.0 Unique",
+        "new": "Foundry parse-v5.1 Unique per deployment Cohere-parse-v5.1 parse-v5.0 Unique"
+      }
+    ],
+    "source": "cohere/model-catalog",
+    "target": "watch-page-e9526454",
+    "from_dir": "captures/cohere__model-catalog/watch-page-e9526454/20261207T180048Z",
+    "to_dir": "captures/cohere__model-catalog/watch-page-e9526454/20261217T123115Z",
+    "from_sha256": "5f4fa1276c4b76d1285296f5359108696394a8e7f260693c3dc6b3bf9ac5481d",
+    "to_sha256": "06de6f62401ca6f04b61260a86bb17b5b8550dc9203f6b448d92d70f4f6bc28b",
+    "computed_at": "2026-12-17T13:06:32Z"
   },
   "cohere/north-mini-code::aial-eval-page-4cd6b811::captures/cohere__north-mini-code/aial-eval-page-4cd6b811/20260831T102735Z>captures/cohere__north-mini-code/aial-eval-page-4cd6b811/20260831T104639Z": {
     "verdict": "changed",
@@ -39722,6 +40198,19 @@
     "from_sha256": "a1a4ac165ea1348f5d280ced6ddfc55a4a9ca4f8e2220c254e0e36aade3e53c4",
     "to_sha256": "a14dac8fc03fb5f1d6b560ce202e68fefe2b9330da7dbb0527b7e31582372ab8",
     "computed_at": "2026-12-02T00:55:31Z"
+  },
+  "google/transparency-bucket::watch-page-81cd3682::captures/google__transparency-bucket/watch-page-81cd3682/20261202T004835Z>captures/google__transparency-bucket/watch-page-81cd3682/20261217T123220Z": {
+    "verdict": "no-text",
+    "same_tool": false,
+    "rule": "identity-v5",
+    "compared_via": "stored extracts (no extracted text for the previous and newest capture)",
+    "source": "google/transparency-bucket",
+    "target": "watch-page-81cd3682",
+    "from_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261202T004835Z",
+    "to_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261217T123220Z",
+    "from_sha256": "a14dac8fc03fb5f1d6b560ce202e68fefe2b9330da7dbb0527b7e31582372ab8",
+    "to_sha256": "3b84558c1a938d1ad0586a76f0f5b439de60e17afd6c769d444571e60177bdb4",
+    "computed_at": "2026-12-17T13:06:31Z"
   },
   "google/veo-3-1::aial-eval-3021560e::captures/google__veo-3-1/aial-eval-3021560e/20260829T143404Z>captures/google__veo-3-1/aial-eval-3021560e/20261117T152829Z": {
     "verdict": "changed",
@@ -66745,6 +67234,29 @@
     "from_sha256": "251f63dd3657451440b35aaef07b316f6a9805bda97d1fc1ef32b105c4b1f238",
     "to_sha256": "efa7c5c449a8493f138b34d1ee860e98a75ea8c4c49617765ea38b30ffafcbcc",
     "computed_at": "2026-12-16T02:24:44Z"
+  },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261216T021016Z>captures/openai__model-catalog/watch-page-0e5ba652/20261217T123003Z": {
+    "verdict": "changed",
+    "similarity": 0.9979,
+    "word_delta": 11,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "delete",
+        "old": "from Evals Fine-tuning Optimization cycle Supervised fine-tuning Vision fine-tuning Best practices Graders Assistants",
+        "new": "from Evals Assistants"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261216T021016Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261217T123003Z",
+    "from_sha256": "efa7c5c449a8493f138b34d1ee860e98a75ea8c4c49617765ea38b30ffafcbcc",
+    "to_sha256": "0c784c62a47c6e1c57c02223995393c6735d00775199bdc07a1a209acc3478ca",
+    "computed_at": "2026-12-17T13:06:32Z"
   },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",

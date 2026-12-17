@@ -1,4 +1,4 @@
-# Live-vs-archive drift — 2026-12-16
+# Live-vs-archive drift — 2026-12-17
 
 | Model | Verdict | Similarity / note | Newest vs previous version |
 |---|---|---|---|
@@ -25,6 +25,9 @@
 | Baguettotron and Monad | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Pleias 1.0 | format-mismatch | live captures are hub/portal HTML only — document URL needed | — |
 | Muse Ember | incomplete | live=1 archive=n | — |
+| Muse Image 2 | incomplete | live=1 archive=n | — |
+| Muse Realtime Voice | incomplete | live=1 archive=n | — |
+| Muse Video 2 | incomplete | live=1 archive=n | — |
 | Muse Wonder | incomplete | live=1 archive=n | — |
 | New Model | incomplete | live=1 archive=n | — |
 | Phi-4 Multimodal Instruct | incomplete | live=1 archive=n | — |

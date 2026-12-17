@@ -37,14 +37,17 @@
     "at": "2026-11-02T14:38:10Z"
   },
   "wayback": {
-    "ok": false,
+    "ok": true,
     "status_code": 200,
     "spn_status": 200,
-    "error": "Please try again in ~1 min. Crawling this host is paused because they notified us that they are overloaded right now.",
-    "answered": true,
+    "snapshot": "https://web.archive.org/web/20261217130234/https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/d30599ff40e67784f5abf886d1a420dbf0e7a24a/public/detailed-overview.html",
+    "snapshot_ts": "20261217130234",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-c8778017ae112f8b2ccae6a5e1aa479caaaa18a2",
     "via": "spn2",
-    "requested_at": "2026-12-16T17:15:36Z",
-    "at": "2026-12-16T17:15:41Z"
+    "requested_at": "2026-12-17T13:02:28Z",
+    "at": "2026-12-17T13:02:39Z"
   },
   "wayback_attempts": [
     {
@@ -53,6 +56,16 @@
       "via": "spn2",
       "requested_at": "2026-12-16T02:15:01Z",
       "at": "2026-12-16T02:17:01Z"
+    },
+    {
+      "ok": false,
+      "status_code": 200,
+      "spn_status": 200,
+      "error": "Please try again in ~1 min. Crawling this host is paused because they notified us that they are overloaded right now.",
+      "answered": true,
+      "via": "spn2",
+      "requested_at": "2026-12-16T17:15:36Z",
+      "at": "2026-12-16T17:15:41Z"
     }
   ]
 }

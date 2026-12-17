@@ -1,0 +1,47 @@
+{
+  "source_id": "cohere/command-a-plus",
+  "provider": "Cohere",
+  "model": "Command A+",
+  "target_kind": "provider-page",
+  "sha256": "dc9d11fbc564d64134135028bc71f85b2d19f59074ee2e06522105f0c1eaa25f",
+  "size_bytes": 259053,
+  "stored_as": "raw.html",
+  "text_sha256": "c5fd14abb4b7f28c8e7fe3bc19de41d2b1ae74c7ef18e1b2a38a423fed132b02",
+  "doc_links_sha256": "41aa75f37e152a84273261553be41d8a63437c7c7aa96a7be1a7e91a7dd950ec",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://docs.cohere.com/docs/command-a-plus",
+    "final_url": "https://docs.cohere.com/docs/command-a-plus",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": "Wed, 16 Dec 2026 17:46:13 GMT",
+    "content_length": "259053",
+    "fetched_at": "2026-12-17T12:19:49Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 9,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 2,
+    "frames_captured": []
+  },
+  "prior_sha256": "32f9f22539a14d8325a21c8a784de0f7d168ff32d555938cf596a5aa1a577bcd",
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "via": "spn2",
+    "requested_at": "2026-12-17T12:19:50Z",
+    "at": "2026-12-17T12:20:13Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-17T12:20:18Z"
+  }
+}

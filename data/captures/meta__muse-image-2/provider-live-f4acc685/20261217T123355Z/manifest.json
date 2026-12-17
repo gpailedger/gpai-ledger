@@ -1,0 +1,46 @@
+{
+  "source_id": "meta/muse-image-2",
+  "provider": "Meta",
+  "model": "Muse Image 2",
+  "target_kind": "provider-live",
+  "sha256": "1874b166dc58d05d8fa8635f5624cfdff370009ea67d73c0e94bd86449651c36",
+  "size_bytes": 205938,
+  "stored_as": "raw.pdf",
+  "text_sha256": "2c28df3246b2111d582a717574f51d17ee1ad00871253ae84efdcdc79bd95459",
+  "extraction_notes": [
+    "fetched via signed CDN URL embedded in transparency hub JSON; stable key = hub edition label (CDN path rotates per re-issue)",
+    {
+      "stable_base": "/m1/v/t0.84174-6/AQOyDfwXW-jEZqjW4cqEuhpWcp3Av-I8RN07HMD8yJg4uaZjx5M68Gy1TMJe_kH1FMbp1Z6WRsftQTUnJz9bjGy9H5dAdKAl1enk-ObG10qB8w1CwBZ2fND1AHBmsg6QnFT3LGflhtzfFtpdvxDxKGidMGya71ap_6tyUXqK4w",
+      "hub_period": "2026 - Muse Image 2",
+      "edition_key": "meta-hub:2026 - Muse Image 2"
+    }
+  ],
+  "http": {
+    "url": "https://scontent-sea5-2.xx.fbcdn.net/m1/v/t0.84174-6/AQOyDfwXW-jEZqjW4cqEuhpWcp3Av-I8RN07HMD8yJg4uaZjx5M68Gy1TMJe_kH1FMbp1Z6WRsftQTUnJz9bjGy9H5dAdKAl1enk-ObG10qB8w1CwBZ2fND1AHBmsg6QnFT3LGflhtzfFtpdvxDxKGidMGya71ap_6tyUXqK4w?_nc_gid=zwFkvqV5v92G6vZQEzYJbw&_nc_oc=Adrj4wYce05qhlli01yEw5gt1XA4GdJDOZgUlMW4H81dKp0DVFnNjuXYD9sRO9tatvo&ccb=10-5&oh=00_AQVvBIuNT5uSxsSwwagpTql-_Q1CRtPG816yz7TheABHWQ&oe=6B25B8A2&_nc_sid=68f2c3",
+    "final_url": "https://scontent-sea5-2.xx.fbcdn.net/m1/v/t0.84174-6/AQOyDfwXW-jEZqjW4cqEuhpWcp3Av-I8RN07HMD8yJg4uaZjx5M68Gy1TMJe_kH1FMbp1Z6WRsftQTUnJz9bjGy9H5dAdKAl1enk-ObG10qB8w1CwBZ2fND1AHBmsg6QnFT3LGflhtzfFtpdvxDxKGidMGya71ap_6tyUXqK4w?_nc_gid=zwFkvqV5v92G6vZQEzYJbw&_nc_oc=Adrj4wYce05qhlli01yEw5gt1XA4GdJDOZgUlMW4H81dKp0DVFnNjuXYD9sRO9tatvo&ccb=10-5&oh=00_AQVvBIuNT5uSxsSwwagpTql-_Q1CRtPG816yz7TheABHWQ&oe=6B25B8A2&_nc_sid=68f2c3",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "-7915925223899179033",
+    "last_modified": null,
+    "content_length": "205938",
+    "fetched_at": "2026-12-17T12:33:55Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": false,
+    "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
+    "requested_at": "2026-12-17T12:33:55Z",
+    "at": "2026-12-17T12:36:13Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-17T12:36:17Z"
+  }
+}

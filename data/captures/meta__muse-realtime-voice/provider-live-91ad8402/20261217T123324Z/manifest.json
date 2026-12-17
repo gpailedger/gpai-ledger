@@ -1,0 +1,46 @@
+{
+  "source_id": "meta/muse-realtime-voice",
+  "provider": "Meta",
+  "model": "Muse Realtime Voice",
+  "target_kind": "provider-live",
+  "sha256": "efd3baa12f43f7e954f3846ee4c288a72453af096e22f2708f183f7c2b6df750",
+  "size_bytes": 202384,
+  "stored_as": "raw.pdf",
+  "text_sha256": "39ee05407fa62292f1c6cde31ef8e6820ceab6bf8d20220b6279b448625de2bb",
+  "extraction_notes": [
+    "fetched via signed CDN URL embedded in transparency hub JSON; stable key = hub edition label (CDN path rotates per re-issue)",
+    {
+      "stable_base": "/m1/v/t0.84174-6/AQMrRZ9sKzlsa2xwdX2u8sGju1HKjDt-8O6l66rLMiJ9P8xDMQtyyJgD3Qd65_A0MDpufcIrawNfg3sK0H-rDyCRPorCZhZEEx5TovLllUlnzg5zo05ABJ_sYIjRGY2DhYXtKF3DRe1JGCWdpcWJw4zCJMglIJdcRH3rJuhH4A",
+      "hub_period": "2026 - Muse Realtime Voice",
+      "edition_key": "meta-hub:2026 - Muse Realtime Voice"
+    }
+  ],
+  "http": {
+    "url": "https://scontent-sea5-2.xx.fbcdn.net/m1/v/t0.84174-6/AQMrRZ9sKzlsa2xwdX2u8sGju1HKjDt-8O6l66rLMiJ9P8xDMQtyyJgD3Qd65_A0MDpufcIrawNfg3sK0H-rDyCRPorCZhZEEx5TovLllUlnzg5zo05ABJ_sYIjRGY2DhYXtKF3DRe1JGCWdpcWJw4zCJMglIJdcRH3rJuhH4A?_nc_gid=zwFkvqV5v92G6vZQEzYJbw&_nc_oc=AdpLhBQ4gEFbNIqCM3qfzd1zD1DAbFXXO882CLEKNj1Sffr-h7W06-ofxlBxD0UFnY0&ccb=10-5&oh=00_AQWTWxStDl_SoLL-66uHfeMjxL5HonxvKObb3dRGoIDUXQ&oe=6B25A742&_nc_sid=68f2c3",
+    "final_url": "https://scontent-sea5-2.xx.fbcdn.net/m1/v/t0.84174-6/AQMrRZ9sKzlsa2xwdX2u8sGju1HKjDt-8O6l66rLMiJ9P8xDMQtyyJgD3Qd65_A0MDpufcIrawNfg3sK0H-rDyCRPorCZhZEEx5TovLllUlnzg5zo05ABJ_sYIjRGY2DhYXtKF3DRe1JGCWdpcWJw4zCJMglIJdcRH3rJuhH4A?_nc_gid=zwFkvqV5v92G6vZQEzYJbw&_nc_oc=AdpLhBQ4gEFbNIqCM3qfzd1zD1DAbFXXO882CLEKNj1Sffr-h7W06-ofxlBxD0UFnY0&ccb=10-5&oh=00_AQWTWxStDl_SoLL-66uHfeMjxL5HonxvKObb3dRGoIDUXQ&oe=6B25A742&_nc_sid=68f2c3",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "etag": "-5606674146936776525",
+    "last_modified": null,
+    "content_length": "202384",
+    "fetched_at": "2026-12-17T12:33:24Z"
+  },
+  "prior_sha256": null,
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save/https://scontent-sea5-2.xx.fbcdn.net/m1/v/t0.84174-6/AQMrRZ9sKzlsa2xwdX2u8sGju1HKjDt-8O6l66rLMiJ9P8xDMQtyyJgD3Qd65_A0MDpufcIrawNfg3sK0H-rDyCRPorCZhZEEx5TovLllUlnzg5zo05ABJ_sYIjRGY2DhYXtKF3DRe1JGCWdpcWJw4zCJMglIJdcRH3rJuhH4A?_nc_gid=zwFkvqV5v92G6vZQEzYJbw&_nc_oc=AdpLhBQ4gEFbNIqCM3qfzd1zD1DAbFXXO882CLEKNj1Sffr-h7W06-ofxlBxD0UFnY0&ccb=10-5&oh=00_AQWTWxStDl_SoLL-66uHfeMjxL5HonxvKObb3dRGoIDUXQ&oe=6B25A742&_nc_sid=68f2c3 (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "requested_at": "2026-12-17T12:33:24Z",
+    "at": "2026-12-17T12:33:48Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-17T12:33:54Z"
+  }
+}
