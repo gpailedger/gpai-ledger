@@ -1,0 +1,47 @@
+{
+  "source_id": "anthropic/claude-opus-5",
+  "provider": "Anthropic",
+  "model": "Claude Opus 5",
+  "target_kind": "provider-live",
+  "sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+  "size_bytes": 306258,
+  "stored_as": "raw.html",
+  "text_sha256": "1642e7aa8f0c7dc0305ed01a18bea878ccebea5fb3ecf47c343ff9659e4772da",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://trust.anthropic.com/resources",
+    "final_url": "https://trust.anthropic.com/resources",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "306258",
+    "fetched_at": "2026-12-18T11:54:30Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "via": "spn2",
+    "requested_at": "2026-12-18T11:57:31Z",
+    "at": "2026-12-18T11:58:12Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-18T11:58:17Z"
+  }
+}

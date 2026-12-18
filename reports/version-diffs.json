@@ -11814,6 +11814,29 @@
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:33Z"
   },
+  "anthropic/claude-haiku-5-5::provider-live-e8cea877::captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261217T121249Z>captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261218T115430Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-haiku-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261217T121249Z",
+    "to_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261218T115430Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:43Z"
+  },
   "anthropic/claude-mythos-5-fable-5::aial-eval-a92f063d::captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20260916T072549Z>captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20261102T135353Z": {
     "verdict": "changed",
     "similarity": 0.9982,
@@ -13424,6 +13447,29 @@
     "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:30Z"
+  },
+  "anthropic/claude-mythos-5-fable-5::provider-live-e8cea877::captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261217T121344Z>captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261218T115505Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-mythos-5-fable-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261217T121344Z",
+    "to_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261218T115505Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:41Z"
   },
   "anthropic/claude-mythos-preview::aial-eval-66991146::captures/anthropic__claude-mythos-preview/aial-eval-66991146/20260916T072605Z>captures/anthropic__claude-mythos-preview/aial-eval-66991146/20261102T135410Z": {
     "verdict": "changed",
@@ -15063,6 +15109,29 @@
     "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:31Z"
+  },
+  "anthropic/claude-mythos-preview::provider-live-e8cea877::captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261217T121409Z>captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261218T115531Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-mythos-preview",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261217T121409Z",
+    "to_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261218T115531Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:41Z"
   },
   "anthropic/claude-opus-4-1::aial-eval-page-d8efef16::captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T103131Z>captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T111139Z": {
     "verdict": "identical-text",
@@ -16955,6 +17024,29 @@
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:31Z"
   },
+  "anthropic/claude-opus-4-7::provider-live-e8cea877::captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261217T121439Z>captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261218T115602Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-7",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261217T121439Z",
+    "to_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261218T115602Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:41Z"
+  },
   "anthropic/claude-opus-4-8::aial-eval-ccf24ea3::captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20260916T072714Z>captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20261102T135449Z": {
     "verdict": "changed",
     "similarity": 0.9964,
@@ -18678,6 +18770,29 @@
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:31Z"
   },
+  "anthropic/claude-opus-4-8::provider-live-e8cea877::captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261217T121504Z>captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261218T115627Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-8",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261217T121504Z",
+    "to_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261218T115627Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:41Z"
+  },
   "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261128T190955Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261209T193319Z": {
     "verdict": "changed",
     "similarity": 0.9669,
@@ -18874,6 +18989,29 @@
     "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:33Z"
+  },
+  "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261217T121553Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261218T115653Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-opus-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261217T121553Z",
+    "to_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261218T115653Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:43Z"
   },
   "anthropic/claude-opus-5::aial-eval-5dbb196d::captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20260916T072732Z>captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20261102T135508Z": {
     "verdict": "changed",
@@ -20597,6 +20735,29 @@
     "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:31Z"
+  },
+  "anthropic/claude-opus-5::provider-live-e8cea877::captures/anthropic__claude-opus-5/provider-live-e8cea877/20261217T121631Z>captures/anthropic__claude-opus-5/provider-live-e8cea877/20261218T115731Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-opus-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261217T121631Z",
+    "to_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261218T115731Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:41Z"
   },
   "anthropic/claude-sonnet-4-5::aial-eval-page-f97f1e34::captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T103210Z>captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T111221Z": {
     "verdict": "identical-text",
@@ -22433,6 +22594,29 @@
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:31Z"
   },
+  "anthropic/claude-sonnet-5::provider-live-e8cea877::captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261217T121713Z>captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261218T115829Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/claude-sonnet-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261217T121713Z",
+    "to_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261218T115829Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:41Z"
+  },
   "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20260819T150334Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20260821T111045Z": {
     "verdict": "changed",
     "similarity": 0.9823,
@@ -24061,6 +24245,89 @@
     "to_sha256": "6472520e103d9a59483ab0d04b10f84119f47ea935a177d26c9c97b551162b2e",
     "computed_at": "2026-12-17T13:06:32Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261217T123037Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261218T121420Z": {
+    "verdict": "changed",
+    "similarity": 0.8113,
+    "word_delta": 1094,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Release notes",
+        "new": "Release notes"
+      },
+      {
+        "op": "moved",
+        "old": "Log in",
+        "new": "Log in"
+      },
+      {
+        "op": "replace",
+        "old": "Platform Docs Claude Platform Docs Messages Managed Agents Admin Resources Best practices Models pricing SDKs, CLI, and libraries Claude",
+        "new": "Docs Skip to content Claude Platform Docs Build with Claude Build Administration Admin Resources API reference Start here Introduction Connect to the API Products Claude models Compare the models and choose one Messages API Direct access to the models Managed Agents Agents that run on managed infras"
+      },
+      {
+        "op": "replace",
+        "old": "API skill API reference English Console Search",
+        "new": "skill Using the API Overview Beta headers Errors Build POST Create a message POST Create an agent POST Create a session Administration Compliance API Organization Search K"
+      },
+      {
+        "op": "replace",
+        "old": "K Models Models overview Claude Fable",
+        "new": "K Log in Start here Introduction Connect to the API Products Claude models Claude Fable"
+      },
+      {
+        "op": "delete",
+        "old": "5.5 Specialized models Legacy models Guides Choosing a model Optimizing for cost and intelligence Upgrade",
+        "new": "Haiku 5.5 Choosing a model Upgrade between"
+      },
+      {
+        "op": "delete",
+        "old": "versions Lifecycle and reference Model",
+        "new": "model versions Model IDs"
+      },
+      {
+        "op": "replace",
+        "old": "deprecations Model cards Pricing API credits for subscribers System prompts Console Models pricing Models Models overview",
+        "new": "Model deprecations System prompts Messages API Managed Agents Data and connectivity Structured outputs Tool use MCP Skills GitHub access Search results Citations MCP tunnels Overview Claude Platform Claude Enterprise Files Files API PDF support Safeguards Refusals and fallback Preserved thinking Tex"
+      },
+      {
+        "op": "replace",
+        "old": "guide Copy page Latest models",
+        "new": "guide Fable 5.2 Speed In 8 Out 40 1 / 4 Opus 5.5 Speed In 4 Out 20 2 / 4 Sonnet 5.5 Speed In 2 Out 10 3 / 4 Haiku 5.5 Speed In From 0.10 Out From 0.50 4 / 4 Latest"
+      },
+      {
+        "op": "insert",
+        "old": ". Was this",
+        "new": ". Previous Get an API key Next Claude Fable 5.2 Was"
+      },
+      {
+        "op": "insert",
+        "old": "page helpful Claude Platform",
+        "new": "helpful Discuss with Claude Open as Markdown Share page Link copied Claude Platform"
+      },
+      {
+        "op": "delete",
+        "old": "Cloud Learn Blog Courses Use cases Connectors Customer stories Engineering at Anthropic Events Powered by Claude Service partners Startups program Company",
+        "new": "Google Cloud Company Anthropic"
+      },
+      {
+        "op": "delete",
+        "old": "page. Console",
+        "new": "next page."
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261217T123037Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261218T121420Z",
+    "from_sha256": "6472520e103d9a59483ab0d04b10f84119f47ea935a177d26c9c97b551162b2e",
+    "to_sha256": "466a1f704997c807ccf9fcbcb507bb6acdddade1cae10d5b769da70d48e2706d",
+    "computed_at": "2026-12-18T12:47:42Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -25216,6 +25483,29 @@
     "from_sha256": "518695ca3b36e67487ffa3790b8d713fd3be40e87bff318325e89784a6f9ec5e",
     "to_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "computed_at": "2026-12-17T13:06:32Z"
+  },
+  "anthropic/mythos5-1::provider-live-e8cea877::captures/anthropic__mythos5-1/provider-live-e8cea877/20261217T121739Z>captures/anthropic__mythos5-1/provider-live-e8cea877/20261218T115907Z": {
+    "verdict": "changed",
+    "similarity": 0.9961,
+    "word_delta": 17,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and Whitepapers Enterprise Frontier",
+        "new": "Whitepapers Claude Artifacts Security Overview Copy link for Claude Artifacts Security Overview Request access Claude Artifacts Security Overview Enterprise"
+      }
+    ],
+    "source": "anthropic/mythos5-1",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261217T121739Z",
+    "to_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261218T115907Z",
+    "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
+    "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "computed_at": "2026-12-18T12:47:43Z"
   },
   "anthropic/trust-center-bundle::provider-live-9af5dc02::captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260819T202531Z>captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260902T061659Z": {
     "verdict": "changed",
@@ -42001,6 +42291,34 @@
       }
     ]
   },
+  "meta/muse-glimmer::provider-live-595d1bcb::captures/meta__muse-glimmer/provider-live-595d1bcb/20261027T111518Z>captures/meta__muse-glimmer/provider-live-595d1bcb/20261218T120515Z": {
+    "verdict": "changed",
+    "similarity": 0.9968,
+    "word_delta": 12,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "training data Research tools",
+        "new": "data Our Approach to protecting intellectual property Research"
+      },
+      {
+        "op": "insert",
+        "old": "training data Research tools",
+        "new": "data Our Approach to protecting intellectual property Research"
+      }
+    ],
+    "source": "meta/muse-glimmer",
+    "target": "provider-live-595d1bcb",
+    "from_dir": "captures/meta__muse-glimmer/provider-live-595d1bcb/20261027T111518Z",
+    "to_dir": "captures/meta__muse-glimmer/provider-live-595d1bcb/20261218T120515Z",
+    "from_sha256": "008297d15361924ea44b15bb30d0d6a70ec58aa708295eebb1f531280f776645",
+    "to_sha256": "a2ea2bb30c69ab0a090e92fa52849b073ad2c47e710c91090083ffb9959c3113",
+    "computed_at": "2026-12-18T12:47:42Z"
+  },
   "meta/muse-glimmer::provider-live-7d5a5ed8::captures/meta__muse-glimmer/provider-live-a5a127ab/20260817T085543Z>captures/meta__muse-glimmer/provider-live-4d91704b/20260822T072953Z": {
     "verdict": "changed",
     "similarity": 0.9968,
@@ -43606,6 +43924,34 @@
         "computed_at": "2026-10-27T11:34:54Z"
       }
     ]
+  },
+  "meta/muse-image::provider-live-595d1bcb::captures/meta__muse-image/provider-live-595d1bcb/20261027T111606Z>captures/meta__muse-image/provider-live-595d1bcb/20261218T120555Z": {
+    "verdict": "changed",
+    "similarity": 0.9968,
+    "word_delta": 12,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "training data Research tools",
+        "new": "data Our Approach to protecting intellectual property Research"
+      },
+      {
+        "op": "insert",
+        "old": "training data Research tools",
+        "new": "data Our Approach to protecting intellectual property Research"
+      }
+    ],
+    "source": "meta/muse-image",
+    "target": "provider-live-595d1bcb",
+    "from_dir": "captures/meta__muse-image/provider-live-595d1bcb/20261027T111606Z",
+    "to_dir": "captures/meta__muse-image/provider-live-595d1bcb/20261218T120555Z",
+    "from_sha256": "008297d15361924ea44b15bb30d0d6a70ec58aa708295eebb1f531280f776645",
+    "to_sha256": "a2ea2bb30c69ab0a090e92fa52849b073ad2c47e710c91090083ffb9959c3113",
+    "computed_at": "2026-12-18T12:47:42Z"
   },
   "meta/muse-image::provider-live-e520ba83::captures/meta__muse-image/provider-live-4dc1e607/20260817T085614Z>captures/meta__muse-image/provider-live-a63bf5b9/20260822T073106Z": {
     "verdict": "changed",
@@ -45397,6 +45743,34 @@
         "computed_at": "2026-10-27T11:34:54Z"
       }
     ]
+  },
+  "meta/muse-spark::provider-live-595d1bcb::captures/meta__muse-spark/provider-live-595d1bcb/20261027T111648Z>captures/meta__muse-spark/provider-live-595d1bcb/20261218T120619Z": {
+    "verdict": "changed",
+    "similarity": 0.9968,
+    "word_delta": 12,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "training data Research tools",
+        "new": "data Our Approach to protecting intellectual property Research"
+      },
+      {
+        "op": "insert",
+        "old": "training data Research tools",
+        "new": "data Our Approach to protecting intellectual property Research"
+      }
+    ],
+    "source": "meta/muse-spark",
+    "target": "provider-live-595d1bcb",
+    "from_dir": "captures/meta__muse-spark/provider-live-595d1bcb/20261027T111648Z",
+    "to_dir": "captures/meta__muse-spark/provider-live-595d1bcb/20261218T120619Z",
+    "from_sha256": "008297d15361924ea44b15bb30d0d6a70ec58aa708295eebb1f531280f776645",
+    "to_sha256": "a2ea2bb30c69ab0a090e92fa52849b073ad2c47e710c91090083ffb9959c3113",
+    "computed_at": "2026-12-18T12:47:42Z"
   },
   "meta/muse-spark::provider-live-df0a7357::captures/meta__muse-spark/provider-live-10891b9c/20260822T073238Z>captures/meta__muse-spark/provider-live-df0a7357/20260903T061956Z": {
     "verdict": "changed",
@@ -50861,6 +51235,29 @@
         "computed_at": "2026-11-20T15:08:45Z"
       }
     ]
+  },
+  "microsoft/model-catalog::watch-page-72b310dd::captures/microsoft__model-catalog/watch-page-72b310dd/20261120T150125Z>captures/microsoft__model-catalog/watch-page-72b310dd/20261218T121529Z": {
+    "verdict": "changed",
+    "similarity": 0.999,
+    "word_delta": 2,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Unlocked Microsoft 365",
+        "new": "Microsoft Responds Microsoft 365"
+      }
+    ],
+    "source": "microsoft/model-catalog",
+    "target": "watch-page-72b310dd",
+    "from_dir": "captures/microsoft__model-catalog/watch-page-72b310dd/20261120T150125Z",
+    "to_dir": "captures/microsoft__model-catalog/watch-page-72b310dd/20261218T121529Z",
+    "from_sha256": "105b01a3254ae8a539c5c49babe0850accf7d696e2a1877a33191c487f831f84",
+    "to_sha256": "38c8c59f9eec352bac3d64b4eae1c5f07aca5efec90599dc6a309121ad5fd722",
+    "computed_at": "2026-12-18T12:47:42Z"
   },
   "microsoft/phi-1-5::live-vs-archive::captures/microsoft__phi-1-5/aial-archive-73814f64/20260913T123516Z>captures/microsoft__phi-1-5/provider-live-9f089f58/20260913T123454Z": {
     "verdict": "changed",
@@ -58396,6 +58793,34 @@
     "from_sha256": "13acb278e17fafd7799ec4f3ed5c2515fc5ea5cd6401ed1204b9c74d78aacbe9",
     "to_sha256": "b00f76bd13638710ad7770289ceb613bc31e8631863a49ed4e496346448d9be1",
     "computed_at": "2026-12-03T06:08:23Z"
+  },
+  "mistral-ai/model-catalog::watch-page-de362d33::captures/mistral-ai__model-catalog/watch-page-de362d33/20261203T060225Z>captures/mistral-ai__model-catalog/watch-page-de362d33/20261218T121453Z": {
+    "verdict": "changed",
+    "similarity": 0.9812,
+    "word_delta": 27,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "documentation. 46 models",
+        "new": "documentation. 48 models"
+      },
+      {
+        "op": "insert",
+        "old": "2025 Mistral 7B",
+        "new": "Mistral 5 Flash Includes Mistral 5 Flash and subsequent versions. December 17, 2026 Mistral 5 Nano Includes Mistral 5 Nano and subsequent versions. December 17, 2026 Mistral 7B"
+      }
+    ],
+    "source": "mistral-ai/model-catalog",
+    "target": "watch-page-de362d33",
+    "from_dir": "captures/mistral-ai__model-catalog/watch-page-de362d33/20261203T060225Z",
+    "to_dir": "captures/mistral-ai__model-catalog/watch-page-de362d33/20261218T121453Z",
+    "from_sha256": "b00f76bd13638710ad7770289ceb613bc31e8631863a49ed4e496346448d9be1",
+    "to_sha256": "380e1851f044a68714aa405dee1dc3da5e831877030012c5affc189bcbce8ae3",
+    "computed_at": "2026-12-18T12:47:42Z"
   },
   "nvidia/nemotron-nano::aial-eval-a337bf3b::captures/nvidia__nemotron-nano/aial-eval-a337bf3b/20260913T123014Z>captures/nvidia__nemotron-nano/aial-eval-a337bf3b/20260930T114400Z": {
     "verdict": "changed",
@@ -67258,6 +67683,39 @@
     "to_sha256": "0c784c62a47c6e1c57c02223995393c6735d00775199bdc07a1a209acc3478ca",
     "computed_at": "2026-12-17T13:06:32Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261217T123003Z>captures/openai__model-catalog/watch-page-0e5ba652/20261218T121358Z": {
+    "verdict": "changed",
+    "similarity": 0.9985,
+    "word_delta": 8,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "and items Memory",
+        "new": "and items Outcomes Memory"
+      },
+      {
+        "op": "insert",
+        "old": "Authenticate users Build skills",
+        "new": "users Managed authorization Build"
+      },
+      {
+        "op": "insert",
+        "old": "Notifications FAQ Codex Security",
+        "new": "FAQ Daybreak Red Team Quickstart Codex"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261217T123003Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261218T121358Z",
+    "from_sha256": "0c784c62a47c6e1c57c02223995393c6735d00775199bdc07a1a209acc3478ca",
+    "to_sha256": "c66858f1cf0e37dd14c7691f96c25ca50d40b2d2bc6b3ef00a8147c935ed36e2",
+    "computed_at": "2026-12-18T12:47:42Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,
@@ -73160,6 +73618,34 @@
     "from_sha256": "c9d4cae7f2d6e74f2c75a36f4e2cd162948f8a0996ab36a25ef4c39ff4246b12",
     "to_sha256": "de6a35f760412be6b79fa7a65082cce250498a58cdd3774e3a60b9727615b9cd",
     "computed_at": "2026-12-16T02:24:43Z"
+  },
+  "thinking-machines/inkling-small::provider-live-2deffce3::captures/thinking-machines__inkling-small/provider-live-2deffce3/20261216T020745Z>captures/thinking-machines__inkling-small/provider-live-2deffce3/20261218T121323Z": {
+    "verdict": "changed",
+    "similarity": 0.9923,
+    "word_delta": 8,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Small Inkling Interaction",
+        "new": "Small Inkling Inkling"
+      },
+      {
+        "op": "replace",
+        "old": "of service Privacy notice Tinker Serving addendum Security",
+        "new": "of Service Privacy Notice Tinker Serving Addendum Inkling Interaction Preview Addendum Security"
+      }
+    ],
+    "source": "thinking-machines/inkling-small",
+    "target": "provider-live-2deffce3",
+    "from_dir": "captures/thinking-machines__inkling-small/provider-live-2deffce3/20261216T020745Z",
+    "to_dir": "captures/thinking-machines__inkling-small/provider-live-2deffce3/20261218T121323Z",
+    "from_sha256": "de6a35f760412be6b79fa7a65082cce250498a58cdd3774e3a60b9727615b9cd",
+    "to_sha256": "a28defd88785f906b3ff56ee70d5152594782f6480bc1aecccf785004afa0ded",
+    "computed_at": "2026-12-18T12:47:41Z"
   },
   "thinking-machines/inkling::aial-eval-b530c012::captures/thinking-machines__inkling/aial-eval-b530c012/20260916T075843Z>captures/thinking-machines__inkling/aial-eval-b530c012/20261102T142451Z": {
     "verdict": "changed",

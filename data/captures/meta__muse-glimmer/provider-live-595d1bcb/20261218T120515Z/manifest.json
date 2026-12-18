@@ -1,0 +1,53 @@
+{
+  "source_id": "meta/muse-glimmer",
+  "provider": "Meta",
+  "model": "Muse Glimmer",
+  "target_kind": "provider-live",
+  "sha256": "a2ea2bb30c69ab0a090e92fa52849b073ad2c47e710c91090083ffb9959c3113",
+  "size_bytes": 1218197,
+  "stored_as": "raw.html",
+  "text_sha256": "6aab031ad5d2b7250f5f6db097e73a093a225b6939ca70fb29b15745f0f7dc87",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://transparency.meta.com/reports/regulatory-transparency-reports/",
+    "final_url": "https://transparency.meta.com/reports/regulatory-transparency-reports/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "1218197",
+    "fetched_at": "2026-12-18T12:05:15Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 7,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "008297d15361924ea44b15bb30d0d6a70ec58aa708295eebb1f531280f776645",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261218120527/https://transparency.meta.com/reports/regulatory-transparency-reports/",
+    "snapshot_ts": "20261218120527",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-4c5afdfe9f7afed85fb34dbab7ab36451e7bae15",
+    "via": "spn2",
+    "requested_at": "2026-12-18T12:05:15Z",
+    "at": "2026-12-18T12:05:42Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-18T12:05:45Z"
+  }
+}

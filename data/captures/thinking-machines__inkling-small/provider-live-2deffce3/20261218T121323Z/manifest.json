@@ -1,0 +1,50 @@
+{
+  "source_id": "thinking-machines/inkling-small",
+  "provider": "Thinking Machines",
+  "model": "Inkling Small",
+  "target_kind": "provider-live",
+  "sha256": "a28defd88785f906b3ff56ee70d5152594782f6480bc1aecccf785004afa0ded",
+  "size_bytes": 90236,
+  "stored_as": "raw.html",
+  "text_sha256": "2e59037f7c493eb3781896510fe223645137398e0821247eea598ca059405f1f",
+  "doc_links_sha256": "79cbf1c92e6b919a3ac2a0cdec6960ccb045c2c0238870bd48901526475c6056",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://thinkingmachines.ai/training-data-documentation/",
+    "final_url": "https://thinkingmachines.ai/training-data-documentation/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "90236",
+    "fetched_at": "2026-12-18T12:13:22Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "de6a35f760412be6b79fa7a65082cce250498a58cdd3774e3a60b9727615b9cd",
+  "wayback": {
+    "ok": false,
+    "status_code": 503,
+    "spn_status": 503,
+    "error": "HTTP 503",
+    "answered": false,
+    "via": "spn2",
+    "requested_at": "2026-12-18T12:13:23Z",
+    "at": "2026-12-18T12:13:28Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-18T12:13:32Z"
+  }
+}

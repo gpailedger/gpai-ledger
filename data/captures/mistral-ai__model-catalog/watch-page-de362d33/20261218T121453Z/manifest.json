@@ -1,0 +1,47 @@
+{
+  "source_id": "mistral-ai/model-catalog",
+  "provider": "Mistral AI",
+  "model": "AI-governance model list",
+  "target_kind": "watch-page",
+  "sha256": "380e1851f044a68714aa405dee1dc3da5e831877030012c5affc189bcbce8ae3",
+  "size_bytes": 757889,
+  "stored_as": "raw.html",
+  "text_sha256": "a2439ad58064017914c296fb3a8c7a78c8ef117a17eba88cb243d4f64e66b1a5",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://legal.mistral.ai/ai-governance/models",
+    "final_url": "https://legal.mistral.ai/ai-governance/models/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": "W/\"cf1bef461a53964ee795f336a3edec1d-ssl\"",
+    "last_modified": null,
+    "content_length": "30845",
+    "fetched_at": "2026-12-18T12:14:53Z"
+  },
+  "prior_sha256": "b00f76bd13638710ad7770289ceb613bc31e8631863a49ed4e496346448d9be1",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261218121502/https://legal.mistral.ai/ai-governance/models/",
+    "snapshot_ts": "20261218121502",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-3a5f32200379a7b658edd6e9350aab2b2e69862f",
+    "via": "spn2",
+    "requested_at": "2026-12-18T12:14:53Z",
+    "at": "2026-12-18T12:15:14Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-18T12:15:18Z"
+  }
+}

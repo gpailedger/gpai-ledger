@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T22:28:33Z",
+  "generated_utc": "2026-12-18T11:39:23Z",
   "seed": {
     "aial_repo": "https://github.com/AIAccountabilityLab/gpai-training-transparency",
     "aial_head": "5e352608612af45894b4671f99f83f4b51378694"
@@ -4464,6 +4464,45 @@
       "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Ember' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-11-10). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
     },
     {
+      "id": "meta/muse-image-2",
+      "provider": "Meta",
+      "model": "Muse Image 2",
+      "status": "published",
+      "targets": [],
+      "hub": {
+        "series": "EU AI Act Transparency Reports",
+        "edition": "2026 - Muse Image 2",
+        "registered": "2026-12-17"
+      },
+      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Image 2' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-17). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
+    },
+    {
+      "id": "meta/muse-realtime-voice",
+      "provider": "Meta",
+      "model": "Muse Realtime Voice",
+      "status": "published",
+      "targets": [],
+      "hub": {
+        "series": "EU AI Act Transparency Reports",
+        "edition": "2026 - Muse Realtime Voice",
+        "registered": "2026-12-17"
+      },
+      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Realtime Voice' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-17). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
+    },
+    {
+      "id": "meta/muse-video-2",
+      "provider": "Meta",
+      "model": "Muse Video 2",
+      "status": "published",
+      "targets": [],
+      "hub": {
+        "series": "EU AI Act Transparency Reports",
+        "edition": "2026 - Muse Video 2",
+        "registered": "2026-12-17"
+      },
+      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Video 2' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-17). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
+    },
+    {
       "id": "meta/muse-wonder",
       "provider": "Meta",
       "model": "Muse Wonder",
@@ -4517,45 +4556,6 @@
         "left_registry": "2026-11-28"
       },
       "retired": "retired 2026-09-29: the AI Accountability Lab removed its evaluation of the FLUX.2 family entry that day (the file was reused for another model); the four FLUX.2 variants it lists separately stay tracked, and no document of this entry's own had been located"
-    },
-    {
-      "id": "meta/muse-realtime-voice",
-      "provider": "Meta",
-      "model": "Muse Realtime Voice",
-      "status": "published",
-      "targets": [],
-      "hub": {
-        "series": "EU AI Act Transparency Reports",
-        "edition": "2026 - Muse Realtime Voice",
-        "registered": "2026-12-17"
-      },
-      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Realtime Voice' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-17). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
-    },
-    {
-      "id": "meta/muse-image-2",
-      "provider": "Meta",
-      "model": "Muse Image 2",
-      "status": "published",
-      "targets": [],
-      "hub": {
-        "series": "EU AI Act Transparency Reports",
-        "edition": "2026 - Muse Image 2",
-        "registered": "2026-12-17"
-      },
-      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Image 2' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-17). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
-    },
-    {
-      "id": "meta/muse-video-2",
-      "provider": "Meta",
-      "model": "Muse Video 2",
-      "status": "published",
-      "targets": [],
-      "hub": {
-        "series": "EU AI Act Transparency Reports",
-        "edition": "2026 - Muse Video 2",
-        "registered": "2026-12-17"
-      },
-      "note": "Meta's transparency hub lists this document as the edition '2026 - Muse Video 2' of its 'EU AI Act Transparency Reports' series - the provider's own attribution of the summary to this model. The model was not in the AI Accountability Lab's metadata when it was registered here (2026-12-17). The hub serves each document through a signed, expiring address, so it is captured on the edition label."
     }
   ]
 }
