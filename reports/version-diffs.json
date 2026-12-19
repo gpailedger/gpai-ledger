@@ -24328,6 +24328,64 @@
     "to_sha256": "466a1f704997c807ccf9fcbcb507bb6acdddade1cae10d5b769da70d48e2706d",
     "computed_at": "2026-12-18T12:47:42Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261218T121420Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261219T113303Z": {
+    "verdict": "changed",
+    "similarity": 0.9901,
+    "word_delta": 59,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "webhooks beta User profiles",
+        "new": "beta Linked cloud accounts User"
+      },
+      {
+        "op": "insert",
+        "old": "Migration Reference How tool",
+        "new": "Reference Raw JSON schema Extract data Classify content Format API responses With strict tool use Schema rules SDK helpers Troubleshooting structured outputs How"
+      },
+      {
+        "op": "delete",
+        "old": "excel in: Performance: Top-tier results in reasoning,",
+        "new": "models excel at reasoning, coding,"
+      },
+      {
+        "op": "replace",
+        "old": "processing. See Prompting best practices for general",
+        "new": "processing. For general"
+      },
+      {
+        "op": "replace",
+        "old": "guidance. Engaging responses: Claude models are ideal for applications",
+        "new": "guidance, see Prompting best practices . Claude s engaging responses suit applications"
+      },
+      {
+        "op": "replace",
+        "old": "that require rich, human-like",
+        "new": "that need rich,"
+      },
+      {
+        "op": "replace",
+        "old": "prefer more concise responses, adjust your prompts to",
+        "new": "prefer shorter responses, use prompt engineering to"
+      },
+      {
+        "op": "delete",
+        "old": "the output length you want. Refer to the prompt engineering guides for details. Output quality: When",
+        "new": "toward the length you want. When migrating"
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261218T121420Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261219T113303Z",
+    "from_sha256": "466a1f704997c807ccf9fcbcb507bb6acdddade1cae10d5b769da70d48e2706d",
+    "to_sha256": "dbb71898e78c37941643d9dc34080aac816807f4c1c1709cc1d6a42b90edb405",
+    "computed_at": "2026-12-19T12:10:14Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -67715,6 +67773,39 @@
     "from_sha256": "0c784c62a47c6e1c57c02223995393c6735d00775199bdc07a1a209acc3478ca",
     "to_sha256": "c66858f1cf0e37dd14c7691f96c25ca50d40b2d2bc6b3ef00a8147c935ed36e2",
     "computed_at": "2026-12-18T12:47:42Z"
+  },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261218T121358Z>captures/openai__model-catalog/watch-page-0e5ba652/20261219T113217Z": {
+    "verdict": "changed",
+    "similarity": 0.9958,
+    "word_delta": 15,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Configuring Agents Sessions Run",
+        "new": "Agents Prebuilt agents Code review agent CI diagnosis agent Security review agent Sessions"
+      },
+      {
+        "op": "replace",
+        "old": "translation GPT-Live-1.1 Full-duplex",
+        "new": "translation GPT-Live-1.2 Full-duplex"
+      },
+      {
+        "op": "replace",
+        "old": "model for multilingual conversations. GPT-Realtime-2.1",
+        "new": "model with live video input. GPT-Realtime-2.1 Reasoning"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261218T121358Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261219T113217Z",
+    "from_sha256": "c66858f1cf0e37dd14c7691f96c25ca50d40b2d2bc6b3ef00a8147c935ed36e2",
+    "to_sha256": "46751f0d5afa6a3079888dd9d46b0659158dd5b93e9ea9d8fe7b0ab33b655655",
+    "computed_at": "2026-12-19T12:10:14Z"
   },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
