@@ -38,12 +38,21 @@
   },
   "wayback": {
     "ok": false,
-    "status_code": 503,
-    "spn_status": 503,
-    "error": "HTTP 503",
-    "answered": false,
+    "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=120)\"))",
     "via": "spn2",
-    "requested_at": "2026-12-19T12:07:18Z",
-    "at": "2026-12-19T12:07:23Z"
-  }
+    "requested_at": "2026-12-20T12:12:42Z",
+    "at": "2026-12-20T12:14:44Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "status_code": 503,
+      "spn_status": 503,
+      "error": "HTTP 503",
+      "answered": false,
+      "via": "spn2",
+      "requested_at": "2026-12-19T12:07:18Z",
+      "at": "2026-12-19T12:07:23Z"
+    }
+  ]
 }

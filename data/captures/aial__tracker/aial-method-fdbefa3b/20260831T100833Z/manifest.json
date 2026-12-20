@@ -37,14 +37,17 @@
     "at": "2026-08-31T10:08:39Z"
   },
   "wayback": {
-    "ok": false,
-    "status_code": 503,
-    "spn_status": 503,
-    "error": "HTTP 503",
-    "answered": false,
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261220120816/https://raw.githubusercontent.com/AIAccountabilityLab/gpai-training-transparency/6f96f3797b190af176c8d53bf1e04fe4675992c6/public/index.html",
+    "snapshot_ts": "20261220120816",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-3b798c0ab37115fa698350814435a18e5fe82f75",
     "via": "spn2",
-    "requested_at": "2026-12-19T12:00:52Z",
-    "at": "2026-12-19T12:00:57Z"
+    "requested_at": "2026-12-20T12:08:09Z",
+    "at": "2026-12-20T12:08:22Z"
   },
   "wayback_attempts": [
     {
@@ -53,6 +56,16 @@
       "via": "spn2",
       "requested_at": "2026-12-18T12:46:31Z",
       "at": "2026-12-18T12:46:55Z"
+    },
+    {
+      "ok": false,
+      "status_code": 503,
+      "spn_status": 503,
+      "error": "HTTP 503",
+      "answered": false,
+      "via": "spn2",
+      "requested_at": "2026-12-19T12:00:52Z",
+      "at": "2026-12-19T12:00:57Z"
     }
   ]
 }
