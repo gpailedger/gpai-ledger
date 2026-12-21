@@ -24386,6 +24386,44 @@
     "to_sha256": "dbb71898e78c37941643d9dc34080aac816807f4c1c1709cc1d6a42b90edb405",
     "computed_at": "2026-12-19T12:10:14Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261219T113303Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261221T140237Z": {
+    "verdict": "changed",
+    "similarity": 0.9899,
+    "word_delta": 56,
+    "moved_words": 2,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Streaming refusals",
+        "new": "Streaming refusals"
+      },
+      {
+        "op": "insert",
+        "old": "Compromised tunnel Configuration Network requirements",
+        "new": "tunnel MCP tunnel stack configuration in Claude Enterprise Network"
+      },
+      {
+        "op": "insert",
+        "old": "ID Releases Fallback credit Prefix checks",
+        "new": "Releases Server-side fallback Client-side fallback Fallback credit Refusals and fallback examples Retry on another model Stream with fallback Recover a rejected retry Retry batch requests Prefix"
+      },
+      {
+        "op": "replace",
+        "old": "boxes Steering and cost control Tool and multi-turn workflows Troubleshooting thinking Extended thinking legacy Per-message",
+        "new": "boxes Adaptive thinking Progress updates Interleaved thinking Extended thinking Turn off thinking Thinking examples Stream summaries Think across tool calls Remind a quiet agent Compare effort levels Read a tool loop Per-message"
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261219T113303Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261221T140237Z",
+    "from_sha256": "dbb71898e78c37941643d9dc34080aac816807f4c1c1709cc1d6a42b90edb405",
+    "to_sha256": "61333da31d21eadd5b7243d656d37969ae92bd9fec9d40e2e623b9091e775704",
+    "computed_at": "2026-12-21T14:33:39Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
