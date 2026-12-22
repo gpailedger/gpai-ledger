@@ -11837,6 +11837,64 @@
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:43Z"
   },
+  "anthropic/claude-haiku-5-5::provider-live-e8cea877::captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261218T115430Z>captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261222T131526Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-haiku-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261218T115430Z",
+    "to_dir": "captures/anthropic__claude-haiku-5-5/provider-live-e8cea877/20261222T131526Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:28Z"
+  },
   "anthropic/claude-mythos-5-fable-5::aial-eval-a92f063d::captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20260916T072549Z>captures/anthropic__claude-mythos-5-fable-5/aial-eval-a92f063d/20261102T135353Z": {
     "verdict": "changed",
     "similarity": 0.9982,
@@ -13470,6 +13528,64 @@
     "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:41Z"
+  },
+  "anthropic/claude-mythos-5-fable-5::provider-live-e8cea877::captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261218T115505Z>captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261222T131559Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-mythos-5-fable-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261218T115505Z",
+    "to_dir": "captures/anthropic__claude-mythos-5-fable-5/provider-live-e8cea877/20261222T131559Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:05Z"
   },
   "anthropic/claude-mythos-preview::aial-eval-66991146::captures/anthropic__claude-mythos-preview/aial-eval-66991146/20260916T072605Z>captures/anthropic__claude-mythos-preview/aial-eval-66991146/20261102T135410Z": {
     "verdict": "changed",
@@ -15132,6 +15248,64 @@
     "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:41Z"
+  },
+  "anthropic/claude-mythos-preview::provider-live-e8cea877::captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261218T115531Z>captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261222T131618Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-mythos-preview",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261218T115531Z",
+    "to_dir": "captures/anthropic__claude-mythos-preview/provider-live-e8cea877/20261222T131618Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:05Z"
   },
   "anthropic/claude-opus-4-1::aial-eval-page-d8efef16::captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T103131Z>captures/anthropic__claude-opus-4-1/aial-eval-page-d8efef16/20260831T111139Z": {
     "verdict": "identical-text",
@@ -17047,6 +17221,64 @@
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:41Z"
   },
+  "anthropic/claude-opus-4-7::provider-live-e8cea877::captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261218T115602Z>captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261222T131643Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-7",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261218T115602Z",
+    "to_dir": "captures/anthropic__claude-opus-4-7/provider-live-e8cea877/20261222T131643Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:05Z"
+  },
   "anthropic/claude-opus-4-8::aial-eval-ccf24ea3::captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20260916T072714Z>captures/anthropic__claude-opus-4-8/aial-eval-ccf24ea3/20261102T135449Z": {
     "verdict": "changed",
     "similarity": 0.9964,
@@ -18793,6 +19025,64 @@
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:41Z"
   },
+  "anthropic/claude-opus-4-8::provider-live-e8cea877::captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261218T115627Z>captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261222T131704Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-opus-4-8",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261218T115627Z",
+    "to_dir": "captures/anthropic__claude-opus-4-8/provider-live-e8cea877/20261222T131704Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:06Z"
+  },
   "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261128T190955Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261209T193319Z": {
     "verdict": "changed",
     "similarity": 0.9669,
@@ -19012,6 +19302,64 @@
     "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:43Z"
+  },
+  "anthropic/claude-opus-5-5::provider-live-e8cea877::captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261218T115653Z>captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261222T131724Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-opus-5-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261218T115653Z",
+    "to_dir": "captures/anthropic__claude-opus-5-5/provider-live-e8cea877/20261222T131724Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:28Z"
   },
   "anthropic/claude-opus-5::aial-eval-5dbb196d::captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20260916T072732Z>captures/anthropic__claude-opus-5/aial-eval-5dbb196d/20261102T135508Z": {
     "verdict": "changed",
@@ -20758,6 +21106,64 @@
     "from_sha256": "886a0c093f571cbceb7afe719a25e477487a6c723b440b4307b7507e5f4f69d8",
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:41Z"
+  },
+  "anthropic/claude-opus-5::provider-live-e8cea877::captures/anthropic__claude-opus-5/provider-live-e8cea877/20261218T115731Z>captures/anthropic__claude-opus-5/provider-live-e8cea877/20261222T131744Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-opus-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261218T115731Z",
+    "to_dir": "captures/anthropic__claude-opus-5/provider-live-e8cea877/20261222T131744Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:06Z"
   },
   "anthropic/claude-sonnet-4-5::aial-eval-page-f97f1e34::captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T103210Z>captures/anthropic__claude-sonnet-4-5/aial-eval-page-f97f1e34/20260831T111221Z": {
     "verdict": "identical-text",
@@ -22617,6 +23023,64 @@
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:41Z"
   },
+  "anthropic/claude-sonnet-5::provider-live-e8cea877::captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261218T115829Z>captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261222T131824Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/claude-sonnet-5",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261218T115829Z",
+    "to_dir": "captures/anthropic__claude-sonnet-5/provider-live-e8cea877/20261222T131824Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:06Z"
+  },
   "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20260819T150334Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20260821T111045Z": {
     "verdict": "changed",
     "similarity": 0.9823,
@@ -24424,6 +24888,224 @@
     "to_sha256": "61333da31d21eadd5b7243d656d37969ae92bd9fec9d40e2e623b9091e775704",
     "computed_at": "2026-12-21T14:33:39Z"
   },
+  "anthropic/model-catalog::watch-page-2536dd9f::captures/anthropic__model-catalog/watch-page-2536dd9f/20261221T140237Z>captures/anthropic__model-catalog/watch-page-2536dd9f/20261222T133132Z": {
+    "verdict": "changed",
+    "similarity": 0.9826,
+    "word_delta": 150,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Opus 5.5 For",
+        "new": "Opus 5.6 For"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 The",
+        "new": "Sonnet 5.6 The"
+      },
+      {
+        "op": "insert",
+        "old": "API Claude Tag",
+        "new": "Claude Academy enrollments Claude Tag"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 Claude",
+        "new": "Opus 5.6 Claude"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 Claude",
+        "new": "Sonnet 5.6 Claude"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 What",
+        "new": "Opus 5.6 What"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 Prompting",
+        "new": "Opus 5.6 Prompting"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 Claude",
+        "new": "Opus 5.6 Claude"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 migration",
+        "new": "Opus 5.6 migration"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 What",
+        "new": "Sonnet 5.6 What"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 Prompting",
+        "new": "Sonnet 5.6 Prompting"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 Claude",
+        "new": "Sonnet 5.6 Claude"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 migration",
+        "new": "Sonnet 5.6 migration"
+      },
+      {
+        "op": "insert",
+        "old": "SDK helpers Troubleshooting",
+        "new": "SDK helpers Later models Output that never matches Troubleshooting"
+      },
+      {
+        "op": "insert",
+        "old": "tunnels quickstart Manage in",
+        "new": "quickstart for Claude Platform Manage"
+      },
+      {
+        "op": "insert",
+        "old": "tunnels security Troubleshoot MCP tunnels MCP tunnels reference Migration from",
+        "new": "security on Claude Platform Troubleshoot MCP tunnels on Claude Platform MCP tunnels reference for Claude Platform Migration"
+      },
+      {
+        "op": "insert",
+        "old": "Progress updates Interleaved",
+        "new": "Progress updates Thinking titles Interleaved"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 Speed",
+        "new": "Opus 5.6 Speed"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 Speed",
+        "new": "Sonnet 5.6 Speed"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 for",
+        "new": "Opus 5.6 for"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 at",
+        "new": "Opus 5.6 at"
+      },
+      {
+        "op": "delete",
+        "old": "capabilities, vision, and",
+        "new": "multilingual capabilities, and tool"
+      },
+      {
+        "op": "insert",
+        "old": "tool use. Feature Claude",
+        "new": "use. If your organization uses zero data retention, check the data retention requirements before you choose Claude Opus 5.6 or Claude Fable 5.2. Feature"
+      },
+      {
+        "op": "replace",
+        "old": "Opus 5.5 For",
+        "new": "Opus 5.6 For"
+      },
+      {
+        "op": "replace",
+        "old": "Sonnet 5.5 The",
+        "new": "Sonnet 5.6 The"
+      },
+      {
+        "op": "replace",
+        "old": "claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5",
+        "new": "claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5"
+      },
+      {
+        "op": "insert",
+        "old": "on Adaptive Adaptive Default",
+        "new": "Adaptive always on Adaptive"
+      },
+      {
+        "op": "replace",
+        "old": "medium high medium Context",
+        "new": "high medium medium medium Context"
+      },
+      {
+        "op": "replace",
+        "old": "2026 Jun 2026 Jun 2026",
+        "new": "2026 Oct 2026 Oct 2026"
+      },
+      {
+        "op": "replace",
+        "old": "2026 Jun 2026 Jun 2026",
+        "new": "2026 Oct 2026 Oct 2026"
+      },
+      {
+        "op": "replace",
+        "old": "than September 22, 2027",
+        "new": "than December 21, 2027"
+      },
+      {
+        "op": "replace",
+        "old": "than September 28, 2027",
+        "new": "than December 21, 2027"
+      },
+      {
+        "op": "replace",
+        "old": "claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5",
+        "new": "claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5"
+      },
+      {
+        "op": "replace",
+        "old": "ID global.anthropic.claude-fable-5-2 anthropic.claude-opus-5-5 anthropic.claude-sonnet-5-5 anthropic.claude-haiku-5-5",
+        "new": "global.anthropic.claude-fable-5-2 global.anthropic.claude-opus-5-6 global.anthropic.claude-sonnet-5-6 anthropic.claude-haiku-5-5"
+      },
+      {
+        "op": "replace",
+        "old": "claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5",
+        "new": "claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5"
+      },
+      {
+        "op": "replace",
+        "old": "claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5",
+        "new": "claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5"
+      },
+      {
+        "op": "replace",
+        "old": "claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5",
+        "new": "claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5"
+      },
+      {
+        "op": "replace",
+        "old": "claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5",
+        "new": "claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 claude-haiku-5-5"
+      },
+      {
+        "op": "replace",
+        "old": "see the migration guides",
+        "new": "see Migration guides"
+      },
+      {
+        "op": "replace",
+        "old": "see model deprecations",
+        "new": "see Model deprecations"
+      }
+    ],
+    "source": "anthropic/model-catalog",
+    "target": "watch-page-2536dd9f",
+    "from_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261221T140237Z",
+    "to_dir": "captures/anthropic__model-catalog/watch-page-2536dd9f/20261222T133132Z",
+    "from_sha256": "61333da31d21eadd5b7243d656d37969ae92bd9fec9d40e2e623b9091e775704",
+    "to_sha256": "a5d8b99fb4c4c47e8e9eb3cb538496dc02585465c1fa160b7857efd085068518",
+    "computed_at": "2026-12-22T14:07:28Z"
+  },
   "anthropic/mythos5-1::aial-eval-038ecb30::captures/anthropic__mythos5-1/aial-eval-038ecb30/20260913T114727Z>captures/anthropic__mythos5-1/aial-eval-038ecb30/20261020T103011Z": {
     "verdict": "changed",
     "similarity": 0.9985,
@@ -25603,6 +26285,64 @@
     "to_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
     "computed_at": "2026-12-18T12:47:43Z"
   },
+  "anthropic/mythos5-1::provider-live-e8cea877::captures/anthropic__mythos5-1/provider-live-e8cea877/20261218T115907Z>captures/anthropic__mythos5-1/provider-live-e8cea877/20261222T131902Z": {
+    "verdict": "changed",
+    "similarity": 0.9616,
+    "word_delta": 165,
+    "moved_words": 4,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "moved",
+        "old": "Copy link for Claude",
+        "new": "Copy link for Claude"
+      },
+      {
+        "op": "insert",
+        "old": "Other Documents SOC 2",
+        "new": "Documents Other resources SOC"
+      },
+      {
+        "op": "delete",
+        "old": "Claude Certification Package Overview Certification Package Overview Download Claude Certification Package Overview Opens in new tab Claude for",
+        "new": "FedRAMP Claude for"
+      },
+      {
+        "op": "insert",
+        "old": "providers Claude Opus",
+        "new": "providers Claude Sonnet 5.6 Model Documentation Form Sonnet 5.6 Model Documentation Form View Claude Sonnet 5.6 Model Documentation Form Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Model Documentation",
+        "new": "Model Documentation Form Claude Opus 5.6 Model Documentation Form Copy link for Claude Opus 5.6 Model Documentation Form View Claude Opus 5.6 Model Documentation"
+      },
+      {
+        "op": "insert",
+        "old": "Summary Claude Opus",
+        "new": "Summary Claude Sonnet 5.6 Training Data Summary Copy link for Claude Sonnet 5.6 Training Data Summary View Claude Sonnet 5.6 Training Data Summary Claude"
+      },
+      {
+        "op": "insert",
+        "old": "5.5 Training Data",
+        "new": "Training Data Summary Claude Opus 5.6 Training Data Summary Copy link for Claude Opus 5.6 Training Data Summary View Claude Opus 5.6 Training Data"
+      },
+      {
+        "op": "insert",
+        "old": "Overview Opens in",
+        "new": "Overview Other resources Claude Enterprise Secure Configuration Guide Copy link for Claude Enterprise Secure Configuration Guide View Claude Enterprise Secure Configuration Guide Claude Enterprise FedRAMP20x Progress Page Copy link for Claude Enterprise FedRAMP20x Progress Page View Claude Enterpris"
+      }
+    ],
+    "source": "anthropic/mythos5-1",
+    "target": "provider-live-e8cea877",
+    "from_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261218T115907Z",
+    "to_dir": "captures/anthropic__mythos5-1/provider-live-e8cea877/20261222T131902Z",
+    "from_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+    "to_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+    "computed_at": "2026-12-22T14:07:28Z"
+  },
   "anthropic/trust-center-bundle::provider-live-9af5dc02::captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260819T202531Z>captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20260902T061659Z": {
     "verdict": "changed",
     "similarity": 0.9205,
@@ -25767,6 +26507,34 @@
         "computed_at": "2026-11-10T14:35:13Z"
       }
     ]
+  },
+  "anthropic/trust-center-bundle::provider-live-9af5dc02::captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20261110T142204Z>captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20261222T133331Z": {
+    "verdict": "changed",
+    "similarity": 0.9151,
+    "word_delta": 2755,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with pypdf 6.21.4",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Content Claude Sonnet",
+        "new": "Content Claude Opus 5.6 Training Data Summary Version of the Summary: Version 1 Last update: December 21, 2026 General information 1. General information 1.1. Provider identification Provider name and contact details: Anthropic Ireland, Limited 6th Floor South Bank House, Barrow Street, Dublin 4, Du"
+      },
+      {
+        "op": "insert",
+        "old": "Summary 8 Public",
+        "new": "8 Public Summary of Training Content Claude Sonnet 5.6 Training Data Summary Version of the Summary: Version 1 Last update: December 21, 2026 General information 1. General information 1.1. Provider identification Provider name and contact details: Anthropic Ireland, Limited 6th Floor South Bank Hou"
+      }
+    ],
+    "source": "anthropic/trust-center-bundle",
+    "target": "provider-live-9af5dc02",
+    "from_dir": "captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20261110T142204Z",
+    "to_dir": "captures/anthropic__trust-center-bundle/provider-live-9af5dc02/20261222T133331Z",
+    "from_sha256": "46eed5e6b09c8867b9dee9ff42c421396d3639ba82352f3849ec8b2d69d84985",
+    "to_sha256": "eeaf94d4cc57cb0150f7d55d1522e4d85d055f9924b7eec02c9a0fd89a366bd5",
+    "computed_at": "2026-12-22T14:07:27Z"
   },
   "black-forest-labs/flux-2-klein::aial-eval-page-b9079221::captures/black-forest-labs__flux-2-klein/aial-eval-page-b9079221/20260831T103246Z>captures/black-forest-labs__flux-2-klein/aial-eval-page-b9079221/20260831T111322Z": {
     "verdict": "identical-text",
@@ -67844,6 +68612,44 @@
     "from_sha256": "c66858f1cf0e37dd14c7691f96c25ca50d40b2d2bc6b3ef00a8147c935ed36e2",
     "to_sha256": "46751f0d5afa6a3079888dd9d46b0659158dd5b93e9ea9d8fe7b0ab33b655655",
     "computed_at": "2026-12-19T12:10:14Z"
+  },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261219T113217Z>captures/openai__model-catalog/watch-page-0e5ba652/20261222T133057Z": {
+    "verdict": "changed",
+    "similarity": 0.9932,
+    "word_delta": 37,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "practices Promptfoo Cost and",
+        "new": "Promptfoo Get started OpenAI-hosted setup Targets Evals Red team scans Findings and reports Cost"
+      },
+      {
+        "op": "insert",
+        "old": "posts Recent Building a",
+        "new": "Recent Web-based agent collaboration with dots Building"
+      },
+      {
+        "op": "delete",
+        "old": "Security How I stay in the flow with Ultrafast Topics",
+        "new": "Codex Security Topics General"
+      },
+      {
+        "op": "insert",
+        "old": "defenders GPT-6 Cyber",
+        "new": "defenders GPT-6.2 Cyber Investigate vulnerabilities in code and binaries, then verify fixes. GPT-6 Cyber"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261219T113217Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261222T133057Z",
+    "from_sha256": "46751f0d5afa6a3079888dd9d46b0659158dd5b93e9ea9d8fe7b0ab33b655655",
+    "to_sha256": "eade1bad1c32b16914ca4000b1d3e1de0d2aed0c16799b2ee23f5645b5482bb0",
+    "computed_at": "2026-12-22T14:07:27Z"
   },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",

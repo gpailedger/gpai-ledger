@@ -1,0 +1,53 @@
+{
+  "source_id": "anthropic/claude-haiku-5-5",
+  "provider": "Anthropic",
+  "model": "Claude Haiku 5.5",
+  "target_kind": "provider-live",
+  "sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+  "size_bytes": 328243,
+  "stored_as": "raw.html",
+  "text_sha256": "23830c1f4a5dfc0fc90290a35d17761e1d6ee13aa2b3cfa7415295140b17bc34",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://trust.anthropic.com/resources",
+    "final_url": "https://trust.anthropic.com/resources",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "328243",
+    "fetched_at": "2026-12-22T13:15:26Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "44d225fd243a3b72344a4e94a36ad78baf1ad1d3d44b3cc053710795b3977272",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261222131530/https://trust.anthropic.com/resources",
+    "snapshot_ts": "20261222131530",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-860dce7cff4f5e89188c16a41828ee4f2ff40665",
+    "via": "spn2",
+    "requested_at": "2026-12-22T13:15:26Z",
+    "at": "2026-12-22T13:15:43Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-22T13:15:50Z"
+  }
+}
