@@ -1,0 +1,53 @@
+{
+  "source_id": "anthropic/claude-opus-4-8",
+  "provider": "Anthropic",
+  "model": "Claude Opus 4.8",
+  "target_kind": "provider-live",
+  "sha256": "0e9f44a41b070c3445edf732a387195ee0a60eefffa4d3763f56ff1d8a104f4f",
+  "size_bytes": 331588,
+  "stored_as": "raw.html",
+  "text_sha256": "1f8912dca04edc1651223ff63e0c547b5f19ad948fe640c7aa38be37d6b04f04",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://trust.anthropic.com/resources",
+    "final_url": "https://trust.anthropic.com/resources",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "331588",
+    "fetched_at": "2026-12-23T12:59:33Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 0,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "a32bb38f6aee6c49a130edca93f69a5c0d7ea3bc2a15338f85500ab277b19a7c",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20261223125942/https://trust.anthropic.com/resources",
+    "snapshot_ts": "20261223125942",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-860dce7cff4f5e89188c16a41828ee4f2ff40665",
+    "via": "spn2",
+    "requested_at": "2026-12-23T13:01:32Z",
+    "at": "2026-12-23T13:01:44Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2026-12-23T13:01:49Z"
+  }
+}
