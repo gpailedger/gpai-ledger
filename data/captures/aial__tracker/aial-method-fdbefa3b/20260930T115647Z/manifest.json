@@ -35,5 +35,12 @@
     ],
     "errors": [],
     "at": "2026-09-30T11:56:51Z"
+  },
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "via": "spn2",
+    "requested_at": "2026-12-25T13:37:12Z",
+    "at": "2026-12-25T13:37:36Z"
   }
 }
