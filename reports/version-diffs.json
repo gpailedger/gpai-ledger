@@ -43119,6 +43119,19 @@
     "to_sha256": "3b84558c1a938d1ad0586a76f0f5b439de60e17afd6c769d444571e60177bdb4",
     "computed_at": "2026-12-17T13:06:31Z"
   },
+  "google/transparency-bucket::watch-page-81cd3682::captures/google__transparency-bucket/watch-page-81cd3682/20261217T123220Z>captures/google__transparency-bucket/watch-page-81cd3682/20261229T142911Z": {
+    "verdict": "no-text",
+    "same_tool": false,
+    "rule": "identity-v5",
+    "compared_via": "stored extracts (no extracted text for the previous and newest capture)",
+    "source": "google/transparency-bucket",
+    "target": "watch-page-81cd3682",
+    "from_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261217T123220Z",
+    "to_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261229T142911Z",
+    "from_sha256": "3b84558c1a938d1ad0586a76f0f5b439de60e17afd6c769d444571e60177bdb4",
+    "to_sha256": "771fc7fe49d3b21eb5353a6b851ce9603d2ceecbf10365b80daf10e880c12860",
+    "computed_at": "2026-12-29T14:59:47Z"
+  },
   "google/veo-3-1::aial-eval-3021560e::captures/google__veo-3-1/aial-eval-3021560e/20260829T143404Z>captures/google__veo-3-1/aial-eval-3021560e/20261117T152829Z": {
     "verdict": "changed",
     "similarity": 0.9968,
@@ -70426,6 +70439,34 @@
     "from_sha256": "eade1bad1c32b16914ca4000b1d3e1de0d2aed0c16799b2ee23f5645b5482bb0",
     "to_sha256": "cfe92b44feec3868d4a88d75f1e4da8ed4ab9898ebf614e6c64262d3221a602d",
     "computed_at": "2026-12-23T13:50:55Z"
+  },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261223T131741Z>captures/openai__model-catalog/watch-page-0e5ba652/20261229T142731Z": {
+    "verdict": "changed",
+    "similarity": 0.9988,
+    "word_delta": 8,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "delete",
+        "old": "Reasoning models Reasoning best practices Images",
+        "new": "Reasoning models Images"
+      },
+      {
+        "op": "delete",
+        "old": "Reasoning models Reasoning best practices Images",
+        "new": "Reasoning models Images"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261223T131741Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261229T142731Z",
+    "from_sha256": "cfe92b44feec3868d4a88d75f1e4da8ed4ab9898ebf614e6c64262d3221a602d",
+    "to_sha256": "e633a86aa55cfa7b7b990a298df7f2fa3f5b816aa398660a5bfff809555d51c0",
+    "computed_at": "2026-12-29T14:59:47Z"
   },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
