@@ -70468,6 +70468,39 @@
     "to_sha256": "e633a86aa55cfa7b7b990a298df7f2fa3f5b816aa398660a5bfff809555d51c0",
     "computed_at": "2026-12-29T14:59:47Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261229T142731Z>captures/openai__model-catalog/watch-page-0e5ba652/20261230T134106Z": {
+    "verdict": "changed",
+    "similarity": 0.996,
+    "word_delta": 19,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "posts Recent Web-based agent",
+        "new": "Recent How to make your 3D worlds sound better Web-based"
+      },
+      {
+        "op": "delete",
+        "old": "Codex Building security review into your SDLC with Codex Security Topics",
+        "new": "with Codex Topics General"
+      },
+      {
+        "op": "insert",
+        "old": "SDK Audio Codex Life",
+        "new": "SDK Audio Audio, Codex Codex Life"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261229T142731Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261230T134106Z",
+    "from_sha256": "e633a86aa55cfa7b7b990a298df7f2fa3f5b816aa398660a5bfff809555d51c0",
+    "to_sha256": "5e4cc7646e0c27cb462b438f849a9c63d03360619c667ce889dde3969bccef56",
+    "computed_at": "2026-12-30T14:16:04Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,

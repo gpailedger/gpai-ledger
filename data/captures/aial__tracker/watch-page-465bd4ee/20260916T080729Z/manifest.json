@@ -22,10 +22,16 @@
   "prior_sha256": "6930a5f6520ed86e304f37715909c7a7d65f1ff635ec1710f13b352429f0a416",
   "wayback": {
     "ok": false,
-    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "status_code": 200,
+    "spn_status": 200,
+    "error": "error:service-unavailable",
+    "status_ext": "error:service-unavailable",
+    "message": "The target server returned a service unavailable error for https://aial.ie/research/gpai-training-transparency/. (HTTP status=503)",
+    "answered": true,
+    "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
     "via": "spn2",
-    "requested_at": "2026-12-29T14:58:39Z",
-    "at": "2026-12-29T14:59:04Z"
+    "requested_at": "2026-12-30T14:10:52Z",
+    "at": "2026-12-30T14:10:58Z"
   },
   "ots": {
     "ok": true,
@@ -45,6 +51,13 @@
       "via": "spn2",
       "requested_at": "2026-09-16T08:07:29Z",
       "at": "2026-09-16T08:07:45Z"
+    },
+    {
+      "ok": false,
+      "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+      "via": "spn2",
+      "requested_at": "2026-12-29T14:58:39Z",
+      "at": "2026-12-29T14:59:04Z"
     }
   ]
 }
