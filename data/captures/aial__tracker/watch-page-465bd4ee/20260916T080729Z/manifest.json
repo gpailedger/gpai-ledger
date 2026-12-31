@@ -24,14 +24,14 @@
     "ok": false,
     "status_code": 200,
     "spn_status": 200,
-    "error": "error:service-unavailable",
-    "status_ext": "error:service-unavailable",
-    "message": "The target server returned a service unavailable error for https://aial.ie/research/gpai-training-transparency/. (HTTP status=503)",
+    "error": "error:no-captures",
+    "status_ext": "error:no-captures",
+    "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
     "answered": true,
     "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
     "via": "spn2",
-    "requested_at": "2026-12-30T14:10:52Z",
-    "at": "2026-12-30T14:10:58Z"
+    "requested_at": "2026-12-31T14:26:25Z",
+    "at": "2026-12-31T14:26:32Z"
   },
   "ots": {
     "ok": true,
@@ -58,6 +58,19 @@
       "via": "spn2",
       "requested_at": "2026-12-29T14:58:39Z",
       "at": "2026-12-29T14:59:04Z"
+    },
+    {
+      "ok": false,
+      "status_code": 200,
+      "spn_status": 200,
+      "error": "error:service-unavailable",
+      "status_ext": "error:service-unavailable",
+      "message": "The target server returned a service unavailable error for https://aial.ie/research/gpai-training-transparency/. (HTTP status=503)",
+      "answered": true,
+      "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
+      "via": "spn2",
+      "requested_at": "2026-12-30T14:10:52Z",
+      "at": "2026-12-30T14:10:58Z"
     }
   ]
 }

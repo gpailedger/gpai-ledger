@@ -22,10 +22,16 @@
   "prior_sha256": "1c427e433b23b03473b058fbf32b84035f629584d538c99bc2ced125a6069ca5",
   "wayback": {
     "ok": false,
-    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "status_code": 200,
+    "spn_status": 200,
+    "error": "error:no-captures",
+    "status_ext": "error:no-captures",
+    "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
+    "answered": true,
+    "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
     "via": "spn2",
-    "requested_at": "2026-12-30T14:11:28Z",
-    "at": "2026-12-30T14:11:28Z"
+    "requested_at": "2026-12-31T14:27:03Z",
+    "at": "2026-12-31T14:27:10Z"
   },
   "ots": {
     "ok": true,
@@ -45,6 +51,13 @@
       "via": "spn2",
       "requested_at": "2026-10-20T10:51:22Z",
       "at": "2026-10-20T10:51:38Z"
+    },
+    {
+      "ok": false,
+      "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+      "via": "spn2",
+      "requested_at": "2026-12-30T14:11:28Z",
+      "at": "2026-12-30T14:11:28Z"
     }
   ]
 }
