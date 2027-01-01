@@ -1,0 +1,47 @@
+{
+  "source_id": "microsoft/model-catalog",
+  "provider": "Microsoft",
+  "model": "MAI models index",
+  "target_kind": "watch-page",
+  "sha256": "28ca051e2cf0480ebff1e6134569d487521d638d2fff62b443543991f58f18d9",
+  "size_bytes": 205833,
+  "stored_as": "raw.html",
+  "text_sha256": "4e102945641c212eb264a193f4c02ca5a72eed86024e83fac36269a441c6a239",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://microsoft.ai/models/",
+    "final_url": "https://microsoft.ai/models/",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2027-01-01T14:28:01Z"
+  },
+  "prior_sha256": "38c8c59f9eec352bac3d64b4eae1c5f07aca5efec90599dc6a309121ad5fd722",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20270101142834/https://microsoft.ai/models/",
+    "snapshot_ts": "20270101142834",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-8121800ef7d96a2a01c53946b60122ec6f9ffda9",
+    "via": "spn2",
+    "requested_at": "2027-01-01T14:28:01Z",
+    "at": "2027-01-01T14:28:50Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2027-01-01T14:28:55Z"
+  }
+}

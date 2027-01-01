@@ -30,8 +30,8 @@
     "answered": true,
     "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
     "via": "spn2",
-    "requested_at": "2026-12-31T14:25:33Z",
-    "at": "2026-12-31T14:26:13Z"
+    "requested_at": "2027-01-01T14:55:31Z",
+    "at": "2027-01-01T14:56:47Z"
   },
   "ots": {
     "ok": true,
@@ -76,6 +76,19 @@
       "via": "spn2",
       "requested_at": "2026-12-30T14:09:17Z",
       "at": "2026-12-30T14:10:40Z"
+    },
+    {
+      "ok": false,
+      "status_code": 200,
+      "spn_status": 200,
+      "error": "error:no-captures",
+      "status_ext": "error:no-captures",
+      "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
+      "answered": true,
+      "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
+      "via": "spn2",
+      "requested_at": "2026-12-31T14:25:33Z",
+      "at": "2026-12-31T14:26:13Z"
     }
   ]
 }

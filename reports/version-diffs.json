@@ -29734,6 +29734,29 @@
     "to_sha256": "49ea328afcb724a1307663d6b512cbf91cd8e105e89815ff5f4b72d53dec5661",
     "computed_at": "2026-12-16T02:24:43Z"
   },
+  "black-forest-labs/flux-3::provider-live-83752ad3::captures/black-forest-labs__flux-3/provider-live-83752ad3/20261216T015417Z>captures/black-forest-labs__flux-3/provider-live-83752ad3/20270101T141553Z": {
+    "verdict": "changed",
+    "similarity": 0.9978,
+    "word_delta": 1,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "reserved. 2026 BLACK",
+        "new": "reserved. 2027 BLACK"
+      }
+    ],
+    "source": "black-forest-labs/flux-3",
+    "target": "provider-live-83752ad3",
+    "from_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20261216T015417Z",
+    "to_dir": "captures/black-forest-labs__flux-3/provider-live-83752ad3/20270101T141553Z",
+    "from_sha256": "49ea328afcb724a1307663d6b512cbf91cd8e105e89815ff5f4b72d53dec5661",
+    "to_sha256": "2785217f994ae531a6e8a15a30b76111cc1747d79b31872634b4b106f3912d15",
+    "computed_at": "2027-01-01T14:59:23Z"
+  },
   "bria-ai/bria::aial-eval-61fc240e::captures/bria-ai__bria/aial-eval-61fc240e/20260916T073106Z>captures/bria-ai__bria/aial-eval-61fc240e/20260930T113209Z": {
     "verdict": "changed",
     "similarity": 0.9986,
@@ -38289,6 +38312,29 @@
     "to_sha256": "e1a03c7ec22e216a31a91bf32f3ab85432ba6ca981a9e8e329331a45f43e56f0",
     "computed_at": "2026-12-11T23:04:36Z"
   },
+  "domyn/domyn::provider-live-81f159b9::captures/domyn__domyn/provider-live-81f159b9/20261211T223733Z>captures/domyn__domyn/provider-live-81f159b9/20270101T141811Z": {
+    "verdict": "changed",
+    "similarity": 0.9994,
+    "word_delta": 1,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser), page header/navigation/footer set aside",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "respected. 2026 Domyn",
+        "new": "respected. 2027 Domyn"
+      }
+    ],
+    "source": "domyn/domyn",
+    "target": "provider-live-81f159b9",
+    "from_dir": "captures/domyn__domyn/provider-live-81f159b9/20261211T223733Z",
+    "to_dir": "captures/domyn__domyn/provider-live-81f159b9/20270101T141811Z",
+    "from_sha256": "e1a03c7ec22e216a31a91bf32f3ab85432ba6ca981a9e8e329331a45f43e56f0",
+    "to_sha256": "6db9162e624a9c02c043caf055f3bc69177bccc6bb8a66dd73955ce1fc700ee0",
+    "computed_at": "2027-01-01T14:59:23Z"
+  },
   "eu-commission/gpai-code-of-practice::watch-page-d5c1e904::captures/eu-commission__gpai-code-of-practice/watch-page-d5c1e904/20260819T150711Z>captures/eu-commission__gpai-code-of-practice/watch-page-d5c1e904/20261007T123126Z": {
     "verdict": "changed",
     "similarity": 0.9962,
@@ -43131,6 +43177,19 @@
     "from_sha256": "3b84558c1a938d1ad0586a76f0f5b439de60e17afd6c769d444571e60177bdb4",
     "to_sha256": "771fc7fe49d3b21eb5353a6b851ce9603d2ceecbf10365b80daf10e880c12860",
     "computed_at": "2026-12-29T14:59:47Z"
+  },
+  "google/transparency-bucket::watch-page-81cd3682::captures/google__transparency-bucket/watch-page-81cd3682/20261229T142911Z>captures/google__transparency-bucket/watch-page-81cd3682/20270101T142917Z": {
+    "verdict": "no-text",
+    "same_tool": false,
+    "rule": "identity-v5",
+    "compared_via": "stored extracts (no extracted text for the previous and newest capture)",
+    "source": "google/transparency-bucket",
+    "target": "watch-page-81cd3682",
+    "from_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20261229T142911Z",
+    "to_dir": "captures/google__transparency-bucket/watch-page-81cd3682/20270101T142917Z",
+    "from_sha256": "771fc7fe49d3b21eb5353a6b851ce9603d2ceecbf10365b80daf10e880c12860",
+    "to_sha256": "5c8bdb3fcfacb50321780df7b23498111b44667b738fe57d04df5597f459ff38",
+    "computed_at": "2027-01-01T14:59:23Z"
   },
   "google/veo-3-1::aial-eval-3021560e::captures/google__veo-3-1/aial-eval-3021560e/20260829T143404Z>captures/google__veo-3-1/aial-eval-3021560e/20261117T152829Z": {
     "verdict": "changed",
@@ -53957,6 +54016,29 @@
     "from_sha256": "105b01a3254ae8a539c5c49babe0850accf7d696e2a1877a33191c487f831f84",
     "to_sha256": "38c8c59f9eec352bac3d64b4eae1c5f07aca5efec90599dc6a309121ad5fd722",
     "computed_at": "2026-12-18T12:47:42Z"
+  },
+  "microsoft/model-catalog::watch-page-72b310dd::captures/microsoft__model-catalog/watch-page-72b310dd/20261218T121529Z>captures/microsoft__model-catalog/watch-page-72b310dd/20270101T142801Z": {
+    "verdict": "changed",
+    "similarity": 0.999,
+    "word_delta": 1,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Microsoft 2026 English",
+        "new": "Microsoft 2027 English"
+      }
+    ],
+    "source": "microsoft/model-catalog",
+    "target": "watch-page-72b310dd",
+    "from_dir": "captures/microsoft__model-catalog/watch-page-72b310dd/20261218T121529Z",
+    "to_dir": "captures/microsoft__model-catalog/watch-page-72b310dd/20270101T142801Z",
+    "from_sha256": "38c8c59f9eec352bac3d64b4eae1c5f07aca5efec90599dc6a309121ad5fd722",
+    "to_sha256": "28ca051e2cf0480ebff1e6134569d487521d638d2fff62b443543991f58f18d9",
+    "computed_at": "2027-01-01T14:59:23Z"
   },
   "microsoft/phi-1-5::live-vs-archive::captures/microsoft__phi-1-5/aial-archive-73814f64/20260913T123516Z>captures/microsoft__phi-1-5/provider-live-9f089f58/20260913T123454Z": {
     "verdict": "changed",
@@ -70570,6 +70652,29 @@
     "to_sha256": "5e4cc7646e0c27cb462b438f849a9c63d03360619c667ce889dde3969bccef56",
     "computed_at": "2026-12-30T14:16:04Z"
   },
+  "openai/model-catalog::watch-page-0e5ba652::captures/openai__model-catalog/watch-page-0e5ba652/20261230T134106Z>captures/openai__model-catalog/watch-page-0e5ba652/20270101T142721Z": {
+    "verdict": "changed",
+    "similarity": 0.9994,
+    "word_delta": 3,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "insert",
+        "old": "Safety Processing Permissions Infrastructure",
+        "new": "Processing OpenAI Researcher API Permissions"
+      }
+    ],
+    "source": "openai/model-catalog",
+    "target": "watch-page-0e5ba652",
+    "from_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20261230T134106Z",
+    "to_dir": "captures/openai__model-catalog/watch-page-0e5ba652/20270101T142721Z",
+    "from_sha256": "5e4cc7646e0c27cb462b438f849a9c63d03360619c667ce889dde3969bccef56",
+    "to_sha256": "9be627492846962667c6fb768148c22beaa4c1cd57b6a0830797f7587099b0bf",
+    "computed_at": "2027-01-01T14:59:23Z"
+  },
   "openai/sora-2::aial-eval-page-971e3a11::captures/openai__sora-2/aial-eval-page-971e3a11/20260831T095613Z>captures/openai__sora-2/aial-eval-page-971e3a11/20260831T100417Z": {
     "verdict": "changed",
     "similarity": 0.9976,
@@ -80784,5 +80889,68 @@
     "from_sha256": "88ffbe8b6b081f8de8cca8bb4f4d4800398a3d89d698babf4b6554d01fd6adc8",
     "to_sha256": "a770934462b6ce84fd4cc1e6e44ebfe9d47297e68c048d3f4addd3027de35d73",
     "computed_at": "2026-12-10T21:51:31Z"
+  },
+  "xai/model-catalog::watch-page-905d5d7a::captures/xai__model-catalog/watch-page-905d5d7a/20261210T214543Z>captures/xai__model-catalog/watch-page-905d5d7a/20270101T142745Z": {
+    "verdict": "changed",
+    "similarity": 0.9386,
+    "word_delta": 61,
+    "moved_words": 0,
+    "same_tool": true,
+    "compared_via": "re-extracted from the stored bytes with beautifulsoup4 4.12.3 (html.parser)",
+    "rule": "identity-v5",
+    "changes": [
+      {
+        "op": "replace",
+        "old": "Grok 4.7 Latest Pricing",
+        "new": "Grok 5 Beta Pricing Release"
+      },
+      {
+        "op": "replace",
+        "old": "Meet grok-4.7 Grok 4.7 New grok-4.7 Our flagship model",
+        "new": "key Meet Grok 5 Grok 5 Beta 50% off grok-5-beta SpaceX s frontier model"
+      },
+      {
+        "op": "replace",
+        "old": "for code and everything else: agentic tool calling, minimal hallucinations, configurable reasoning. Context 500k tokens Input 2.00 /",
+        "new": "for coding, agentic tasks, and knowledge work. Limited to selected enterprise teams during the beta. Context 576k tokens Input List price 2.00, beta price 1.00 / 1M tokens 2.00 1.00 /"
+      },
+      {
+        "op": "insert",
+        "old": "tokens Output 6.00 /",
+        "new": "Output List price 6.00, beta price 3.00 / 1M tokens 6.00 3.00 /"
+      },
+      {
+        "op": "replace",
+        "old": "model Try in playground Voice",
+        "new": "model Pricing Voice API"
+      },
+      {
+        "op": "replace",
+        "old": "capabilities. For everything else, including code,",
+        "new": "For text, reasoning, and code, use"
+      },
+      {
+        "op": "replace",
+        "old": "4.7. It is the most capable model we ve built. Use",
+        "new": "4.7 or Grok 5 Beta if your team has beta access. Use"
+      },
+      {
+        "op": "replace",
+        "old": "Grok 4.7 Was",
+        "new": "Grok 5 Was"
+      },
+      {
+        "op": "replace",
+        "old": "December 7, 2026",
+        "new": "December 31, 2026"
+      }
+    ],
+    "source": "xai/model-catalog",
+    "target": "watch-page-905d5d7a",
+    "from_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20261210T214543Z",
+    "to_dir": "captures/xai__model-catalog/watch-page-905d5d7a/20270101T142745Z",
+    "from_sha256": "a770934462b6ce84fd4cc1e6e44ebfe9d47297e68c048d3f4addd3027de35d73",
+    "to_sha256": "d69fc3e987c8066d0ed88dae5c4c1adf18c408ee12efa28e3612b68fe8a51a63",
+    "computed_at": "2027-01-01T14:59:23Z"
   }
 }

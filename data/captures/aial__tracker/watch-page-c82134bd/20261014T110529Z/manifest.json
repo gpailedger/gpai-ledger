@@ -24,8 +24,8 @@
     "ok": false,
     "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
     "via": "spn2",
-    "requested_at": "2026-12-31T14:28:26Z",
-    "at": "2026-12-31T14:29:06Z"
+    "requested_at": "2027-01-01T14:58:46Z",
+    "at": "2027-01-01T14:59:10Z"
   },
   "ots": {
     "ok": true,
@@ -53,6 +53,13 @@
       "via": "spn2",
       "requested_at": "2026-12-30T14:13:52Z",
       "at": "2026-12-30T14:15:52Z"
+    },
+    {
+      "ok": false,
+      "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+      "via": "spn2",
+      "requested_at": "2026-12-31T14:28:26Z",
+      "at": "2026-12-31T14:29:06Z"
     }
   ]
 }

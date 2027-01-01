@@ -1,0 +1,53 @@
+{
+  "source_id": "black-forest-labs/flux-3",
+  "provider": "Black Forest Labs",
+  "model": "FLUX.3",
+  "target_kind": "provider-live",
+  "sha256": "2785217f994ae531a6e8a15a30b76111cc1747d79b31872634b4b106f3912d15",
+  "size_bytes": 221484,
+  "stored_as": "raw.html",
+  "text_sha256": "2969306e2666bd879f61a88591a8013d21377650bf872d6eba6337f9810ac7c2",
+  "doc_links_sha256": null,
+  "extraction_notes": [],
+  "http": {
+    "url": "https://bfl.ai/transparency?tab=training-data-summaries",
+    "final_url": "https://bfl.ai/transparency?tab=training-data-summaries",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": "221484",
+    "fetched_at": "2027-01-01T14:15:53Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 4,
+    "consent_dismissed": null,
+    "consent_nodes_removed": 0,
+    "frames_captured": []
+  },
+  "prior_sha256": "49ea328afcb724a1307663d6b512cbf91cd8e105e89815ff5f4b72d53dec5661",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20270101141604/https://bfl.ai/transparency?tab=training-data-summaries",
+    "snapshot_ts": "20270101141604",
+    "fresh": true,
+    "same_url": true,
+    "job_id": "spn2-96cf87e2e51ebbb7a6e33454e511da03ff0690ed",
+    "via": "spn2",
+    "requested_at": "2027-01-01T14:15:53Z",
+    "at": "2027-01-01T14:16:21Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2027-01-01T14:16:25Z"
+  }
+}

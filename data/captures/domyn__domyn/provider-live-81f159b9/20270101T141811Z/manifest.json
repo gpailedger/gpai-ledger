@@ -1,0 +1,49 @@
+{
+  "source_id": "domyn/domyn",
+  "provider": "Domyn",
+  "model": "Domyn Large",
+  "target_kind": "provider-live",
+  "sha256": "6db9162e624a9c02c043caf055f3bc69177bccc6bb8a66dd73955ce1fc700ee0",
+  "size_bytes": 178778,
+  "stored_as": "raw.html",
+  "text_sha256": "8f13c86eb5ac2b8ef75abe4d78afad77af7f6124b2d28c3acbea65d25f461005",
+  "doc_links_sha256": null,
+  "extraction_notes": [
+    "in-page summary: the page's header, navigation and footer are not part of the extracted text"
+  ],
+  "http": {
+    "url": "https://www.domyn.com/summary-of-training-data/domyn-large",
+    "final_url": "https://www.domyn.com/summary-of-training-data/domyn-large",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": "Fri, 18 Dec 2026 16:14:32 GMT",
+    "content_length": "178778",
+    "fetched_at": "2027-01-01T14:18:11Z",
+    "rendered": true,
+    "renderer": "playwright-chromium-headless",
+    "expand_clicks": 3,
+    "consent_dismissed": "Decline",
+    "consent_nodes_removed": 1,
+    "frames_captured": []
+  },
+  "prior_sha256": "e1a03c7ec22e216a31a91bf32f3ab85432ba6ca981a9e8e329331a45f43e56f0",
+  "wayback": {
+    "ok": false,
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
+    "via": "spn2",
+    "requested_at": "2027-01-01T14:18:11Z",
+    "at": "2027-01-01T14:18:36Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2027-01-01T14:18:39Z"
+  }
+}

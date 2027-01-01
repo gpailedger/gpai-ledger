@@ -1,0 +1,47 @@
+{
+  "source_id": "xai/model-catalog",
+  "provider": "xAI",
+  "model": "Model catalog (developer docs)",
+  "target_kind": "watch-page",
+  "sha256": "d69fc3e987c8066d0ed88dae5c4c1adf18c408ee12efa28e3612b68fe8a51a63",
+  "size_bytes": 232943,
+  "stored_as": "raw.html",
+  "text_sha256": "50a66f4bacb4147abe5ff506481c45d2eaa57d9f17c9888d9aa78ad364dc88a0",
+  "doc_links_sha256": "345f7066be522119a970102c43ce17fa69979abc4aa172ad23f5b53b139fe1bf",
+  "extraction_notes": [],
+  "http": {
+    "url": "https://docs.x.ai/developers/models",
+    "final_url": "https://docs.grok.com/developers/models",
+    "status_code": 200,
+    "content_type": "text/html",
+    "etag": null,
+    "last_modified": null,
+    "content_length": null,
+    "fetched_at": "2027-01-01T14:27:44Z"
+  },
+  "prior_sha256": "a770934462b6ce84fd4cc1e6e44ebfe9d47297e68c048d3f4addd3027de35d73",
+  "wayback": {
+    "ok": true,
+    "status_code": 200,
+    "spn_status": 200,
+    "snapshot": "https://web.archive.org/web/20270101114625/https://docs.grok.com/developers/models",
+    "snapshot_ts": "20270101114625",
+    "fresh": false,
+    "same_url": false,
+    "job_id": "spn2-a684e4a7060586c9d5737a3fabadb5056cc41728",
+    "via": "spn2",
+    "requested_at": "2027-01-01T14:27:45Z",
+    "at": "2027-01-01T14:27:51Z"
+  },
+  "ots": {
+    "ok": true,
+    "calendars": [
+      "https://a.pool.opentimestamps.org",
+      "https://b.pool.opentimestamps.org",
+      "https://a.pool.eternitywall.com",
+      "https://ots.btc.catallaxy.com"
+    ],
+    "errors": [],
+    "at": "2027-01-01T14:27:54Z"
+  }
+}
