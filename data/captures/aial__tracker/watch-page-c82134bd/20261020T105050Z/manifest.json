@@ -24,14 +24,14 @@
     "ok": false,
     "status_code": 200,
     "spn_status": 200,
-    "error": "error:no-captures",
-    "status_ext": "error:no-captures",
-    "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
+    "error": "error:job-failed",
+    "status_ext": "error:job-failed",
+    "message": "Job failed.",
     "answered": true,
     "job_id": "spn2-af733b23b39d7eddc3a3a1a4314485aba5ce5fba",
     "via": "spn2",
-    "requested_at": "2026-12-31T14:29:18Z",
-    "at": "2026-12-31T14:29:58Z"
+    "requested_at": "2027-01-02T13:38:11Z",
+    "at": "2027-01-02T13:38:17Z"
   },
   "ots": {
     "ok": true,
@@ -51,6 +51,19 @@
       "via": "spn2",
       "requested_at": "2026-10-20T10:50:50Z",
       "at": "2026-10-20T10:51:05Z"
+    },
+    {
+      "ok": false,
+      "status_code": 200,
+      "spn_status": 200,
+      "error": "error:no-captures",
+      "status_ext": "error:no-captures",
+      "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
+      "answered": true,
+      "job_id": "spn2-af733b23b39d7eddc3a3a1a4314485aba5ce5fba",
+      "via": "spn2",
+      "requested_at": "2026-12-31T14:29:18Z",
+      "at": "2026-12-31T14:29:58Z"
     }
   ]
 }

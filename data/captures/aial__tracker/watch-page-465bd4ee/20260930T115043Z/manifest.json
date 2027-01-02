@@ -24,14 +24,14 @@
     "ok": false,
     "status_code": 200,
     "spn_status": 200,
-    "error": "error:service-unavailable",
-    "status_ext": "error:service-unavailable",
-    "message": "The target server returned a service unavailable error for https://aial.ie/research/gpai-training-transparency/. (HTTP status=503)",
+    "error": "error:job-failed",
+    "status_ext": "error:job-failed",
+    "message": "Job failed.",
     "answered": true,
     "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
     "via": "spn2",
-    "requested_at": "2027-01-01T14:57:18Z",
-    "at": "2027-01-01T14:57:24Z"
+    "requested_at": "2027-01-02T13:37:05Z",
+    "at": "2027-01-02T13:37:11Z"
   },
   "ots": {
     "ok": true,
@@ -84,6 +84,19 @@
       "via": "spn2",
       "requested_at": "2026-12-31T14:26:44Z",
       "at": "2026-12-31T14:26:51Z"
+    },
+    {
+      "ok": false,
+      "status_code": 200,
+      "spn_status": 200,
+      "error": "error:service-unavailable",
+      "status_ext": "error:service-unavailable",
+      "message": "The target server returned a service unavailable error for https://aial.ie/research/gpai-training-transparency/. (HTTP status=503)",
+      "answered": true,
+      "job_id": "spn2-23c613e64aeb6ea8dce89ea5c31869de9a61ee1f",
+      "via": "spn2",
+      "requested_at": "2027-01-01T14:57:18Z",
+      "at": "2027-01-01T14:57:24Z"
     }
   ]
 }

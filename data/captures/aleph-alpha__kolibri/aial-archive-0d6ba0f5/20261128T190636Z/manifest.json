@@ -32,15 +32,24 @@
   },
   "wayback": {
     "ok": false,
-    "status_code": 200,
-    "spn_status": 200,
-    "error": "error:no-captures",
-    "status_ext": "error:no-captures",
-    "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
-    "answered": true,
-    "job_id": "spn2-528c21df15842175ef092d2c8d3d11bae2cb1862",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'web.archive.org\\', port=443): Max retries exceeded with url: /save (Caused by NewConnectionError(\"HTTPSConnection(host=\\'web.archive.org\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))",
     "via": "spn2",
-    "requested_at": "2026-12-31T14:30:28Z",
-    "at": "2026-12-31T14:31:03Z"
-  }
+    "requested_at": "2027-01-02T13:39:06Z",
+    "at": "2027-01-02T13:39:30Z"
+  },
+  "wayback_attempts": [
+    {
+      "ok": false,
+      "status_code": 200,
+      "spn_status": 200,
+      "error": "error:no-captures",
+      "status_ext": "error:no-captures",
+      "message": "Save Page Now could not capture this URL because it was unreachable. If the site is online, it may be blocking access from our service.",
+      "answered": true,
+      "job_id": "spn2-528c21df15842175ef092d2c8d3d11bae2cb1862",
+      "via": "spn2",
+      "requested_at": "2026-12-31T14:30:28Z",
+      "at": "2026-12-31T14:31:03Z"
+    }
+  ]
 }
